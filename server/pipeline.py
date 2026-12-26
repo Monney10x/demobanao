@@ -36,6 +36,62 @@ FPS = 20
 ASPECTS = {"16:9": (1280, 720), "9:16": (720, 1280), "1:1": (960, 960)}
 DEFAULT_BRAND = {"name": "DemoBanao", "primary": "#ff7a1a", "accent": "#ffb020",
                  "background": "#0b0e17", "font": "Inter,system-ui,'Segoe UI',Roboto,sans-serif"}
+# Edit options (video ready hone ke baad site ke Edit panel se badalte hain).
+# Background: 6 style. txt/sub us background par padhne layak rang.
+BG_STYLES = {
+    "raat":    {"css": "radial-gradient(900px 600px at 85% -10%,#1d2745 0%,#0b0e17 55%)",
+                "txt": "#eef1f8", "sub": "#9aa6c2"},
+    "baingani": {"css": "linear-gradient(140deg,#34105e 0%,#140726 60%,#20083d 100%)",
+                 "txt": "#f5efff", "sub": "#c9b8ec"},
+    "neela":   {"css": "linear-gradient(160deg,#07306b 0%,#04101f 68%)",
+                "txt": "#eaf4ff", "sub": "#a8c8ec"},
+    "hara":    {"css": "linear-gradient(160deg,#07402a 0%,#04150c 68%)",
+                "txt": "#eafff2", "sub": "#a3d9b8"},
+    "sunset":  {"css": "linear-gradient(150deg,#571238 0%,#1c0716 55%,#421806 100%)",
+                "txt": "#fff2e8", "sub": "#ecbfa8"},
+    "safed":   {"css": "linear-gradient(160deg,#ffffff 0%,#e6ebf6 100%)",
+                "txt": "#141a2a", "sub": "#4a5570"},
+}
+# Font: HF par fonts-noto pakka hai, isliye Noto parivar hi rakha hai.
+FONT_STYLES = {
+    "modern":     {"css": "'Noto Sans',system-ui,'Segoe UI',Roboto,sans-serif", "style": "normal"},
+    "serif":      {"css": "'Noto Serif',Georgia,serif", "style": "normal"},
+    "mono":       {"css": "'Noto Sans Mono','DejaVu Sans Mono',monospace", "style": "normal"},
+    "bolditalic": {"css": "'Noto Sans',system-ui,sans-serif", "style": "italic"},
+}
+TEXT_COLORS = {"default": None, "safed": "#ffffff", "peela": "#ffd60a",
+               "narangi": "#ff8a3d", "hara": "#3ddc84", "gulabi": "#ff6bb5",
+               "neela": "#4da3ff", "kala": "#141a2a"}
+TEXT_SIZES = {"chhota": "0.82", "normal": "1", "bada": "1.16"}
+MOCKUPS = ("browser", "mobile", "none")
+MUSIC_STYLES = ("none", "subtle", "calm", "upbeat", "cinematic", "happy")
+
+def resolve_style(brand, style):
+    """Edit setting ko asal CSS values me badlo. Galat value = default,
+    video kabhi setting ki wajah se fail nahi hoga."""
+    style = style or {}
+    bg_key = style.get("bg") if style.get("bg") in BG_STYLES else None
+    if bg_key:
+        bg = BG_STYLES[bg_key]
+        bg_css, txt, sub = bg["css"], bg["txt"], bg["sub"]
+    elif brand.get("background") and brand["background"] != DEFAULT_BRAND["background"]:
+        bg_css = f"radial-gradient(900px 600px at 85% -10%,#1d2745 0%,{brand['background']} 55%)"
+        txt, sub = "#eef1f8", "#9aa6c2"
+    else:
+        bg = BG_STYLES["raat"]; bg_css, txt, sub = bg["css"], bg["txt"], bg["sub"]
+    tc = TEXT_COLORS.get(style.get("text_color") or "default")
+    if tc:
+        txt = tc
+    if bg_key == "safed" and txt == "#ffffff":
+        txt = "#141a2a"  # safed par safed text dikhega hi nahi
+    fs = FONT_STYLES.get(style.get("font_style") or "")
+    font_css = fs["css"] if fs else brand["font"]
+    hstyle = fs["style"] if fs else "normal"
+    hs = TEXT_SIZES.get(style.get("text_size") or "normal", "1")
+    mockup = style.get("mockup") if style.get("mockup") in MOCKUPS else "browser"
+    return {"bg_css": bg_css, "txt": txt, "sub": sub, "font": font_css,
+            "hstyle": hstyle, "hs": hs, "mockup": mockup}
+
 W, H = ASPECTS["16:9"]
 import shutil as _shutil
 EXE_CANDIDATES = [os.environ.get("CHROMIUM_PATH", ""),
@@ -404,16 +460,16 @@ def duration(path):
 # ---------------------------------------------------------------- scene HTML
 SCENE_HTML = r"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:var(--font)}
-:root{--acc:__PRIMARY__;--acc2:__ACCENT__;--bg:__BG__;--font:__FONT__}
-body{width:__W__px;height:__H__px;overflow:hidden;background:radial-gradient(900px 600px at 85% -10%,#1d2745 0%,var(--bg) 55%);color:#eef1f8;position:relative}
+:root{--acc:__PRIMARY__;--acc2:__ACCENT__;--font:__FONT__;--txt:__TXT__;--sub:__SUB__;--hs:__HS__;--hstyle:__HSTYLE__}
+body{width:__W__px;height:__H__px;overflow:hidden;background:__BG_CSS__;color:var(--txt);position:relative}
 .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 22%,transparent),transparent 65%);right:-120px;top:-160px}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 90px;text-align:center}
 .kicker{font-size:21px;font-weight:800;letter-spacing:4px;color:var(--acc2);text-transform:uppercase;margin-bottom:22px}
-h1{font-size:76px;line-height:1.12;font-weight:900;letter-spacing:-1px;max-width:1050px}
+h1{font-size:calc(76px*var(--hs));line-height:1.12;font-weight:900;letter-spacing:-1px;max-width:1050px;font-style:var(--hstyle)}
 h1 .w{opacity:.28;transition:none;will-change:transform}
 h1 .w.on{opacity:1}
 h1 .w.hl{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#161006;border-radius:14px;padding:0 16px}
-.sub{margin-top:26px;font-size:30px;color:#9aa6c2;font-weight:600}
+.sub{margin-top:26px;font-size:30px;color:var(--sub);font-weight:600}
 .pills{display:flex;flex-direction:column;gap:26px;margin-top:48px;align-items:center}
 .pill{background:#e5484d;color:#fff;font-size:36px;font-weight:800;padding:16px 42px;border-radius:999px;box-shadow:0 14px 34px rgba(229,72,77,.35)}
 .card{background:#141926;border:1px solid #232b42;border-radius:22px;padding:40px 48px;margin-top:44px;min-width:640px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -429,8 +485,6 @@ h1 .w.hl{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#161006;
 .ba .item{font-size:31px;font-weight:700;padding:9px 0;color:#dbe2f2}
 .arrow{align-self:center;font-size:56px;color:var(--acc2);font-weight:900}
 .logo{width:118px;height:118px;border-radius:30px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#161006;margin-bottom:34px;box-shadow:0 20px 50px color-mix(in srgb,var(--acc) 45%,transparent)}
-.brand{position:absolute;right:34px;bottom:28px;background:rgba(20,25,38,.9);border:1px solid #232b42;color:#9aa6c2;font-size:19px;font-weight:700;padding:9px 18px;border-radius:999px}
-.brand b{color:var(--acc2)}
 #cursor{position:absolute;width:30px;height:30px;z-index:9;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
 
 .browser{width:88%;max-width:1120px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 0 1px #232b42;text-align:left}
@@ -438,20 +492,28 @@ h1 .w.hl{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#161006;
 .bdot{width:13px;height:13px;border-radius:50%}
 .burl{flex:1;background:#0b0e17;color:#9aa6c2;font-size:17px;font-weight:650;border-radius:8px;padding:6px 14px;margin-left:10px;white-space:nowrap;overflow:hidden}
 .bview{position:relative;overflow:hidden;height:__BVH__px;background:#e8e8e8}
+.browser.mobile{width:min(44%,450px);border-radius:40px;border:11px solid #10131e;box-shadow:0 34px 90px rgba(0,0,0,.55)}
+body.portrait .browser.mobile{width:80%}
+body.square .browser.mobile{width:52%}
+.mbar{display:flex;align-items:center;justify-content:center;gap:10px;background:#10131e;padding:10px 16px}
+.mnotch{width:96px;height:20px;border-radius:99px;background:#232838}
+.murl{color:#9aa6c2;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden}
+.browser.none{width:97%;max-width:1190px;border-radius:12px}
+body.portrait .browser.none{width:97%}
 .bview img{position:absolute;left:0;top:0;width:100%;display:block;will-change:transform}
 .ripple{position:absolute;width:54px;height:54px;border-radius:50%;border:4px solid var(--acc);transform:translate(-50%,-50%);pointer-events:none;z-index:8}
 .sitecard{position:absolute;left:56px;bottom:104px;max-width:560px;background:rgba(13,17,29,.985);border:1px solid #2a3552;border-left:6px solid var(--acc);border-radius:16px;padding:20px 26px;text-align:left;box-shadow:0 22px 50px rgba(0,0,0,.5);z-index:7}
-.sitecard .sh{font-size:38px;font-weight:900;line-height:1.15}
+.sitecard{color:#fff}.sitecard .sh{font-size:calc(38px*var(--hs));font-weight:900;line-height:1.15;font-style:var(--hstyle)}
 .sitecard .ss{font-size:22px;color:#9aa6c2;font-weight:650;margin-top:6px}
 body.portrait .browser{width:94%}
 body.portrait .sitecard{left:28px;right:28px;max-width:none;bottom:150px}
-body.portrait .sitecard .sh{font-size:32px}
+body.portrait .sitecard .sh{font-size:calc(32px*var(--hs))}
 body.square .sitecard{bottom:120px}
 .card{box-shadow:0 28px 70px rgba(0,0,0,.55)}
 .caption .cw{opacity:.45}.caption .cw.on{opacity:1;color:var(--acc2)}
 .caption{position:absolute;left:0;right:0;bottom:0;padding:20px 120px 26px;text-align:center;font-size:27px;font-weight:650;color:#fff;background:linear-gradient(transparent,rgba(5,7,12,.88) 45%)}
 body.portrait .stage{padding:80px 44px}
-body.portrait h1{font-size:56px!important}
+body.portrait h1{font-size:calc(56px*var(--hs))!important}
 body.portrait .card{min-width:0;width:100%;padding:32px 30px}
 body.portrait .card .row{font-size:25px}
 body.portrait .pill{font-size:29px;padding:14px 30px}
@@ -459,11 +521,9 @@ body.portrait .ba{flex-direction:column;gap:22px;width:100%}
 body.portrait .ba .col{min-width:0}
 body.portrait .arrow{transform:rotate(90deg)}
 body.portrait .caption{padding:18px 30px 24px;font-size:23px}
-body.portrait .brand{bottom:96px;right:24px}
-body.square .brand{bottom:92px}
 body.portrait .sub{font-size:26px}
 body.square .stage{padding:60px 56px}
-body.square h1{font-size:60px!important}
+body.square h1{font-size:calc(60px*var(--hs))!important}
 body.square .card{min-width:0;width:100%}
 body.square .ba{gap:24px}
 body.square .ba .col{min-width:0;padding:28px 30px}
@@ -471,7 +531,6 @@ body.square .caption{padding:18px 40px 24px}
 </style></head><body class="__ASPECT_CLASS__">
 <div class="glow"></div><div class="stage" id="stage"></div>
 <div class="caption" id="cap"></div>
-<div class="brand">__BRAND_NAME__ se bana</div>
 <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L13 22.5 L9.5 15 L4 19 Z" fill="#fff" stroke="#111" stroke-width="1.4"/></svg>
 <script>
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -484,7 +543,7 @@ function headlineHTML(text,hlIdx,t){
     return `<span class="${cls}" style="display:inline-block;opacity:${Math.min(1,Math.max(0,p))};transform:translateY(${(1-p)*26}px) scale(${.7+.3*p})">${esc(w)}</span>`;
   }).join(' ');
 }
-let DUR=5, SHOT='__SHOT__', HOST='__HOST__', BTN=__BTN__;
+let DUR=5, SHOT='__SHOT__', HOST='__HOST__', BTN=__BTN__, MOCK='__MOCKUP__';
 window.setScene=function(scene,caption,dur){
   S=scene; DUR=dur||5;
   const capEl=document.getElementById('cap');
@@ -508,14 +567,14 @@ window.render=function(t,hlIdx){
       <h1>${headlineHTML(S.headline,hlIdx,t)}</h1>
       ${S.sub?`<div class="sub" style="${pop(.45,.5)}">${esc(S.sub)}</div>`:''}`;
   }else if(S.type==='pills'){
-    html=`<h1 style="font-size:62px">${headlineHTML(S.headline,hlIdx,t)}</h1><div class="pills">`+
+    html=`<h1 style="font-size:calc(62px*var(--hs))">${headlineHTML(S.headline,hlIdx,t)}</h1><div class="pills">`+
       S.items.map((it,i)=>`<div class="pill" style="${pop(.35+i*.55,.45)};transform:rotate(${i%2?1.6:-1.6}deg) translateY(${(1-ease((t-(.35+i*.55))/.45))*46}px)">${esc(it)}</div>`).join('')+`</div>`;
   }else if(S.type==='card'){
-    html=`<h1 style="font-size:60px">${headlineHTML(S.headline,hlIdx,t)}</h1>
+    html=`<h1 style="font-size:calc(60px*var(--hs))">${headlineHTML(S.headline,hlIdx,t)}</h1>
       <div class="card" style="${pop(.3,.55)}"><div class="ct">${esc(S.card_title||'')}</div>`+
       S.items.map((it,i)=>`<div class="row" style="${pop(.7+i*.5,.4)}"><span class="tick">✓</span>${esc(it)}</div>`).join('')+`</div>`;
   }else if(S.type==='beforeafter'){
-    html=`<h1 style="font-size:60px">${headlineHTML(S.headline,hlIdx,t)}</h1>
+    html=`<h1 style="font-size:calc(60px*var(--hs))">${headlineHTML(S.headline,hlIdx,t)}</h1>
       <div class="ba">
         <div class="col before" style="${pop(.3,.5)}"><div class="lab">Pehle</div>${S.before.map(x=>`<div class="item">✕&nbsp; ${esc(x)}</div>`).join('')}</div>
         <div class="arrow" style="${pop(.8,.4)}">→</div>
@@ -526,8 +585,11 @@ window.render=function(t,hlIdx){
     const zoom=S.focus==='zoom';
     const sc=zoom?1+.34*p:1.02+.05*p;
     const imgH=SHOT_RATIO*100; // % of frame width
-    html=`<div class="browser" style="${pop(0,.6)}">
-      <div class="bbar"><span class="bdot" style="background:#e5484d"></span><span class="bdot" style="background:#ffb020"></span><span class="bdot" style="background:#2ecc71"></span><span class="burl">🔒 ${esc(HOST)}</span></div>
+    const bar=MOCK==='mobile'
+      ?`<div class="mbar"><span class="mnotch"></span><span class="murl">${esc(HOST)}</span></div>`
+      :MOCK==='none'?''
+      :`<div class="bbar"><span class="bdot" style="background:#e5484d"></span><span class="bdot" style="background:#ffb020"></span><span class="bdot" style="background:#2ecc71"></span><span class="burl">🔒 ${esc(HOST)}</span></div>`;
+    html=`<div class="browser ${MOCK}" style="${pop(0,.6)}">${bar}
       <div class="bview" id="bview"><img id="shot" src="${SHOT}" alt=""></div></div>
       <div class="sitecard" style="${pop(.45,.55)}"><div class="sh">${headlineHTML(S.headline,hlIdx,t)}</div>${S.sub?`<div class="ss">${esc(S.sub)}</div>`:''}</div>`;
     st.innerHTML=html;
@@ -565,7 +627,7 @@ window.render=function(t,hlIdx){
     return;
   }else if(S.type==='end'){
     html=`<div class="logo" style="${pop(0,.55)}">${esc((S.headline||'D').trim()[0]||'D')}</div>
-      <h1 style="font-size:68px">${headlineHTML(S.headline,hlIdx,t)}</h1>
+      <h1 style="font-size:calc(68px*var(--hs))">${headlineHTML(S.headline,hlIdx,t)}</h1>
       ${S.sub?`<div class="sub" style="color:var(--acc2);font-size:36px;${pop(.5,.5)}">${esc(S.sub)}</div>`:''}`;
   }
   st.innerHTML=html;
@@ -601,26 +663,34 @@ def render_scene_frames(page, scene, caption, dur, words, outdir, start_idx):
                         type="jpeg", quality=88)
     return start_idx + n_frames
 
-def scene_html(brand, aspect, shot_uri="", shot_ratio=0.625, host="", btn=None):
+def scene_html(brand, aspect, shot_uri="", shot_ratio=0.625, host="", btn=None, style=None):
     cls = {"16:9": "", "9:16": "portrait", "1:1": "square"}[aspect]
     w, h = ASPECTS[aspect]
     bvh = {"16:9": 470, "9:16": 760, "1:1": 560}[aspect]
+    st = resolve_style(brand, style)
     html = (SCENE_HTML.replace("__W__", str(w)).replace("__H__", str(h))
             .replace("__PRIMARY__", brand["primary"]).replace("__ACCENT__", brand["accent"])
-            .replace("__BG__", brand["background"]).replace("__FONT__", brand["font"])
-            .replace("__ASPECT_CLASS__", cls).replace("__BRAND_NAME__", brand["name"])
+            .replace("__BG_CSS__", st["bg_css"]).replace("__FONT__", st["font"])
+            .replace("__TXT__", st["txt"]).replace("__SUB__", st["sub"])
+            .replace("__HS__", st["hs"]).replace("__HSTYLE__", st["hstyle"])
+            .replace("__MOCKUP__", st["mockup"])
+            .replace("__ASPECT_CLASS__", cls)
             .replace("__BVH__", str(bvh)).replace("__SHOT__", shot_uri)
             .replace("__HOST__", host).replace("__BTN__", json.dumps(btn) if btn else "null"))
     html = html.replace("let DUR=5,", f"let DUR=5, SHOT_RATIO={shot_ratio},")
     return html
 
 def make_music(path, total_dur, mood):
-    """Free generated pad music (apna code, koi track/API nahi). Mood: subtle/calm/upbeat."""
+    """Free generated pad music (apna code, koi track/API nahi).
+    5 style: subtle (halka), calm (shant), upbeat (tez),
+    cinematic (gehra, dheere), happy (khush, chamakdaar)."""
     sr = 44100
     chords = {"subtle": [(220.0,261.63,329.63),(174.61,220.0,261.63),(130.81,196.0,261.63),(196.0,246.94,293.66)],
               "calm":   [(174.61,220.0,261.63),(146.83,174.61,220.0),(130.81,164.81,196.0),(164.81,196.0,246.94)],
-              "upbeat": [(261.63,329.63,392.0),(220.0,261.63,329.63),(174.61,220.0,261.63),(196.0,293.66,392.0)]}[mood]
-    chord_dur = 2.0 if mood == "upbeat" else 3.2
+              "upbeat": [(261.63,329.63,392.0),(220.0,261.63,329.63),(174.61,220.0,261.63),(196.0,293.66,392.0)],
+              "cinematic": [(110.0,164.81,220.0),(87.31,130.81,174.61),(98.0,146.83,196.0),(82.41,123.47,164.81)],
+              "happy":  [(261.63,329.63,392.0),(293.66,369.99,440.0),(349.23,440.0,523.25),(392.0,493.88,587.33)]}[mood]
+    chord_dur = {"upbeat": 2.0, "happy": 1.6, "cinematic": 4.5}.get(mood, 3.2)
     frames = []
     n = int(total_dur * sr)
     for i in range(n):
@@ -631,9 +701,12 @@ def make_music(path, total_dur, mood):
         v = 0.0
         for f in chord:
             v += math.sin(2 * math.pi * f * t) + 0.35 * math.sin(2 * math.pi * f * 2 * t)
-        if mood == "upbeat":  # halki arpeggio chamak
-            step = int(t * 4) % 3
-            v += 0.5 * math.sin(2 * math.pi * chord[step] * 4 * t) * max(0.0, 1 - (t * 4 % 1))
+        if mood in ("upbeat", "happy"):  # arpeggio chamak (happy me tez)
+            rate = 6 if mood == "happy" else 4
+            step = int(t * rate) % 3
+            v += 0.5 * math.sin(2 * math.pi * chord[step] * 4 * t) * max(0.0, 1 - (t * rate % 1))
+        if mood == "cinematic":  # gehra bass, film jaisa vajan
+            v += 0.9 * math.sin(2 * math.pi * chord[0] / 2 * t)
         fade = min(1.0, t / 1.2, max(0.0, (total_dur - t) / 1.8))
         v = v / 4.2 * env * fade
         frames.append(struct.pack("<hh", int(v * 32767), int(v * 32767)))
@@ -648,7 +721,15 @@ def main():
     ap.add_argument("--order", help="Studio order JSON (url, lang, aspect, music, captions, brand, scenes)")
     ap.add_argument("--brand", help="brand.json (name, primary, accent, background, font)")
     ap.add_argument("--aspect", default="16:9", choices=list(ASPECTS))
-    ap.add_argument("--music", default="subtle", choices=["none", "subtle", "calm", "upbeat"])
+    ap.add_argument("--music", default="subtle", choices=list(MUSIC_STYLES))
+    ap.add_argument("--bg", default=None, choices=list(BG_STYLES),
+                    help="background style: raat/baingani/neela/hara/sunset/safed")
+    ap.add_argument("--font-style", default=None, choices=list(FONT_STYLES),
+                    help="font: modern/serif/mono/bolditalic")
+    ap.add_argument("--text-color", default="default", choices=list(TEXT_COLORS))
+    ap.add_argument("--text-size", default="normal", choices=list(TEXT_SIZES))
+    ap.add_argument("--mockup", default="browser", choices=list(MOCKUPS),
+                    help="site frame: browser/mobile/none")
     ap.add_argument("--captions", default="on", choices=["on", "off"])
     ap.add_argument("--lang", default="hi", choices=["hi", "en"])
     ap.add_argument("--out", default="demo.mp4")
@@ -665,6 +746,11 @@ def main():
         args.music = order.get("music", args.music)
         args.captions = order.get("captions", args.captions)
         args.out = order.get("out", args.out)
+        args.bg = order.get("bg", args.bg)
+        args.font_style = order.get("font_style", order.get("fontStyle", args.font_style))
+        args.text_color = order.get("text_color", order.get("textColor", args.text_color))
+        args.text_size = order.get("text_size", order.get("textSize", args.text_size))
+        args.mockup = order.get("mockup", args.mockup)
     if not args.url:
         ap.error("url do ya --order order.json do")
     brand = dict(DEFAULT_BRAND)
@@ -677,7 +763,10 @@ def main():
     elif os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand.json")):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand.json"), encoding="utf-8") as f:
             brand.update(json.load(f))
-    print(f"Brand: {brand['name']} {brand['primary']}/{brand['accent']} | aspect {args.aspect} | music {args.music} | captions {args.captions}")
+    style = {"bg": args.bg, "font_style": args.font_style,
+             "text_color": args.text_color, "text_size": args.text_size,
+             "mockup": args.mockup}
+    print(f"Brand: {brand['name']} {brand['primary']}/{brand['accent']} | aspect {args.aspect} | music {args.music} | captions {args.captions} | style {style}")
 
     validate_url(args.url)
     print("1/5 page analyze:", args.url)
@@ -737,7 +826,7 @@ def main():
     frames_dir = os.path.join(workdir, "frames"); os.makedirs(frames_dir)
     html_path = os.path.join(workdir, "scene.html")
     with open(html_path, "w", encoding="utf-8") as f:
-        f.write(scene_html(brand, args.aspect, shot_uri, shot_ratio, urlparse(args.url).netloc, shot_btn))
+        f.write(scene_html(brand, args.aspect, shot_uri, shot_ratio, urlparse(args.url).netloc, shot_btn, style))
     idx = 0
     with sync_playwright() as p:
         kw = {"args": ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]}
@@ -770,8 +859,14 @@ def main():
     sfx_path = os.path.join(workdir, "sfx.wav")
     make_sfx(sfx_path, scene_durs, scenes)
     mix_inputs = ["-i", concat_audio, "-i", sfx_path]
-    mix_filters = ["[0:a]asplit=2[voice1][voice2]", "[1:a]volume=0.55[sfx]"]
-    mix_labels = ["[voice1]", "[sfx]"]
+    if args.music != "none":  # voice2 sirf music ducking ke liye chahiye;
+        # mute (music none) me asplit ka dusra hissa khali reh kar ffmpeg
+        # fail karta tha — isliye mute me seedha voice lo.
+        mix_filters = ["[0:a]asplit=2[voice1][voice2]", "[1:a]volume=0.55[sfx]"]
+        mix_labels = ["[voice1]", "[sfx]"]
+    else:
+        mix_filters = ["[1:a]volume=0.55[sfx]"]
+        mix_labels = ["[0:a]", "[sfx]"]
     if args.music != "none":
         music_path = os.path.join(workdir, "music.wav")
         make_music(music_path, sum(scene_durs) + 0.5, args.music)

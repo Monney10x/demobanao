@@ -6,8 +6,14 @@ AI awaz (edge-tts free) -> card/sound effect wala MP4. Paid API nahi.
 
 Site se jodne ka API raasta (Gradio queue API):
   POST /gradio_api/queue/join
-       {"data": ["https://example.com", "hi", "16:9", "subtle", true],
+       {"data": ["https://example.com", "hi", "16:9", "subtle", true,
+                 "raat", "modern", "default", "normal", "browser"],
         "fn_index": 1, "session_hash": "<koi bhi random naam>"}
+       data order: link, bhasha, size, music, caption, background,
+       font, text rang, text size, frame. Aakhri 5 edit setting hain —
+       video ready hone ke baad site ka Edit panel inhi ko badal kar
+       dobara render karta hai (server par purana video save nahi rehta,
+       isliye remix nahi, saaf dobara render hota hai).
        (fn_index /config se pakka karo: 0=server_check, 1=make_video)
   GET  /gradio_api/queue/data?session_hash=<wahi naam>   (SSE stream)
   Video file output me path milega, download: /gradio_api/file=<path>
@@ -60,7 +66,10 @@ def check_tools():
         print("[DemoBanao] chromium download fail:", str(e)[:200], flush=True)
 
 
-def make_video(url, lang, aspect, music, captions, progress=gr.Progress()):
+def make_video(url, lang, aspect, music, captions, bg="raat",
+               font_style="modern", text_color="default",
+               text_size="normal", mockup="browser",
+               progress=gr.Progress()):
     url = (url or "").strip()
     if len(url) > 2000:
         raise gr.Error("Link bahut lamba hai")
@@ -70,7 +79,18 @@ def make_video(url, lang, aspect, music, captions, progress=gr.Progress()):
         raise gr.Error(str(e))
     lang = lang if lang in ("hi", "en") else "hi"
     aspect = aspect if aspect in ("16:9", "9:16", "1:1") else "16:9"
-    music = music if music in ("none", "subtle", "calm", "upbeat") else "subtle"
+    music = music if music in ("none", "subtle", "calm", "upbeat",
+                               "cinematic", "happy") else "subtle"
+    bg = bg if bg in ("raat", "baingani", "neela", "hara", "sunset",
+                      "safed") else "raat"
+    font_style = font_style if font_style in ("modern", "serif", "mono",
+                                              "bolditalic") else "modern"
+    text_color = text_color if text_color in (
+        "default", "safed", "peela", "narangi", "hara", "gulabi",
+        "neela", "kala") else "default"
+    text_size = text_size if text_size in ("chhota", "normal",
+                                           "bada") else "normal"
+    mockup = mockup if mockup in ("browser", "mobile", "none") else "browser"
     captions = "on" if captions else "off"
 
     job_id = uuid.uuid4().hex[:12]
@@ -78,7 +98,9 @@ def make_video(url, lang, aspect, music, captions, progress=gr.Progress()):
     out = os.path.join(OUT_DIR, f"demobanao-{job_id}.mp4")
     cmd = [sys.executable, os.path.join(BASE, "pipeline.py"), url,
            "--lang", lang, "--aspect", aspect, "--music", music,
-           "--captions", captions,
+           "--captions", captions, "--bg", bg, "--font-style", font_style,
+           "--text-color", text_color, "--text-size", text_size,
+           "--mockup", mockup,
            "--brand", os.path.join(BASE, "brand.json"), "--out", out]
     env = dict(os.environ, DEMOBANAO_WORKDIR=job_dir)
     progress(0.02, desc="Video banana shuru...")
@@ -142,10 +164,33 @@ with gr.Blocks(title="DemoBanao — Website se demo video, FREE") as demo:
         aspect_in = gr.Radio(["16:9", "9:16", "1:1"], value="16:9",
                              label="Video size")
         music_in = gr.Radio(
-            [("Halka", "subtle"), ("Shant", "calm"),
-             ("Tez", "upbeat"), ("Bina music", "none")],
-            value="subtle", label="Background music")
+            [("Halka", "subtle"), ("Shant", "calm"), ("Tez", "upbeat"),
+             ("Cinematic", "cinematic"), ("Khush", "happy"),
+             ("Bina music", "none")],
+            value="subtle", label="Background music (5 style)")
         captions_in = gr.Checkbox(value=True, label="Caption dikhao")
+    with gr.Row():
+        bg_in = gr.Radio(
+            [("Raat", "raat"), ("Baingani", "baingani"), ("Neela", "neela"),
+             ("Hara", "hara"), ("Sunset", "sunset"), ("Safed", "safed")],
+            value="raat", label="Background")
+        font_in = gr.Radio(
+            [("Modern", "modern"), ("Serif", "serif"), ("Mono", "mono"),
+             ("Bold Italic", "bolditalic")],
+            value="modern", label="Font style")
+    with gr.Row():
+        text_color_in = gr.Radio(
+            [("Default", "default"), ("Safed", "safed"), ("Peela", "peela"),
+             ("Narangi", "narangi"), ("Hara", "hara"),
+             ("Gulabi", "gulabi"), ("Neela", "neela"), ("Kala", "kala")],
+            value="default", label="Text ka rang")
+        text_size_in = gr.Radio(
+            [("Chhota", "chhota"), ("Normal", "normal"), ("Bada", "bada")],
+            value="normal", label="Text size")
+        mockup_in = gr.Radio(
+            [("Browser frame", "browser"), ("Mobile frame", "mobile"),
+             ("Bina frame", "none")],
+            value="browser", label="Site ka frame")
     btn = gr.Button("Video banao", variant="primary")
     status_out = gr.Textbox(label="Haal", interactive=False)
     video_out = gr.Video(label="Tumhara demo video")
@@ -154,7 +199,8 @@ with gr.Blocks(title="DemoBanao — Website se demo video, FREE") as demo:
     check_out = gr.Textbox(label="Server haal", interactive=False)
     check_btn.click(server_check, outputs=check_out, api_name="server_check")
     btn.click(make_video,
-              inputs=[url_in, lang_in, aspect_in, music_in, captions_in],
+              inputs=[url_in, lang_in, aspect_in, music_in, captions_in,
+                    bg_in, font_in, text_color_in, text_size_in, mockup_in],
               outputs=[video_out, file_out, status_out],
               api_name="make_video")
 
