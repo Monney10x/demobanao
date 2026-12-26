@@ -64,9 +64,132 @@ input[type=color]{padding:4px}
 .srv .status.err{color:var(--err)}
 .srv video{width:100%;border-radius:12px;border:1px solid var(--line);
  background:#000;margin-top:16px;display:none}
-.srv .dl{display:none;margin-top:16px}
+.srv .dl{margin-top:0}
 .srv .edit{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
 .srv .edit h3{font-size:18px;font-weight:500;margin-bottom:4px}
+
+/* Studio editor: rail, panel, canvas, play patti. Quiet chrome, ek accent. */
+.studio{margin-top:24px;border:1px solid var(--line);border-radius:16px;
+ background:var(--deep);overflow:hidden;text-align:left}
+@media(min-width:961px){
+ .hero.editing{grid-template-columns:minmax(0,1fr)}
+ .hero.editing>div:first-child{max-width:720px}}
+.sthead{display:flex;align-items:center;gap:12px;padding:12px 16px;
+ border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sthead h3{font-size:16px;font-weight:500}
+.sthead .stnote{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.sthead .sp{flex:1}
+.srv .sthead .btn{width:auto;margin-top:0;min-height:40px;padding:8px 16px;font-size:14px}
+.stbody{display:grid;grid-template-columns:76px 272px minmax(0,1fr);min-height:420px}
+.strail{display:flex;flex-direction:column;gap:4px;padding:12px 8px;
+ border-right:1px solid var(--line)}
+.strail button{display:flex;flex-direction:column;align-items:center;gap:4px;
+ padding:10px 4px;background:none;border:0;border-radius:8px;color:var(--sec);
+ font-size:11px;font-family:inherit;cursor:pointer;position:relative;
+ transition:background 160ms var(--ease),color 160ms var(--ease)}
+.strail button svg{width:18px;height:18px;fill:none;stroke:currentColor;
+ stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.strail button:hover{color:var(--txt)}
+.strail button.on{background:var(--raised);color:var(--txt)}
+.strail button.on::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;
+ width:2px;border-radius:1px;background:var(--acc)}
+.stpanel{border-right:1px solid var(--line);padding:16px;overflow-y:auto;max-height:560px}
+.stpanel h4{font-size:15px;font-weight:500;margin-bottom:12px}
+.edpane{display:none}
+.edpane.on{display:block}
+.edlabel{font-size:13px;color:var(--sec);margin:20px 0 8px}
+.edlabel:first-of-type{margin-top:0}
+.edlist{display:grid;gap:8px}
+.edrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;
+ padding:8px 8px 8px 12px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;color:var(--txt);font-family:inherit;text-align:left;cursor:pointer;
+ transition:background 160ms var(--ease),border-color 160ms var(--ease)}
+.edrow:hover{border-color:rgba(239,233,222,.22)}
+.edrow .dot{width:8px;height:8px;border-radius:50%;background:var(--raised);flex:none}
+.edrow.on{background:var(--raised);border-color:rgba(239,233,222,.22)}
+.edrow.on .dot{background:var(--acc)}
+.edrow .nm{font-size:14px;font-weight:500;line-height:1.3}
+.edrow .ds{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.edrow .grow{flex:1;min-width:0}
+.edplay{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+ background:var(--bg);color:var(--sec);cursor:pointer;display:flex;
+ align-items:center;justify-content:center;
+ transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+.edplay:hover{color:var(--txt);border-color:rgba(239,233,222,.3)}
+.edplay.playing{color:var(--acc);border-color:var(--acc)}
+.edplay svg{width:12px;height:12px;fill:currentColor}
+.edswatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.edswatch{background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left}
+.edswatch .tile{display:block;height:56px;border-radius:12px;border:1px solid var(--line)}
+.edswatch .nm{display:block;font-size:13px;color:var(--sec);margin-top:8px}
+.edswatch.on .tile{outline:2px solid var(--acc);outline-offset:2px}
+.edswatch.on .nm{color:var(--txt)}
+.eddots{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eddot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+ cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
+ font-family:inherit;font-size:13px;font-weight:500;color:var(--txt);background:var(--raised)}
+.eddot.on{outline:2px solid var(--acc);outline-offset:2px}
+.eddotname{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.edseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.edseg button{min-height:44px;background:var(--card);border:1px solid var(--line);
+ border-radius:8px;color:var(--sec);font-size:14px;font-family:inherit;cursor:pointer;
+ transition:background 160ms var(--ease),color 160ms var(--ease)}
+.edseg button:hover{color:var(--txt)}
+.edseg button.on{background:var(--raised);color:var(--txt);
+ border-color:rgba(239,233,222,.22)}
+.edcards{display:grid;gap:8px}
+.edcard{background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:12px;cursor:pointer;font-family:inherit;color:var(--sec);
+ display:flex;align-items:center;gap:16px;min-height:72px;text-align:left;width:100%;
+ transition:background 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
+.edcard:hover{color:var(--txt)}
+.edcard.on{background:var(--raised);color:var(--txt);border-color:rgba(239,233,222,.22)}
+.edcard .nm{font-size:14px;font-weight:500;display:block}
+.edcard .ds{font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.edcard .shapebox{width:76px;display:flex;justify-content:center;flex:none}
+.shape{border:1.5px solid currentColor;border-radius:6px;position:relative;flex:none}
+.shape.browser{width:64px;height:42px}
+.shape.browser::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
+ border-bottom:1.5px solid currentColor}
+.shape.browser::after{content:"";position:absolute;top:3px;left:5px;width:3px;height:3px;
+ border-radius:50%;background:currentColor;box-shadow:7px 0 0 currentColor,14px 0 0 currentColor}
+.shape.mobile{width:28px;height:50px;border-radius:7px}
+.shape.mobile::before{content:"";position:absolute;top:4px;left:50%;width:11px;height:3px;
+ margin-left:-5px;border-radius:2px;background:currentColor}
+.shape.none{width:64px;height:42px;border-style:dashed}
+.shape.none::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:1.5px;
+ background:currentColor;transform:rotate(-22deg)}
+.shape.r169{width:64px;height:36px}
+.shape.r916{width:24px;height:42px}
+.shape.r11{width:38px;height:38px}
+.edfont{font-size:16px}
+.edfont.serif{font-family:Georgia,"Times New Roman",serif}
+.edfont.mono{font-family:var(--mono);font-size:14px}
+.edfont.bolditalic{font-weight:600;font-style:italic}
+.stcanvas{display:flex;flex-direction:column;background:#0d0c0b;min-width:0}
+.ststage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;min-height:0}
+.srv .ststage video{width:100%;aspect-ratio:16/9;object-fit:contain;max-height:520px;margin-top:0;border-radius:8px;display:block}
+.stbar{display:flex;align-items:center;gap:12px;padding:12px 16px;
+ border-top:1px solid var(--line);background:var(--deep)}
+.stplay{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+ background:var(--raised);color:var(--txt);cursor:pointer;display:flex;
+ align-items:center;justify-content:center}
+.stplay svg{width:14px;height:14px;fill:currentColor}
+.sttime{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap;
+ font-variant-numeric:tabular-nums}
+.stseek{flex:1;accent-color:var(--acc);min-height:0;padding:0;border:0;background:none}
+.srv .studio .btn:disabled{background:var(--raised);color:var(--mut);opacity:1;
+ border:1px solid var(--line);box-shadow:none;cursor:not-allowed}
+@media(max-width:960px){
+ .stbody{grid-template-columns:minmax(0,1fr);grid-template-areas:"canvas" "rail" "panel"}
+ .stcanvas{grid-area:canvas}
+ .strail{grid-area:rail;flex-direction:row;overflow-x:auto;border-right:0;
+  border-top:1px solid var(--line);padding:8px}
+ .strail button{flex:1 0 auto;padding:8px 12px}
+ .strail button.on::before{left:8px;right:8px;top:auto;bottom:-8px;width:auto;height:2px}
+ .stpanel{grid-area:panel;border-right:0;border-top:1px solid var(--line);
+  max-height:none;overflow:visible}
+ .ststage{padding:12px}}
 .srv .sach{color:var(--mut);font-size:13px;line-height:1.55;margin-top:20px;
  border-top:1px solid var(--line);padding-top:16px}
 
@@ -203,34 +326,100 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
   <div class="prog" id="srvProg"><i id="srvBar"></i></div>
   <p class="status" id="srvStatus"></p>
-  <video id="srvVideo" controls playsinline></video>
-  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">Download MP4</a>
-  <div class="edit" id="srvEdit" style="display:none">
-    <h3>Edit this video</h3>
-    <p class="srvsub">Change anything, then rebuild. It renders again in 2 to 5 minutes, with no watermark</p>
-    <div class="row">
-      <div><label for="edMusic">Music</label>
-        <select id="edMusic"><option value="subtle">Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select>
-        <button class="btn ghost small" id="edPreview" type="button">Preview</button></div>
-      <div><label for="edBg">Background</label>
-        <select id="edBg"><option value="raat">Night</option><option value="baingani">Purple</option><option value="neela">Blue</option><option value="hara">Green</option><option value="sunset">Sunset</option><option value="safed">White</option></select></div>
-      <div><label for="edFont">Font style</label>
-        <select id="edFont"><option value="modern">Modern</option><option value="serif">Serif</option><option value="mono">Mono</option><option value="bolditalic">Bold Italic</option></select></div>
+  <div class="studio" id="srvStudio" style="display:none">
+    <div class="sthead">
+      <h3>Edit this video</h3>
+      <span class="stnote" id="edNote">No changes yet</span>
+      <span class="sp"></span>
+      <a class="btn ghost dl" id="srvDl" download="demobanao-video.mp4">Download MP4</a>
+      <button class="btn" id="edBtn" type="button" disabled>Rebuild video</button>
     </div>
-    <div class="row">
-      <div><label for="edTextColor">Text colour</label>
-        <select id="edTextColor"><option value="default">Default</option><option value="safed">White</option><option value="peela">Yellow</option><option value="narangi">Orange</option><option value="hara">Green</option><option value="gulabi">Pink</option><option value="neela">Blue</option><option value="kala">Black</option></select></div>
-      <div><label for="edTextSize">Text size</label>
-        <select id="edTextSize"><option value="chhota">Small</option><option value="normal" selected>Normal</option><option value="bada">Large</option></select></div>
-      <div><label for="edAspect">Video size</label>
-        <select id="edAspect"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Reels and Shorts</option><option value="1:1">1:1 Square</option></select></div>
+    <div class="stbody">
+      <nav class="strail" role="tablist" aria-label="Edit settings">
+      <button type="button" class="on" data-tab="music" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Music</button>
+      <button type="button" class="" data-tab="background" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>Background</button>
+      <button type="button" class="" data-tab="text" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+      <button type="button" class="" data-tab="frame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Frame</button>
+      <button type="button" class="" data-tab="size" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Size</button>
+      </nav>
+      <div class="stpanel">
+      <div class="edpane on" data-pane="music">
+        <h4>Music</h4>
+        <div class="edlist">
+        <button class="edrow" type="button" data-set="music" data-val="subtle"><span class="dot"></span><span class="grow"><span class="nm">Light</span><span class="ds">Soft and quiet</span></span><span class="edplay" data-preview="subtle" role="button" tabindex="0" aria-label="Preview Light"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
+        <button class="edrow" type="button" data-set="music" data-val="calm"><span class="dot"></span><span class="grow"><span class="nm">Calm</span><span class="ds">Slow and peaceful</span></span><span class="edplay" data-preview="calm" role="button" tabindex="0" aria-label="Preview Calm"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
+        <button class="edrow" type="button" data-set="music" data-val="upbeat"><span class="dot"></span><span class="grow"><span class="nm">Fast</span><span class="ds">Bright and quick</span></span><span class="edplay" data-preview="upbeat" role="button" tabindex="0" aria-label="Preview Fast"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
+        <button class="edrow" type="button" data-set="music" data-val="cinematic"><span class="dot"></span><span class="grow"><span class="nm">Cinematic</span><span class="ds">Deep, film like</span></span><span class="edplay" data-preview="cinematic" role="button" tabindex="0" aria-label="Preview Cinematic"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
+        <button class="edrow" type="button" data-set="music" data-val="happy"><span class="dot"></span><span class="grow"><span class="nm">Happy</span><span class="ds">Cheerful and bright</span></span><span class="edplay" data-preview="happy" role="button" tabindex="0" aria-label="Preview Happy"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
+        <button class="edrow" type="button" data-set="music" data-val="none"><span class="dot"></span><span class="grow"><span class="nm">Mute</span><span class="ds">Voice only, no music</span></span></button>
+        </div>
+      </div>
+      <div class="edpane" data-pane="background">
+        <h4>Background</h4>
+        <div class="edswatches">
+        <button class="edswatch" type="button" data-set="bg" data-val="raat"><span class="tile" style="background:#141a2e"></span><span class="nm">Night</span></button>
+        <button class="edswatch" type="button" data-set="bg" data-val="baingani"><span class="tile" style="background:#2a0d4d"></span><span class="nm">Purple</span></button>
+        <button class="edswatch" type="button" data-set="bg" data-val="neela"><span class="tile" style="background:#06264f"></span><span class="nm">Blue</span></button>
+        <button class="edswatch" type="button" data-set="bg" data-val="hara"><span class="tile" style="background:#06331f"></span><span class="nm">Green</span></button>
+        <button class="edswatch" type="button" data-set="bg" data-val="sunset"><span class="tile" style="background:#4d1230"></span><span class="nm">Sunset</span></button>
+        <button class="edswatch" type="button" data-set="bg" data-val="safed"><span class="tile" style="background:#f2f4fa"></span><span class="nm">White</span></button>
+        </div>
+      </div>
+      <div class="edpane" data-pane="text">
+        <h4>Text</h4>
+        <p class="edlabel">Font style</p>
+        <div class="edlist">
+        <button class="edrow" type="button" data-set="font" data-val="modern"><span class="dot"></span><span class="grow"><span class="nm edfont ">Modern</span><span class="ds">Clean and simple</span></span></button>
+        <button class="edrow" type="button" data-set="font" data-val="serif"><span class="dot"></span><span class="grow"><span class="nm edfont serif">Serif</span><span class="ds">Classic book style</span></span></button>
+        <button class="edrow" type="button" data-set="font" data-val="mono"><span class="dot"></span><span class="grow"><span class="nm edfont mono">Mono</span><span class="ds">Typewriter style</span></span></button>
+        <button class="edrow" type="button" data-set="font" data-val="bolditalic"><span class="dot"></span><span class="grow"><span class="nm edfont bolditalic">Bold Italic</span><span class="ds">Strong and slanted</span></span></button>
+        </div>
+        <p class="edlabel">Text colour</p>
+        <div class="eddots">
+          <button class="eddot" type="button" data-set="textColor" data-val="default" data-name="Default" aria-label="Text colour Default">A</button>
+          <button class="eddot" type="button" data-set="textColor" data-val="safed" data-name="White" aria-label="Text colour White" style="background:#ffffff"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="peela" data-name="Yellow" aria-label="Text colour Yellow" style="background:#ffd60a"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="narangi" data-name="Orange" aria-label="Text colour Orange" style="background:#ff8a3d"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="hara" data-name="Green" aria-label="Text colour Green" style="background:#3ddc84"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="gulabi" data-name="Pink" aria-label="Text colour Pink" style="background:#ff6bb5"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="neela" data-name="Blue" aria-label="Text colour Blue" style="background:#4da3ff"></button>
+          <button class="eddot" type="button" data-set="textColor" data-val="kala" data-name="Black" aria-label="Text colour Black" style="background:#141a2a"></button>
+          <span class="eddotname" id="edColorName">Default</span>
+        </div>
+        <p class="edlabel">Text size</p>
+        <div class="edseg">
+          <button type="button" data-set="textSize" data-val="chhota">Small</button>
+          <button type="button" data-set="textSize" data-val="normal">Normal</button>
+          <button type="button" data-set="textSize" data-val="bada">Large</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="edCap" checked> Show captions</label>
+      </div>
+      <div class="edpane" data-pane="frame">
+        <h4>Website frame</h4>
+        <div class="edcards">
+        <button class="edcard" type="button" data-set="mockup" data-val="browser"><span class="shapebox"><span class="shape browser"></span></span><span><span class="nm">Browser</span><span class="ds">Desktop window</span></span></button>
+        <button class="edcard" type="button" data-set="mockup" data-val="mobile"><span class="shapebox"><span class="shape mobile"></span></span><span><span class="nm">Mobile</span><span class="ds">Phone screen</span></span></button>
+        <button class="edcard" type="button" data-set="mockup" data-val="none"><span class="shapebox"><span class="shape none"></span></span><span><span class="nm">No frame</span><span class="ds">Site full size</span></span></button>
+        </div>
+      </div>
+      <div class="edpane" data-pane="size">
+        <h4>Video size</h4>
+        <div class="edcards">
+        <button class="edcard" type="button" data-set="aspect" data-val="16:9"><span class="shapebox"><span class="shape r169"></span></span><span><span class="nm">16:9</span><span class="ds">YouTube</span></span></button>
+        <button class="edcard" type="button" data-set="aspect" data-val="9:16"><span class="shapebox"><span class="shape r916"></span></span><span><span class="nm">9:16</span><span class="ds">Reels and Shorts</span></span></button>
+        <button class="edcard" type="button" data-set="aspect" data-val="1:1"><span class="shapebox"><span class="shape r11"></span></span><span><span class="nm">1:1</span><span class="ds">Square</span></span></button>
+        </div>
+      </div>
+      </div>
+      <div class="stcanvas">
+        <div class="ststage"><video id="srvVideo" playsinline></video></div>
+        <div class="stbar">
+          <button class="stplay" id="stPlay" type="button" aria-label="Play or pause"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></button>
+          <span class="sttime" id="stTime">0:00 / 0:00</span>
+          <input class="stseek" id="stSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        </div>
+      </div>
     </div>
-    <div class="row">
-      <div><label for="edMockup">Website frame</label>
-        <select id="edMockup"><option value="browser">Browser frame</option><option value="mobile">Mobile frame</option><option value="none">No frame</option></select></div>
-      <div><label class="chk"><input type="checkbox" id="edCap" checked> Show captions</label></div>
-    </div>
-    <button class="btn" id="edBtn" type="button">Rebuild with these settings</button>
   </div>
   <p class="sach">Free, with no payment. One video at a time, taking 2 to 5 minutes. Download it right away, because it is not stored forever.</p>
 </div>
@@ -782,7 +971,7 @@ $('#renderBtn').onclick=async()=>{
   var SERVER = "https://raju124-demobanao.hf.space";
   var $ = function(id){ return document.getElementById(id); };
   var btn=$("srvBtn"), status=$("srvStatus"), bar=$("srvBar"), prog=$("srvProg"),
-      vid=$("srvVideo"), dl=$("srvDl"), editBox=$("srvEdit"), edBtn=$("edBtn");
+      vid=$("srvVideo"), dl=$("srvDl"), editBox=$("srvStudio"), edBtn=$("edBtn");
   if(!btn) return;
   var t0=0, timer=null, busy=false, lastUrl="";
   var urlInput=$("srvUrl");
@@ -879,12 +1068,16 @@ $('#renderBtn').onclick=async()=>{
     throw new Error("Connection to the server broke. Try again.");
   }
 
+  // Editor state: wahi 10 field jo server samajhta hai
+  var edState = {music:"subtle", bg:"raat", font:"modern", textColor:"default",
+                 textSize:"normal", aspect:"16:9", mockup:"browser", cap:true};
+  var builtState = null;
   function currentData(edit){
     if(edit){
-      return [lastUrl, $("srvLang").value, $("edAspect").value,
-              $("edMusic").value, $("edCap").checked,
-              $("edBg").value, $("edFont").value, $("edTextColor").value,
-              $("edTextSize").value, $("edMockup").value];
+      return [lastUrl, $("srvLang").value, edState.aspect,
+              edState.music, edState.cap,
+              edState.bg, edState.font, edState.textColor,
+              edState.textSize, edState.mockup];
     }
     return [urlInput.value.trim(), $("srvLang").value, $("srvAspect").value,
             $("srvMusic").value, $("srvCap").checked,
@@ -926,24 +1119,29 @@ $('#renderBtn').onclick=async()=>{
       var dlUrl = (out[1] && out[1].url) || playUrl;
       if(!playUrl) throw new Error("Video was made but the link is missing. Try again.");
       lastUrl = url.trim();
-      vid.src = playUrl; vid.style.display = "block";
-      dl.href = dlUrl; dl.style.display = "block";
+      vid.src = playUrl;
+      dl.href = dlUrl;
       setBar(100);
       say("Your video is ready. Download it now, because it is not stored forever.");
       if(editBox){
-        if(!edit){ // first video: prefill Edit with the settings just used
-          $("edMusic").value = $("srvMusic").value;
-          $("edAspect").value = $("srvAspect").value;
-          $("edCap").checked = $("srvCap").checked;
+        if(!edit){ // first video: editor starts from the settings just used
+          edState.music = $("srvMusic").value;
+          edState.aspect = $("srvAspect").value;
+          edState.cap = $("srvCap").checked;
         }
+        builtState = Object.assign({}, edState);
+        renderEditor();
+        var hero = document.querySelector(".hero");
+        if(hero) hero.classList.add("editing");
         editBox.style.display = "block";
+        editBox.scrollIntoView({behavior:"smooth", block:"nearest"});
       }
     }catch(e){
       prog.style.display = "none";
       say(e.message || "Something went wrong. Try again.", true);
     }finally{
       clearInterval(timer); busy = false; syncBtn();
-      if(edBtn) edBtn.disabled = false;
+      syncRebuild();
     }
   }
   btn.addEventListener("click", function(){ run(false); });
@@ -958,15 +1156,17 @@ $('#renderBtn').onclick=async()=>{
     happy:     {c:[[261.63,329.63,392],[349.23,440,523.25]], d:1.2, arp:6}
   };
   var audioCtx=null, previewNodes=[], previewTimer=null;
+  var playingStyle = null;
   function stopPreview(){
     previewNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
-    previewNodes=[]; clearTimeout(previewTimer);
-    var b=$("edPreview"); if(b) b.textContent="Preview";
+    previewNodes=[]; clearTimeout(previewTimer); playingStyle = null;
+    document.querySelectorAll("[data-preview]").forEach(function(b){
+      b.classList.remove("playing"); b.innerHTML = PLAY_SVG;
+    });
   }
-  function playPreview(){
-    var style=$("edMusic").value, b=$("edPreview");
-    if(style==="none"){ say("Mute selected, voice only and no music"); return; }
-    if(previewNodes.length){ stopPreview(); return; }
+  function playPreview(style, btnEl){
+    if(playingStyle === style){ stopPreview(); return; }
+    stopPreview();
     var spec=CHORDS[style]; if(!spec) return;
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended") audioCtx.resume();
@@ -1009,13 +1209,92 @@ $('#renderBtn').onclick=async()=>{
         }
       }
     });
-    b.textContent="Stop";
+    playingStyle = style;
+    if(btnEl){ btnEl.classList.add("playing"); btnEl.innerHTML = STOP_SVG; }
     previewTimer=setTimeout(stopPreview, spec.c.length*spec.d*1000+300);
   }
-  var prevBtn=$("edPreview");
-  if(prevBtn) prevBtn.addEventListener("click", playPreview);
-  var edMusic=$("edMusic");
-  if(edMusic) edMusic.addEventListener("change", stopPreview);
+
+  // ---- studio wiring: rail, choices, rebuild only after a change ----
+  var PLAY_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>';
+  var STOP_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3h8v8H3z"/></svg>';
+  var PAUSE_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>';
+  function changeCount(){
+    if(!builtState) return 0;
+    var n = 0;
+    for(var k in edState) if(edState[k] !== builtState[k]) n++;
+    return n;
+  }
+  function syncRebuild(){
+    if(!edBtn) return;
+    var n = changeCount();
+    edBtn.disabled = busy || n === 0;
+    var note = $("edNote");
+    if(note) note.textContent = busy ? "Rebuilding, wait a little"
+      : n === 0 ? "No changes yet"
+      : n + (n === 1 ? " change" : " changes") + " ready";
+  }
+  function renderEditor(){
+    document.querySelectorAll("[data-set]").forEach(function(b){
+      b.classList.toggle("on", edState[b.dataset.set] === b.dataset.val);
+    });
+    var cap = $("edCap"); if(cap) cap.checked = edState.cap;
+    var sel = document.querySelector('[data-set="textColor"].on');
+    var nm = $("edColorName");
+    if(nm && sel) nm.textContent = sel.dataset.name;
+    syncRebuild();
+  }
+  document.querySelectorAll(".strail button").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".strail button").forEach(function(x){
+        x.classList.toggle("on", x === t);
+        x.setAttribute("aria-selected", x === t ? "true" : "false");
+      });
+      document.querySelectorAll(".edpane").forEach(function(p){
+        p.classList.toggle("on", p.dataset.pane === t.dataset.tab);
+      });
+    });
+  });
+  document.querySelectorAll("[data-set]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      if(e.target.closest && e.target.closest("[data-preview]")) return;
+      edState[b.dataset.set] = b.dataset.val;
+      renderEditor();
+    });
+  });
+  document.querySelectorAll("[data-preview]").forEach(function(b){
+    function go(e){ e.stopPropagation(); playPreview(b.dataset.preview, b); }
+    b.addEventListener("click", go);
+    b.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); }
+    });
+  });
+  var edCapEl = $("edCap");
+  if(edCapEl) edCapEl.addEventListener("change", function(){
+    edState.cap = edCapEl.checked; syncRebuild();
+  });
+
+  // ---- player patti: play, seek, time ----
+  var stPlay = $("stPlay"), stSeek = $("stSeek"), stTime = $("stTime");
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    return Math.floor(s/60) + ":" + ("0" + Math.floor(s%60)).slice(-2);
+  }
+  if(stPlay) stPlay.addEventListener("click", function(){
+    if(vid.paused) vid.play(); else vid.pause();
+  });
+  vid.addEventListener("play", function(){ if(stPlay) stPlay.innerHTML = PAUSE_SVG; });
+  vid.addEventListener("pause", function(){ if(stPlay) stPlay.innerHTML = PLAY_SVG; });
+  vid.addEventListener("loadedmetadata", function(){
+    if(stTime) stTime.textContent = "0:00 / " + fmt(vid.duration);
+  });
+  vid.addEventListener("timeupdate", function(){
+    if(stTime) stTime.textContent = fmt(vid.currentTime) + " / " + fmt(vid.duration);
+    if(stSeek && vid.duration) stSeek.value = Math.round(vid.currentTime / vid.duration * 1000);
+  });
+  if(stSeek) stSeek.addEventListener("input", function(){
+    if(vid.duration) vid.currentTime = stSeek.value / 1000 * vid.duration;
+  });
+  renderEditor();
 
   // Link passed in the URL (?url=) fills the panel.
   var q = new URLSearchParams(location.search).get("url");
