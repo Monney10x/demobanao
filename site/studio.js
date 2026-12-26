@@ -1,5 +1,5 @@
 (function () {
-  var SERVER = "";
+  var SERVER = "https://raju124-demobanao.hf.space";
   var $ = function (id) { return document.getElementById(id); };
 
   var urlInput = $("srvUrl");
@@ -34,7 +34,15 @@
   var popCountEl = $("stPopCount");
   var popGridEl = $("stPopGrid");
 
+  var bgWallpaperPane = $("stBgWallpaperPane");
+  var bgColorPane = $("stBgColorPane");
+  var bgImagePane = $("stBgImagePane");
+  var bgImgBtn = $("stBgImgBtn");
+  var bgImgInput = $("stBgImgInput");
+  var bgImgPreview = $("stBgImgPreview");
+  var bgImgClearBtn = $("stBgImgClear");
   var bgGradBox = $("stBgGradBox");
+  var colorsLabelEl = $("stColorsLabel");
   var addStopBtn = $("stAddStopBtn");
   var stopsListEl = $("stStopsList");
   var gradBarEl = $("stGradBar");
@@ -103,6 +111,11 @@
     safed: { css: "linear-gradient(160deg,#ffffff 0%,#e6ebf6 100%)", txt: "#141a2a", label: "White" }
   };
 
+  var BG_MESHES = {
+    aurora: { css: "radial-gradient(circle at 22% 24%,rgba(236,72,153,0.75),transparent 52%),radial-gradient(circle at 78% 76%,rgba(59,130,246,0.78),transparent 55%),#09090b", txt: "#f5efff", label: "Aurora", serverBg: "baingani" },
+    ember: { css: "radial-gradient(circle at 26% 22%,rgba(255,106,26,0.78),transparent 54%),radial-gradient(circle at 80% 78%,rgba(124,45,18,0.85),transparent 58%),#0b0e17", txt: "#fff2e8", label: "Ember", serverBg: "sunset" }
+  };
+
   var FONT_STYLES = {
     modern: { css: '"DM Sans",system-ui,sans-serif', style: "normal", weight: "500", label: "Modern" },
     serif: { css: '"Noto Serif",Georgia,serif', style: "normal", weight: "500", label: "Serif" },
@@ -130,8 +143,10 @@
     { id: "chromeLight", cat: "browser", mockup: "browser", chrome: "browser", theme: "light", label: "Browser", thumb: "" },
     { id: "chromeGlass", cat: "browser", mockup: "browser", chrome: "browser", theme: "glass", label: "Glass", thumb: "is-glass" },
     { id: "browserDark", cat: "browser", mockup: "browser", chrome: "browser", theme: "dark", label: "Browser Dark", thumb: "is-dark" },
-    { id: "iphoneSlim", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "dark", label: "Mobile", thumb: "is-mobile" },
-    { id: "mobileGlass", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "glass", label: "Glass Mobile", thumb: "is-mobile" },
+    { id: "iphoneSlim", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "dark", label: "iPhone Slim", thumb: "is-mobile is-dark" },
+    { id: "mobileGlass", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "glass", label: "Glass Curve", thumb: "is-mobile" },
+    { id: "hardShell", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "light", label: "Hard Shell", thumb: "is-mobile" },
+    { id: "s24Ultra", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "dark", label: "S24 Ultra", thumb: "is-mobile is-dark" },
     { id: "ideDark", cat: "ide", mockup: "browser", chrome: "ide", theme: "dark", label: "Code IDE", thumb: "is-ide", ideFile: "index.tsx" },
     { id: "ideApp", cat: "ide", mockup: "browser", chrome: "ide", theme: "dark", label: "IDE Python", thumb: "is-ide", ideFile: "app.py" },
     { id: "none", cat: "browser", mockup: "none", chrome: "none", theme: "dark", label: "No Frame", thumb: "is-none" }
@@ -148,7 +163,28 @@
     triangle: '<svg viewBox="0 0 24 24" fill="rgba(34,197,94,0.22)" stroke="#4ade80" stroke-width="2"><polygon points="12 3 21 19 3 19"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="rgba(250,204,21,0.28)" stroke="#facc15" stroke-width="1.8"><polygon points="12 2 15 8.5 22 9.5 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.5 9 8.5"/></svg>',
-    badge: '<svg viewBox="0 0 24 24" fill="rgba(168,85,247,0.24)" stroke="#c084fc" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/></svg>'
+    heart: '<svg viewBox="0 0 24 24" fill="rgba(244,63,94,0.24)" stroke="#fb7185" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+    speech: '<svg viewBox="0 0 24 24" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.1A8 8 0 1 1 21 12z"/></svg>',
+    hexagon: '<svg viewBox="0 0 24 24" fill="rgba(168,85,247,0.22)" stroke="#c084fc" stroke-width="2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/></svg>',
+    diamond: '<svg viewBox="0 0 24 24" fill="rgba(45,212,191,0.22)" stroke="#2dd4bf" stroke-width="2"><polygon points="12 2 22 12 12 22 2 12"/></svg>',
+    badge: '<svg viewBox="0 0 24 24" fill="rgba(168,85,247,0.24)" stroke="#c084fc" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="rgba(250,204,21,0.24)" stroke="#fde047" stroke-width="1.8"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>',
+    ring: '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>'
+  };
+
+  var GRAPHIC_SVGS = {
+    glowAmber: '<svg viewBox="0 0 24 24"><defs><radialGradient id="dbGa"><stop offset="0%" stop-color="#ff6a1a" stop-opacity="0.95"/><stop offset="100%" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#dbGa)"/></svg>',
+    glowBlue: '<svg viewBox="0 0 24 24"><defs><radialGradient id="dbGb"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.95"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#dbGb)"/></svg>',
+    glowViolet: '<svg viewBox="0 0 24 24"><defs><radialGradient id="dbGv"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.95"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#dbGv)"/></svg>',
+    glowMint: '<svg viewBox="0 0 24 24"><defs><radialGradient id="dbGm"><stop offset="0%" stop-color="#22c55e" stop-opacity="0.95"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="11" fill="url(#dbGm)"/></svg>',
+    sparkles: '<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>',
+    cursor: '<svg viewBox="0 0 24 24" fill="#ffffff" stroke="#18181b" stroke-width="1.5"><polygon points="4 3 19 11 11 13 9 20"/></svg>',
+    playBadge: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff6a1a"/><polygon points="10 8 17 12 10 16" fill="#ffffff"/></svg>',
+    verified: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b82f6"/><polyline points="8.5 12.5 11 15 16 9.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="#f97316"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-3 1.5-5.5 3-7 0 2 1 3 2 3-1-2 0-4 0-6z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="#facc15"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg>',
+    ribbon: '<svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 21 12 18.5 17 21 15.5 14"/></svg>'
   };
 
   function defaultState() {
@@ -159,6 +195,8 @@
       captions: $("srvCap") ? $("srvCap").checked : true,
       captionText: "Your narrated caption preview",
       bg: "raat",
+      bgMesh: "",
+      bgImageUrl: "",
       bgMode: "wallpaper",
       bgColorMode: "gradient",
       bgType: "linear",
@@ -327,23 +365,29 @@
   }
 
   function saveStudioState() {
+    var payload = cloneState(state);
     try {
-      var payload = cloneState(state);
       localStorage.setItem(storageKey(lastUrl), JSON.stringify(payload));
-      if (saveBtn) {
-        saveBtn.classList.add("is-saved");
-        var span = saveBtn.querySelector("span");
-        if (span) span.textContent = "Saved";
-        clearTimeout(saveResetTimer);
-        saveResetTimer = setTimeout(function () {
-          saveBtn.classList.remove("is-saved");
-          if (span) span.textContent = "Save";
-        }, 1600);
-      }
-      sayStudio("Studio edits saved in this browser", false);
     } catch {
-      sayStudio("Could not save edits in browser storage", true);
+      try {
+        payload.bgImageUrl = "";
+        localStorage.setItem(storageKey(lastUrl), JSON.stringify(payload));
+      } catch {
+        sayStudio("Could not save edits in browser storage", true);
+        return;
+      }
     }
+    if (saveBtn) {
+      saveBtn.classList.add("is-saved");
+      var span = saveBtn.querySelector("span");
+      if (span) span.textContent = "Saved";
+      clearTimeout(saveResetTimer);
+      saveResetTimer = setTimeout(function () {
+        saveBtn.classList.remove("is-saved");
+        if (span) span.textContent = "Save";
+      }, 1600);
+    }
+    sayStudio("Studio edits saved in this browser", false);
   }
 
   function tryLoadSavedState(url) {
@@ -382,9 +426,18 @@
 
   function computeBackdropCss() {
     if (state.bgMode === "none") return "transparent";
+    if (state.bgMode === "image") {
+      if (state.bgImageUrl) {
+        return 'url("' + state.bgImageUrl.replace(/"/g, '\\"') + '") center/cover no-repeat';
+      }
+      return (BG_STYLES[state.bg] || BG_STYLES.raat).css;
+    }
     if (state.bgMode === "color") {
       if (state.bgColorMode === "solid") return state.bgSolid || "#27272a";
       return computeGradientCss();
+    }
+    if (state.bgMode === "wallpaper" && state.bgMesh && BG_MESHES[state.bgMesh]) {
+      return BG_MESHES[state.bgMesh].css;
     }
     return (BG_STYLES[state.bg] || BG_STYLES.raat).css;
   }
@@ -463,6 +516,25 @@
     if (spec.ideFile) state.ideFile = spec.ideFile;
   }
 
+  function mockupThumbInnerHtml(item) {
+    if (!item || item.chrome === "none") {
+      return '<div class="db-mini-win"></div>';
+    }
+    if (item.chrome === "mobile") {
+      return '<div class="db-mini-win"><div class="db-mini-notch"></div></div>';
+    }
+    if (item.chrome === "ide") {
+      return (
+        '<div class="db-mini-win">' +
+          '<div class="db-mini-chrome"><i class="r"></i><i class="y"></i><i class="g"></i></div>' +
+          '<div class="db-mini-ide-body"><span></span><span></span><span></span></div>' +
+        "</div>"
+      );
+    }
+    var dots = item.theme === "glass" ? "<i></i><i></i><i></i>" : '<i class="r"></i><i class="y"></i><i class="g"></i>';
+    return '<div class="db-mini-win"><div class="db-mini-chrome">' + dots + '<span class="db-mini-pill"></span></div></div>';
+  }
+
   function renderMockupPopover() {
     if (!popGridEl || !popCountEl) return;
     var items = MOCKUP_GALLERY.filter(function (item) {
@@ -474,7 +546,7 @@
       var thumbCls = item.thumb ? " " + item.thumb : "";
       return (
         '<button class="db-pop-card' + activeCls + '" type="button" data-pop-pick="' + item.id + '">' +
-          '<div class="db-pop-thumb' + thumbCls + '"><div class="db-mini-win"></div></div>' +
+          '<div class="db-pop-thumb' + thumbCls + '">' + mockupThumbInnerHtml(item) + "</div>" +
           "<span>" + escHtml(item.label) + "</span>" +
         "</button>"
       );
@@ -508,13 +580,18 @@
     items.forEach(function (item) {
       var el = document.createElement("div");
       var isSel = item.id === selectedOverlayId;
-      el.className = "db-stage-item" + (item.kind === "text" ? " is-text-item" : "") + (isSel ? " is-selected" : "");
+      el.className = "db-stage-item" +
+        (item.kind === "text" ? " is-text-item" : "") +
+        (item.kind === "graphic" ? " is-graphic-item" : "") +
+        (isSel ? " is-selected" : "");
       el.dataset.overlayId = item.id;
       el.style.left = item.x + "%";
       el.style.top = item.y + "%";
 
       if (item.kind === "shape") {
         el.innerHTML = SHAPE_SVGS[item.shape] || SHAPE_SVGS.square;
+      } else if (item.kind === "graphic") {
+        el.innerHTML = GRAPHIC_SVGS[item.graphic] || GRAPHIC_SVGS.sparkles;
       } else if (item.kind === "text") {
         el.textContent = item.label || "Callout";
         el.title = "Drag to move or double click to edit text";
@@ -629,16 +706,18 @@
     var hostLabel = localFileName || hostFromUrl(lastUrl) || (hasVideo ? "Demo clip" : "No media");
     var bgLabel = state.bgMode === "none"
       ? "Transparent"
-      : state.bgMode === "color"
-        ? (state.bgColorMode === "solid" ? state.bgSolid.toUpperCase() : state.bgType.charAt(0).toUpperCase() + state.bgType.slice(1) + " gradient")
-        : (BG_STYLES[state.bg] || BG_STYLES.raat).label;
+      : state.bgMode === "image"
+        ? (state.bgImageUrl ? "Custom image" : "Image backdrop")
+        : state.bgMode === "color"
+          ? (state.bgColorMode === "solid" ? state.bgSolid.toUpperCase() : state.bgType.charAt(0).toUpperCase() + state.bgType.slice(1) + " gradient")
+          : (state.bgMesh && BG_MESHES[state.bgMesh] ? BG_MESHES[state.bgMesh].label : (BG_STYLES[state.bg] || BG_STYLES.raat).label);
     var mockLabel = (MOCKUP_BY_ID[state.mockupPreset] || MOCKUP_BY_ID.macosDark).label;
 
     var html = "";
 
     (state.overlays || []).forEach(function (ov) {
       var activeCls = ov.id === selectedOverlayId ? " is-active" : "";
-      var kindSub = ov.kind === "text" ? "Text callout" : ov.kind === "image" ? "Uploaded image" : "Shape element";
+      var kindSub = ov.kind === "text" ? "Text callout" : ov.kind === "image" ? "Uploaded image" : ov.kind === "graphic" ? "Graphic element" : "Shape element";
       html += '<div class="db-layer-row' + activeCls + '" data-layer-overlay="' + ov.id + '">' +
         '<span class="db-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 19 15 5 15"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span>' +
         '<div class="db-layer-meta"><div class="db-layer-name">' + escHtml(ov.label || "Element") + '</div><div class="db-layer-sub">' + escHtml(kindSub) + "</div></div>" +
@@ -823,17 +902,34 @@
     });
 
     // Background subtabs & mode panes
-    var isColorMode = state.bgMode === "color";
+    var bgTabKey = state.bgMode === "color" ? "color" : (state.bgMode === "image" ? "image" : "wallpaper");
+    var isColorMode = bgTabKey === "color";
+    var isImageMode = bgTabKey === "image";
     studioEl.querySelectorAll("[data-bg-tab]").forEach(function (btn) {
-      btn.classList.toggle("is-active", (btn.dataset.bgTab === "color") === isColorMode);
+      btn.classList.toggle("is-active", btn.dataset.bgTab === bgTabKey);
     });
-    if ($("stBgWallpaperPane")) $("stBgWallpaperPane").style.display = isColorMode ? "none" : "block";
-    if ($("stBgColorPane")) $("stBgColorPane").style.display = isColorMode ? "block" : "none";
+    if (bgWallpaperPane) bgWallpaperPane.style.display = bgTabKey === "wallpaper" ? "block" : "none";
+    if (bgColorPane) bgColorPane.style.display = isColorMode ? "block" : "none";
+    if (bgImagePane) bgImagePane.style.display = isImageMode ? "block" : "none";
 
     studioEl.querySelectorAll("[data-bg]").forEach(function (btn) {
-      btn.classList.toggle("is-active", state.bgMode === "wallpaper" && btn.dataset.bg === state.bg);
+      btn.classList.toggle("is-active", state.bgMode === "wallpaper" && !state.bgMesh && btn.dataset.bg === state.bg);
+    });
+    studioEl.querySelectorAll("[data-wallpaper-mesh]").forEach(function (btn) {
+      btn.classList.toggle("is-active", state.bgMode === "wallpaper" && state.bgMesh === btn.dataset.wallpaperMesh);
     });
     if ($("stBgNoneBtn")) $("stBgNoneBtn").classList.toggle("is-active", state.bgMode === "none");
+
+    if (bgImgPreview) {
+      if (state.bgImageUrl) {
+        bgImgPreview.style.backgroundImage = 'url("' + state.bgImageUrl.replace(/"/g, '\\"') + '")';
+        bgImgPreview.classList.add("is-show");
+      } else {
+        bgImgPreview.style.backgroundImage = "";
+        bgImgPreview.classList.remove("is-show");
+      }
+    }
+    if (bgImgClearBtn) bgImgClearBtn.style.display = state.bgImageUrl ? "block" : "none";
 
     studioEl.querySelectorAll("[data-bg-colormode]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.bgColormode === state.bgColorMode);
@@ -851,13 +947,19 @@
     if ($("stBgAngleVal")) $("stBgAngleVal").textContent = state.bgAngle + "°";
 
     var stops = normalizeStops(state.bgStops);
+    if (colorsLabelEl) colorsLabelEl.textContent = "Colors (" + stops.length + ")";
     studioEl.querySelectorAll("[data-color-preset]").forEach(function (btn) {
       var match = isColorMode &&
-        ((state.bgColorMode === "solid" && btn.dataset.c1.toLowerCase() === (state.bgSolid || "").toLowerCase()) ||
-          (state.bgColorMode === "gradient" &&
-            stops[0] && stops[1] &&
-            btn.dataset.c1.toLowerCase() === stops[0].color.toLowerCase() &&
-            btn.dataset.c2.toLowerCase() === stops[1].color.toLowerCase()));
+        state.bgColorMode === "gradient" &&
+        stops[0] && stops[1] &&
+        btn.dataset.c1.toLowerCase() === stops[0].color.toLowerCase() &&
+        btn.dataset.c2.toLowerCase() === stops[1].color.toLowerCase();
+      btn.classList.toggle("is-active", Boolean(match));
+    });
+    studioEl.querySelectorAll("[data-solid-preset]").forEach(function (btn) {
+      var match = isColorMode &&
+        state.bgColorMode === "solid" &&
+        btn.dataset.solidPreset.toLowerCase() === (state.bgSolid || "").toLowerCase();
       btn.classList.toggle("is-active", Boolean(match));
     });
 
@@ -882,6 +984,7 @@
     if ($("stMockupHeroLabel")) $("stMockupHeroLabel").textContent = preset.label;
     if ($("stMockupHeroArt")) {
       $("stMockupHeroArt").className = "db-mockup-hero-art" + (preset.thumb ? " " + preset.thumb : "");
+      $("stMockupHeroArt").innerHTML = mockupThumbInnerHtml(preset);
     }
     studioEl.querySelectorAll("[data-mockup-preset]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.mockupPreset === state.mockupPreset);
@@ -1461,6 +1564,7 @@
     $("stBgNoneBtn").addEventListener("click", function () {
       pushHistory();
       state.bgMode = "none";
+      state.bgMesh = "";
       syncAll();
     });
   }
@@ -1469,10 +1573,55 @@
     btn.addEventListener("click", function () {
       pushHistory();
       state.bgMode = "wallpaper";
+      state.bgMesh = "";
       state.bg = btn.dataset.bg;
       syncAll();
     });
   });
+
+  studioEl.querySelectorAll("[data-wallpaper-mesh]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pushHistory();
+      state.bgMode = "wallpaper";
+      state.bgMesh = btn.dataset.wallpaperMesh;
+      state.bg = btn.dataset.serverBg || "raat";
+      syncAll();
+    });
+  });
+
+  if (bgImgBtn && bgImgInput) {
+    bgImgBtn.addEventListener("click", function () {
+      bgImgInput.click();
+    });
+    bgImgInput.addEventListener("change", function () {
+      var file = bgImgInput.files && bgImgInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        sayStudio("Please select an image file", true);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (typeof reader.result === "string") {
+          pushHistory();
+          state.bgMode = "image";
+          state.bgImageUrl = reader.result;
+          syncAll();
+        }
+      };
+      reader.readAsDataURL(file);
+      bgImgInput.value = "";
+    });
+  }
+
+  if (bgImgClearBtn) {
+    bgImgClearBtn.addEventListener("click", function () {
+      pushHistory();
+      state.bgImageUrl = "";
+      if (state.bgMode === "image") state.bgMode = "wallpaper";
+      syncAll();
+    });
+  }
 
   studioEl.querySelectorAll("[data-bg-colormode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1487,6 +1636,7 @@
     btn.addEventListener("click", function () {
       pushHistory();
       state.bgMode = "color";
+      state.bgColorMode = "gradient";
       state.bgType = btn.dataset.bgType;
       syncAll();
     });
@@ -1496,11 +1646,23 @@
     btn.addEventListener("click", function () {
       pushHistory();
       state.bgMode = "color";
+      state.bgColorMode = "gradient";
       state.bgStops = [
         { color: btn.dataset.c1, pos: 0 },
         { color: btn.dataset.c2, pos: 100 }
       ];
       state.bgSolid = btn.dataset.c1;
+      if (btn.dataset.serverBg) state.bg = btn.dataset.serverBg;
+      syncAll();
+    });
+  });
+
+  studioEl.querySelectorAll("[data-solid-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pushHistory();
+      state.bgMode = "color";
+      state.bgColorMode = "solid";
+      state.bgSolid = btn.dataset.solidPreset;
       if (btn.dataset.serverBg) state.bg = btn.dataset.serverBg;
       syncAll();
     });
@@ -1659,6 +1821,16 @@
         kind: "shape",
         shape: btn.dataset.addShape,
         label: btn.dataset.label || btn.dataset.addShape
+      });
+    });
+  });
+
+  studioEl.querySelectorAll("[data-add-graphic]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      addOverlay({
+        kind: "graphic",
+        graphic: btn.dataset.addGraphic,
+        label: btn.dataset.label || btn.dataset.addGraphic
       });
     });
   });
