@@ -370,8 +370,9 @@
     "Queued for processing",
     "AI is analyzing your site and writing the script",
     "Script ready",
-    "Generating narration audio",
     "Recording scenes",
+    "Editing scenes",
+    "Generating narration audio",
     "Combining into final video"
   ];
   var currentStepIdx = 0;
@@ -382,9 +383,10 @@
     var s = String(desc || "").toLowerCase();
     if (!s) return -1;
     if (/script\s+(is\s+)?(ready|done|complete|generated|finished)|ready\s+script/.test(s)) return 2;
-    if (/audio|voice|narrat|tts|speech|dub|sound/.test(s)) return 3;
-    if (/record|scene|captur|playwright|screenshot|scroll|frame/.test(s)) return 4;
-    if (/combin|merg|final|ffmpeg|encod|mux|stitch|render|export|assembl/.test(s)) return 5;
+    if (/combin|merg|final|ffmpeg|encod|mux|stitch|render|export|assembl/.test(s)) return 6;
+    if (/audio|voice|narrat|tts|speech|dub|sound/.test(s)) return 5;
+    if (/edit.*scene|scene.*edit|\bediting\b|\btrim|\bpolish|\bannotat|\beffect|\btransition/.test(s)) return 4;
+    if (/record|captur|playwright|screenshot|scroll|frame|scene/.test(s)) return 3;
     if (/analyz|writing|write|crawl|scrape|fetch|reading|gemini|llm|\bai\b|script/.test(s)) return 1;
     if (/queue|wait|pending|start|waking|sending|rank|prepar/.test(s)) return 0;
     return -1;
