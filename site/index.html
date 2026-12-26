@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DemoBanao — Website link do, demo video lo</title>
+<title>DemoBanao — Paste a link, get a demo video</title>
 <meta name="description" content="Apni website ka link do, DemoBanao uska chhota narrated demo video bana deta hai — Hindi awaz ke saath bhi.">
 <style>
 :root{--bg:#0b0e17;--card:#141926;--line:#232b42;--txt:#eef1f8;--mut:#9aa6c2;--acc:#ff7a1a;--acc2:#ffb020;--ok:#2ecc71}
@@ -118,116 +118,147 @@ footer{font-size:14.5px}
  .grid,.grid3,.pricegrid{grid-template-columns:1fr}
  .card{padding:18px}
 }
+
+.srv .edit{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;text-align:left}
+.srv .edit h3{font-size:19px;margin-bottom:4px}
+.srv .btn.small{width:auto;padding:8px 16px;font-size:14px;margin-top:10px;min-height:40px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">Demo<span>Banao</span></a>
   <nav>
-    <a href="#kaise">Kaise kaam karta hai</a>
-    <a href="#gallery">Demo dekho</a>
+    <a href="#kaise">How it works</a>
+    <a href="#gallery">Demo</a>
     <a href="#pricing">Pricing</a>
     <a href="dashboard.html">Dashboard</a>
   </nav>
-  <a class="btn" href="dashboard.html">Demo banao</a>
+  <a class="btn" href="dashboard.html">Make a demo</a>
 </div></header>
 
 <div class="wrap hero">
-  <h1>Website ka link do,<br><em>demo video</em> taiyaar lo</h1>
-  <p>Apni site ka link daalo — <strong>asal website, Hindi/English AI awaz, card aur sound effect ke saath demo video yahin isi page par banega</strong>. Bilkul free, dusra page nahi khulega.</p>
-  <a class="btn big" href="#video-banao">▶ Video banao — bilkul free</a>
-  <p class="note">Bilkul free · 2–5 minute lag sakte hain · ek samay par ek video. Koi jhootha wada nahi.</p>
+  <h1>Paste your website link,<br>get a <em>demo video</em></h1>
+  <p>Your real website, Hindi/English AI voice, effects — <strong>made right here, free</strong>.</p>
+  <a class="btn big" href="#video-banao">▶ Make my video — free</a>
+  <p class="note">Free · 2–5 minutes · one video at a time · no watermark</p>
 </div>
 
 <div class="wrap">
 <div class="srv" id="video-banao">
-  <h2>🎬 Link do, video lo — yahin</h2>
-  <p class="srvsub">Website ka link paste karo, video isi page par banega — asal website, AI awaz, card aur sound effect ke saath. Dusra page nahi khulega.</p>
-  <label for="srvUrl">Website ka link</label>
-  <input type="url" id="srvUrl" placeholder="https://aapki-website.com" autocomplete="off">
+  <h2>🎬 Paste a link, get a video</h2>
+  <p class="srvsub">Your real website, AI voice and effects — made right here. Free.</p>
+  <label for="srvUrl">Website link</label>
+  <input type="url" id="srvUrl" placeholder="https://your-website.com" autocomplete="off">
   <div class="row">
-    <div><label for="srvLang">Video ki bhasha</label>
+    <div><label for="srvLang">Voice language</label>
       <select id="srvLang"><option value="hi" selected>Hindi</option><option value="en">English</option></select></div>
-    <div><label for="srvAspect">Video ka size</label>
-      <select id="srvAspect"><option value="16:9" selected>16:9 — YouTube / website</option><option value="9:16">9:16 — Reels / Shorts</option><option value="1:1">1:1 — chaukor</option></select></div>
+    <div><label for="srvAspect">Video size</label>
+      <select id="srvAspect"><option value="16:9" selected>16:9 — YouTube / website</option><option value="9:16">9:16 — Reels / Shorts</option><option value="1:1">1:1 — Square</option></select></div>
     <div><label for="srvMusic">Background music</label>
-      <select id="srvMusic"><option value="subtle" selected>Halka</option><option value="calm">Shant</option><option value="upbeat">Tez</option><option value="none">Bina music</option></select></div>
+      <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
   </div>
-  <label class="chk"><input type="checkbox" id="srvCap" checked> Caption dikhao (neeche text)</label>
-  <button class="btn" id="srvBtn" type="button" disabled>▶ Video banao — bilkul free</button>
+  <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
+  <button class="btn" id="srvBtn" type="button" disabled>▶ Make my video — free</button>
   <div class="prog" id="srvProg"><i id="srvBar"></i></div>
   <p class="status" id="srvStatus"></p>
   <video id="srvVideo" controls playsinline></video>
-  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">⬇ MP4 download karo</a>
-  <p class="sach">Sach: bilkul free hai, koi payment nahi. Video banne me 2–5 minute lag sakte hain aur ek samay par ek hi video banta hai — line me koi aur ho to thoda intezaar hoga. Free server so raha ho to pehli baar jagne me zyada time lagega, page khud dobara koshish karega. Video ban jaye to turant download kar lo, server par hamesha nahi rehta.</p>
+  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">⬇ Download MP4</a>
+  <div class="edit" id="srvEdit" style="display:none">
+    <h3>✏️ Edit this video</h3>
+    <p class="srvsub">Change anything, then rebuild. It renders again (2–5 min) — no watermark, ever.</p>
+    <div class="row">
+      <div><label for="edMusic">Music</label>
+        <select id="edMusic"><option value="subtle">Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select>
+        <button class="btn ghost small" id="edPreview" type="button">🔊 Preview</button></div>
+      <div><label for="edBg">Background</label>
+        <select id="edBg"><option value="raat">🌙 Night</option><option value="baingani">🟣 Purple</option><option value="neela">🔵 Blue</option><option value="hara">🟢 Green</option><option value="sunset">🌇 Sunset</option><option value="safed">⚪ White</option></select></div>
+      <div><label for="edFont">Font style</label>
+        <select id="edFont"><option value="modern">Modern</option><option value="serif">Serif</option><option value="mono">Mono</option><option value="bolditalic">Bold Italic</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="edTextColor">Text colour</label>
+        <select id="edTextColor"><option value="default">Default</option><option value="safed">White</option><option value="peela">Yellow</option><option value="narangi">Orange</option><option value="hara">Green</option><option value="gulabi">Pink</option><option value="neela">Blue</option><option value="kala">Black</option></select></div>
+      <div><label for="edTextSize">Text size</label>
+        <select id="edTextSize"><option value="chhota">Small</option><option value="normal" selected>Normal</option><option value="bada">Large</option></select></div>
+      <div><label for="edAspect">Video size</label>
+        <select id="edAspect"><option value="16:9">16:9 — YouTube / website</option><option value="9:16">9:16 — Reels / Shorts</option><option value="1:1">1:1 — Square</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="edMockup">Website frame</label>
+        <select id="edMockup"><option value="browser">Browser frame</option><option value="mobile">Mobile frame</option><option value="none">No frame</option></select></div>
+      <div><label class="chk"><input type="checkbox" id="edCap" checked> Show captions</label></div>
+    </div>
+    <button class="btn" id="edBtn" type="button">↻ Rebuild with these settings</button>
+  </div>
+  <p class="sach">Free, no payment. One video at a time, 2–5 minutes. Download it right away — it is not stored forever.</p>
 </div>
 </div>
 
 <section id="kaise"><div class="wrap">
-  <h2>Kaise kaam karta hai</h2>
-  <p class="sub">Chaar step, bas.</p>
+  <h2>How it works</h2>
+  
   <div class="grid">
-    <div class="card"><span class="n">1</span><h3>Link do</h3><p>Apni website ka URL daalo — script/scene ban jayega. Asal website khud record hoti hai — screenshot bhejne ki zaroorat nahi.</p></div>
-    <div class="card"><span class="n">2</span><h3>Script banti hai</h3><p>Page ke heading aur text padh ke scene-by-scene script taiyaar hoti hai. Dashboard ke Studio me scene ka text badal bhi sakte ho.</p></div>
-    <div class="card"><span class="n">3</span><h3>Recording + awaz</h3><p>Asal site browser frame me scroll/zoom hoti hai, cursor click karta hai, card effect + sound effect + music lagta hai.</p></div>
-    <div class="card"><span class="n">4</span><h3>Video taiyaar</h3><p>AI awaz wala MP4 yahin download karo — landing page, Reels, Shorts, sab jagah lagao.</p></div>
+    <div class="card"><span class="n">1</span><h3>Paste link</h3><p>Just your website URL. Nothing to upload.</p></div>
+    <div class="card"><span class="n">2</span><h3>Script is written</h3><p>From your page's own words — nothing made up.</p></div>
+    <div class="card"><span class="n">3</span><h3>Recorded + voiced</h3><p>Your site scrolls and zooms, with AI voice, music and effects.</p></div>
+    <div class="card"><span class="n">4</span><h3>Download</h3><p>MP4 ready here — edit music, background, font and more.</p></div>
   </div>
 </div></section>
 
 
 <section id="features"><div class="wrap">
-<h2>Studio, Brand Kit aur music — sab free</h2>
-<p class="sub">Upar link do, free server AI awaz wala MP4 banata hai. Dashboard me scene aur brand ke rang bhi badal sakte ho.</p>
+<h2>Everything included, free</h2>
+
 <div class="grid grid3">
-<div class="card"><span class="n">🎬</span><h3>Studio editor</h3><p>Scene jodo/hatao, headline aur awaz ki line badlo, caption on/off, 16:9 · 9:16 · 1:1 format.</p></div>
-<div class="card"><span class="n">🎨</span><h3>Brand Kit</h3><p>Brand naam, primary/accent rang, background aur font — video ke scene me wahi rang aata hai, preview ke saath.</p></div>
-<div class="card"><span class="n">🎵</span><h3>Background music</h3><p>Halka, shant ya tez — music apne code se generated hai, isliye free hai aur copyright ka jhanjhat nahi. Awaz ke neeche bajta hai.</p></div>
-<div class="card"><span class="n">🤖</span><h3>Free server, AI awaz</h3><p>Link dete hi free server asal site record karke Hindi/English AI awaz wala MP4 banata hai. Paid API ek bhi nahi, payment bhi nahi.</p></div>
-<div class="card"><span class="n">👥</span><h3>Sach wali script</h3><p>Script site par likhi asal baat se banti hai — jhootha number, jhootha wada bilkul nahi.</p></div>
-<div class="card"><span class="n">⏰</span><h3>Autopilot</h3><p>Tay time par naya demo khud bane — ye abhi ban raha hai, date ka jhootha vaada nahi karte.</p></div>
+<div class="card"><span class="n">🎬</span><h3>Edit panel</h3><p>After the video: music, background, font, text, frame — rebuild.</p></div>
+<div class="card"><span class="n">🎨</span><h3>Brand Kit</h3><p>Your name and colours in the dashboard.</p></div>
+<div class="card"><span class="n">🎵</span><h3>5 music styles</h3><p>Light, Calm, Fast, Cinematic, Happy — or mute. Preview before you pick.</p></div>
+<div class="card"><span class="n">🤖</span><h3>Hindi / English voice</h3><p>AI voice in both languages. No paid API, no payment.</p></div>
+<div class="card"><span class="n">👥</span><h3>Honest script</h3><p>Only what your page actually says. No fake numbers.</p></div>
+<div class="card"><span class="n">⏰</span><h3>No watermark</h3><p>Your video is clean — nothing stamped on it.</p></div>
 </div>
-<p class="note">Sach ek hi hai: upar link do, free server asal website aur Hindi/English AI awaz ke saath MP4 banata hai — yahin isi page par, download ke saath.</p>
+
 </div></section>
 <section id="gallery"><div class="wrap">
-  <h2>Demo dekho</h2>
-  <p class="sub">Ye asal video DemoBanao se bana hai — Creator Champion website par, Hindi awaz ke saath.</p>
+  <h2>See a demo</h2>
+  <p class="sub">Made with DemoBanao — Creator Champion, Hindi voice.</p>
   <figure class="demo">
     <video controls preload="metadata" src="sample-creator-champion-hi.mp4"></video>
-    <figcaption>32 second · 1280×720 · Hindi AI awaz + caption. Ye pehla sample hai — ab video free server par banta hai, asal site aur awaz ke saath.</figcaption>
+    <figcaption>1280×720 · Hindi AI voice + captions</figcaption>
   </figure>
 </div></section>
 
 <section id="pricing"><div class="wrap">
   <h2>Pricing</h2>
-  <p class="sub">Seedha hisaab, dabav wala banner nahi.</p>
+  
   <div class="grid pricegrid">
     <div class="card">
       <h3>Free</h3>
       <div class="price">₹0</div>
       <ul class="tick">
-        <li>Jitne demo chaho, bilkul free</li>
-        <li>Hindi + English awaz</li>
-        <li>16:9, 9:16 aur 1:1 format</li>
-        <li>Ek samay par ek video, line lag sakti hai</li>
+        <li>Unlimited demos, free</li>
+        <li>Hindi + English voice</li>
+        <li>16:9, 9:16 and 1:1 sizes</li>
+        <li>One video at a time</li>
       </ul>
-      <a class="btn" href="#video-banao">▶ Video banao — free</a>
+      <a class="btn" href="#video-banao">▶ Make a video — free</a>
     </div>
     <div class="card">
       <h3>Pro</h3>
-      <div class="price">Jald aa raha hai</div>
+      <div class="price">Coming soon</div>
       <ul class="tick">
-        <li>Line me pehle number</li>
-        <li>Zyada demo har mahine</li>
-        <li>Apni awaz aur apna logo</li>
-        <li>Pehle free wala test karo, phir socho</li>
+        <li>First in queue</li>
+        <li>More demos</li>
+        <li>Your voice, your logo</li>
+        <li>Try free first</li>
       </ul>
-      <a class="btn ghost" href="#video-banao">Pehle free test karo</a>
+      <a class="btn ghost" href="#video-banao">Try free first</a>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  DemoBanao — chhote creators aur indie makers ke liye. Video free server par banta hai, isliye ek samay par ek video aur kabhi-kabhi intezaar — ye baat pehle din se saaf hai.
+  DemoBanao — free demo videos from your website link.
 </div></footer>
 
 <script>
@@ -235,9 +266,9 @@ footer{font-size:14.5px}
   var SERVER = "https://raju124-demobanao.hf.space";
   var $ = function(id){ return document.getElementById(id); };
   var btn=$("srvBtn"), status=$("srvStatus"), bar=$("srvBar"), prog=$("srvProg"),
-      vid=$("srvVideo"), dl=$("srvDl");
+      vid=$("srvVideo"), dl=$("srvDl"), editBox=$("srvEdit"), edBtn=$("edBtn");
   if(!btn) return;
-  var t0=0, timer=null, busy=false;
+  var t0=0, timer=null, busy=false, lastUrl="";
   var urlInput=$("srvUrl");
   function syncBtn(){ if(!busy) btn.disabled = !urlInput.value.trim(); }
   urlInput.addEventListener("input", syncBtn); syncBtn();
@@ -254,26 +285,26 @@ footer{font-size:14.5px}
 
   function checkUrl(raw){
     var u;
-    try { u = new URL(raw.trim()); } catch(e){ return "Link sahi nahi lag raha — https:// ke saath pura link do."; }
-    if(u.protocol !== "http:" && u.protocol !== "https:") return "Sirf http/https wala website link chalega.";
-    if(u.username || u.password) return "Password wala link mat do — aam public link do.";
+    try { u = new URL(raw.trim()); } catch(e){ return "That link looks wrong — paste the full link with https://"; }
+    if(u.protocol !== "http:" && u.protocol !== "https:") return "Only http/https website links work.";
+    if(u.username || u.password) return "Do not paste a password link — use a public link.";
     var h = u.hostname.toLowerCase();
     if(h==="localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.indexOf(".")<0)
-      return "Ye private/local link hai — public website ka link do.";
+      return "That is a private/local link — paste a public website link.";
     var m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
     if(m){
       var a=+m[1], b=+m[2];
       if(a===10 || a===127 || a===0 || (a===172 && b>=16 && b<=31) || (a===192 && b===168) || (a===169 && b===254))
-        return "Ye private network ka link hai — public website ka link do.";
+        return "That is a private network link — paste a public website link.";
     }
-    if(h.indexOf(":")>=0 || h.charAt(0)==="[") return "Ye link nahi chalega — aam website ka link do.";
+    if(h.indexOf(":")>=0 || h.charAt(0)==="[") return "That link will not work — paste a normal website link.";
     return null;
   }
 
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
   async function joinQueue(data, session){
-    // Server so raha ho to pehli call fail hoti hai — dobara koshish karo.
+    // Free server may be asleep — first call can fail, keep retrying.
     for(var i=0;i<8;i++){
       try{
         var res = await fetch(SERVER + "/gradio_api/queue/join", {
@@ -282,23 +313,19 @@ footer{font-size:14.5px}
           body: JSON.stringify({data:data, fn_index:1, session_hash:session})
         });
         if(res.ok){ var j = await res.json(); if(j.event_id) return j.event_id; }
-        if(res.status===503 || res.status===502 || res.status===504){
-          say("Free server jag raha hai… dobara koshish ("+(i+1)+") · samay " + elapsed());
-        } else {
-          say("Server ne jawab nahi diya ("+res.status+")… dobara koshish ("+(i+1)+") · samay " + elapsed());
-        }
+        say("Free server is waking up… retry " + (i+1) + " · time " + elapsed());
       }catch(e){
-        say("Free server jag raha hai… dobara koshish ("+(i+1)+") · samay " + elapsed());
+        say("Free server is waking up… retry " + (i+1) + " · time " + elapsed());
       }
       setBar(6 + i*3);
       await sleep(15000);
     }
-    throw new Error("Server abhi nahi jag paya. Ek minute ruk kar dobara Video banao dabao.");
+    throw new Error("Server did not wake up. Wait a minute and press the button again.");
   }
 
   async function watchQueue(session){
     var res = await fetch(SERVER + "/gradio_api/queue/data?session_hash=" + encodeURIComponent(session));
-    if(!res.ok || !res.body) throw new Error("Server se haal nahi mil paya ("+res.status+"). Dobara koshish karo.");
+    if(!res.ok || !res.body) throw new Error("Could not get server status ("+res.status+"). Try again.");
     var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
     while(true){
       var chunk = await reader.read();
@@ -311,68 +338,172 @@ footer{font-size:14.5px}
         var ev; try{ ev = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
         if(ev.msg==="estimation"){
           var pos = (typeof ev.rank==="number") ? ev.rank : null;
-          say(pos && pos>0 ? "Line me ho — aage "+pos+" video hai · samay " + elapsed()
-                           : "Line lag gayi, video shuru hone wala hai · samay " + elapsed());
+          say(pos && pos>0 ? "In queue — " + pos + " video(s) ahead · time " + elapsed()
+                           : "Queued, starting soon · time " + elapsed());
           setBar(12);
         } else if(ev.msg==="process_starts"){
-          say("Video ban raha hai — asal site record ho rahi hai, awaz jud rahi hai · samay " + elapsed());
+          say("Making your video — recording the site, adding voice · time " + elapsed());
           setBar(30);
         } else if(ev.msg==="progress" && ev.progress_data && ev.progress_data.length){
           var p = ev.progress_data[ev.progress_data.length-1];
-          var desc = p.desc || "Video ban raha hai";
           if(typeof p.progress==="number") setBar(30 + p.progress*60);
-          say(desc + " · samay " + elapsed());
+          say("Making your video · time " + elapsed());
         } else if(ev.msg==="process_completed"){
           if(ev.success && ev.output && ev.output.data && ev.output.data.length){
             return ev.output.data;
           }
-          var why = (ev.output && ev.output.error) ? ev.output.error : "Video nahi ban paya.";
-          throw new Error(why + " Link check karke dobara koshish karo.");
+          var why = (ev.output && ev.output.error) ? ev.output.error : "Video could not be made.";
+          var err = new Error(why + " Check the link and try again.");
+          // Server update ke beech purana/naya setting format takra sakta hai
+          if(/input values/.test(why)) err.legacyRetry = true;
+          throw err;
         }
       }
     }
-    throw new Error("Server se sampark toot gaya. Dobara koshish karo — video line me dobara lagega.");
+    throw new Error("Connection to the server broke. Try again.");
   }
 
-  btn.addEventListener("click", async function(){
+  function currentData(edit){
+    if(edit){
+      return [lastUrl, $("srvLang").value, $("edAspect").value,
+              $("edMusic").value, $("edCap").checked,
+              $("edBg").value, $("edFont").value, $("edTextColor").value,
+              $("edTextSize").value, $("edMockup").value];
+    }
+    return [urlInput.value.trim(), $("srvLang").value, $("srvAspect").value,
+            $("srvMusic").value, $("srvCap").checked,
+            "raat", "modern", "default", "normal", "browser"];
+  }
+
+  async function run(edit){
     if(busy) return;
-    var url = $("srvUrl").value;
+    var url = edit ? lastUrl : urlInput.value;
     var bad = checkUrl(url || "");
-    if(bad){ say(bad, true); $("srvUrl").focus(); return; }
-    busy = true; btn.disabled = true;
-    vid.style.display = "none"; dl.style.display = "none";
+    if(bad){ say(bad, true); urlInput.focus(); return; }
+    busy = true; btn.disabled = true; if(edBtn) edBtn.disabled = true;
+    stopPreview();
     prog.style.display = "block"; setBar(5);
     t0 = Date.now();
     timer = setInterval(function(){
-      if(status.textContent.indexOf("samay")>=0)
-        status.textContent = status.textContent.replace(/samay [0-9:]+/, "samay " + elapsed());
+      if(status.textContent.indexOf("time")>=0)
+        status.textContent = status.textContent.replace(/time [0-9:]+/, "time " + elapsed());
     }, 1000);
-    say("Server ko bhej raha hoon… · samay 0:00");
+    say("Sending to the server… · time 0:00");
     try{
       var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      var data = [url.trim(), $("srvLang").value, $("srvAspect").value,
-                  $("srvMusic").value, $("srvCap").checked];
+      var data = currentData(edit);
       await joinQueue(data, session);
       setBar(12);
-      var out = await watchQueue(session);
+      var out;
+      try{
+        out = await watchQueue(session);
+      }catch(e2){
+        if(!e2.legacyRetry) throw e2;
+        // Server abhi update ho raha hai: basic setting se bana do,
+        // edit setting server update ke baad lagegi.
+        say("Server is updating — rebuilding with basic settings · time " + elapsed());
+        session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        await joinQueue(data.slice(0,5), session);
+        out = await watchQueue(session);
+      }
       var playUrl = out[0] && out[0].video && out[0].video.url;
       var dlUrl = (out[1] && out[1].url) || playUrl;
-      if(!playUrl) throw new Error("Video bana lekin link nahi mila. Dobara koshish karo.");
+      if(!playUrl) throw new Error("Video was made but the link is missing. Try again.");
+      lastUrl = url.trim();
       vid.src = playUrl; vid.style.display = "block";
       dl.href = dlUrl; dl.style.display = "block";
       setBar(100);
-      say((out[2] || "Video taiyaar hai.") + " Turant download kar lo — server par hamesha nahi rehta.");
+      say("Your video is ready. Download it now — it is not stored forever.");
+      if(editBox){
+        if(!edit){ // first video: prefill Edit with the settings just used
+          $("edMusic").value = $("srvMusic").value;
+          $("edAspect").value = $("srvAspect").value;
+          $("edCap").checked = $("srvCap").checked;
+        }
+        editBox.style.display = "block";
+      }
     }catch(e){
       prog.style.display = "none";
-      say(e.message || "Kuch gadbad ho gayi. Dobara koshish karo.", true);
+      say(e.message || "Something went wrong. Try again.", true);
     }finally{
       clearInterval(timer); busy = false; syncBtn();
+      if(edBtn) edBtn.disabled = false;
     }
-  });
+  }
+  btn.addEventListener("click", function(){ run(false); });
+  if(edBtn) edBtn.addEventListener("click", function(){ run(true); });
 
-  // Dashboard link me ?url= aaya ho to panel me bhar do.
+  // ---- music preview: same generated style, played in your browser ----
+  var CHORDS = {
+    subtle:    {c:[[220,261.63,329.63],[174.61,220,261.63]], d:1.9, arp:0},
+    calm:      {c:[[174.61,220,261.63],[146.83,174.61,220]], d:2.2, arp:0},
+    upbeat:    {c:[[261.63,329.63,392],[220,261.63,329.63]], d:1.4, arp:4},
+    cinematic: {c:[[110,164.81,220],[87.31,130.81,174.61]], d:2.6, arp:0, bass:true},
+    happy:     {c:[[261.63,329.63,392],[349.23,440,523.25]], d:1.2, arp:6}
+  };
+  var audioCtx=null, previewNodes=[], previewTimer=null;
+  function stopPreview(){
+    previewNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
+    previewNodes=[]; clearTimeout(previewTimer);
+    var b=$("edPreview"); if(b) b.textContent="🔊 Preview";
+  }
+  function playPreview(){
+    var style=$("edMusic").value, b=$("edPreview");
+    if(style==="none"){ say("Mute selected — voice only, no music."); return; }
+    if(previewNodes.length){ stopPreview(); return; }
+    var spec=CHORDS[style]; if(!spec) return;
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var master=audioCtx.createGain(); master.gain.value=0.16;
+    master.connect(audioCtx.destination);
+    var t0a=audioCtx.currentTime+0.05;
+    spec.c.forEach(function(chord,ci){
+      var start=t0a+ci*spec.d;
+      chord.forEach(function(f){
+        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type="sine"; o.frequency.value=f;
+        g.gain.setValueAtTime(0,start);
+        g.gain.linearRampToValueAtTime(0.5,start+0.35);
+        g.gain.setValueAtTime(0.5,start+spec.d-0.4);
+        g.gain.linearRampToValueAtTime(0,start+spec.d);
+        o.connect(g); g.connect(master);
+        o.start(start); o.stop(start+spec.d+0.05);
+        previewNodes.push(o);
+      });
+      if(spec.bass){
+        var bo=audioCtx.createOscillator(), bg=audioCtx.createGain();
+        bo.type="sine"; bo.frequency.value=chord[0]/2;
+        bg.gain.setValueAtTime(0,start);
+        bg.gain.linearRampToValueAtTime(0.8,start+0.4);
+        bg.gain.linearRampToValueAtTime(0,start+spec.d);
+        bo.connect(bg); bg.connect(master);
+        bo.start(start); bo.stop(start+spec.d+0.05);
+        previewNodes.push(bo);
+      }
+      if(spec.arp){
+        for(var k=0;k<spec.d*spec.arp;k++){
+          var ao=audioCtx.createOscillator(), ag=audioCtx.createGain();
+          var at=start+k/spec.arp;
+          ao.type="sine"; ao.frequency.value=chord[k%3]*4;
+          ag.gain.setValueAtTime(0.22,at);
+          ag.gain.exponentialRampToValueAtTime(0.001,at+0.22);
+          ao.connect(ag); ag.connect(master);
+          ao.start(at); ao.stop(at+0.25);
+          previewNodes.push(ao);
+        }
+      }
+    });
+    b.textContent="⏹ Stop";
+    previewTimer=setTimeout(stopPreview, spec.c.length*spec.d*1000+300);
+  }
+  var prevBtn=$("edPreview");
+  if(prevBtn) prevBtn.addEventListener("click", playPreview);
+  var edMusic=$("edMusic");
+  if(edMusic) edMusic.addEventListener("change", stopPreview);
+
+  // Link passed in the URL (?url=) fills the panel.
   var q = new URLSearchParams(location.search).get("url");
-  if(q && !$("srvUrl").value){ $("srvUrl").value = q; syncBtn(); }
+  if(q && !urlInput.value){ urlInput.value = q; syncBtn(); }
 })();
 </script>
 </body>
