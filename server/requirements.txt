@@ -1,0 +1,8 @@
+gradio==5.50.0
+requests
+edge-tts
+gTTS
+playwright
+imageio-ffmpeg
+Pillow
+spaces
