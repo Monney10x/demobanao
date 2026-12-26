@@ -63,6 +63,7 @@ const ALLOWED_TEXT_COLORS = new Set([
 ]);
 const ALLOWED_TEXT_SIZES = new Set(["chhota", "normal", "bada"]);
 const ALLOWED_MOCKUPS = new Set(["browser", "mobile", "none"]);
+const ALLOWED_LENGTHS = new Set([15, 30, 60]);
 
 const SESSION_RE = /^[a-zA-Z0-9_-]{4,80}$/;
 
@@ -544,8 +545,8 @@ app.post("/gradio_api/queue/join", async (req, res) => {
     return res.json({ event_id: eventId });
   }
 
-  // fn_index 1: make_video
-  if (fn_index !== 1 || !Array.isArray(data) || data.length < 5) {
+  // fn_index 1 (10 fields) or fn_index 2 (11 fields with length 15/30/60)
+  if ((fn_index !== 1 && fn_index !== 2) || !Array.isArray(data) || data.length < 5) {
     return res.status(400).json({ error: "Invalid request payload" });
   }
 
@@ -555,6 +556,9 @@ app.post("/gradio_api/queue/join", async (req, res) => {
   } catch (err) {
     return res.status(400).json({ error: err instanceof Error ? err.message : "Invalid website link" });
   }
+
+  const parsedLen = Number(data[10]);
+  const safeLen = ALLOWED_LENGTHS.has(parsedLen) ? parsedLen : 60;
 
   const sanitizedData = [
     validatedUrl,
@@ -569,8 +573,13 @@ app.post("/gradio_api/queue/join", async (req, res) => {
     ALLOWED_MOCKUPS.has(data[9]) ? data[9] : "browser",
   ];
 
-  // Match legacy 5-item fallback if the client explicitly sent 5 items
-  const forwardData = data.length === 5 ? sanitizedData.slice(0, 5) : sanitizedData;
+  // Match legacy 5-item fallback if sent, or include 11th length number for fn_index 2
+  const forwardData =
+    data.length === 5
+      ? sanitizedData.slice(0, 5)
+      : fn_index === 2 || data.length >= 11
+        ? [...sanitizedData, safeLen]
+        : sanitizedData;
 
   try {
     const upstreamRes = await fetch(`${UPSTREAM_SERVER}/gradio_api/queue/join`, {
@@ -578,7 +587,7 @@ app.post("/gradio_api/queue/join", async (req, res) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         data: forwardData,
-        fn_index: 1,
+        fn_index,
         session_hash,
       }),
       signal: AbortSignal.timeout(25000),
@@ -701,7 +710,7 @@ app.get("/gradio_api/queue/data", async (req, res) => {
 // Static frontend files (site/index.html, site/dashboard.html)
 app.use(express.static(SITE_DIR, { extensions: ["html"] }));
 
-app.get("/", (_req, res) => {
+app.get(["/", "/editor", "/studio"], (_req, res) => {
   res.sendFile(path.join(SITE_DIR, "index.html"));
 });
 

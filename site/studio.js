@@ -187,12 +187,18 @@
     ribbon: '<svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 21 12 18.5 17 21 15.5 14"/></svg>'
   };
 
+  function normalizeLength(val) {
+    var n = Number(val);
+    return (n === 15 || n === 30 || n === 60) ? n : 60;
+  }
+
   function defaultState() {
     return {
       lang: $("srvLang") ? $("srvLang").value : "hi",
       aspect: $("srvAspect") ? $("srvAspect").value : "16:9",
       music: $("srvMusic") ? $("srvMusic").value : "subtle",
       captions: $("srvCap") ? $("srvCap").checked : true,
+      length: $("srvLength") ? normalizeLength($("srvLength").value) : 60,
       captionText: "Your narrated caption preview",
       bg: "raat",
       bgMesh: "",
@@ -308,7 +314,8 @@
       state.font !== renderedState.font ||
       state.textColor !== renderedState.textColor ||
       state.textSize !== renderedState.textSize ||
-      state.mockup !== renderedState.mockup
+      state.mockup !== renderedState.mockup ||
+      normalizeLength(state.length) !== normalizeLength(renderedState.length)
     );
   }
 
@@ -401,6 +408,7 @@
         if (parsed[k] !== undefined) base[k] = parsed[k];
       });
       base.bgStops = normalizeStops(base.bgStops);
+      base.length = normalizeLength(base.length);
       if (!Array.isArray(base.zoomFragments)) base.zoomFragments = [];
       if (!Array.isArray(base.overlays)) base.overlays = [];
       state = base;
@@ -1178,6 +1186,25 @@
     if (vid && !vid.paused) vid.pause();
     studioWrap.classList.remove("is-open");
     document.body.classList.remove("db-editor-open");
+    try {
+      var u = new URL(location.href);
+      var changed = false;
+      if (u.pathname === "/editor" || u.pathname === "/studio") {
+        u.pathname = "/";
+        changed = true;
+      }
+      if (u.searchParams.has("edit")) {
+        u.searchParams.delete("edit");
+        changed = true;
+      }
+      if (u.hash === "#editor") {
+        u.hash = "";
+        changed = true;
+      }
+      if (changed && history.replaceState) {
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      }
+    } catch {}
   }
 
   if (openEditBtn) openEditBtn.addEventListener("click", openEditor);
@@ -1548,6 +1575,15 @@
       if (activeTab !== "mockup") closeMockupPopover();
       studioBody.classList.remove("is-drawer-collapsed");
       syncStudioUI();
+      if (window.innerWidth <= 960) {
+        var panelEl = studioEl.querySelector(".db-st-panel");
+        if (panelEl && panelEl.scrollIntoView) {
+          var rect = panelEl.getBoundingClientRect();
+          if (rect.top < 0 || rect.top > window.innerHeight * 0.72) {
+            panelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
     });
   });
 
@@ -2002,7 +2038,7 @@
   }
 
   // Keep generator form in sync before first render
-  ["srvLang", "srvAspect", "srvMusic", "srvCap"].forEach(function (id) {
+  ["srvLang", "srvAspect", "srvMusic", "srvCap", "srvLength"].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener("change", function () {
@@ -2011,11 +2047,12 @@
       if (id === "srvAspect") state.aspect = el.value;
       if (id === "srvMusic") state.music = el.value;
       if (id === "srvCap") state.captions = el.checked;
+      if (id === "srvLength") state.length = normalizeLength(el.value);
       syncAll();
     });
   });
 
-  // ---- Gradio Queue API (fn_index 1, 10 fields) via Express Proxy ----
+  // ---- Gradio Queue API (fn_index 2, 11 fields) ----
   function checkUrl(raw) {
     var u;
     try { u = new URL(raw.trim()); } catch { return "That link looks wrong, paste the full link with https://"; }
@@ -2044,7 +2081,7 @@
         var res = await fetch(SERVER + "/gradio_api/queue/join", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: data, fn_index: 1, session_hash: session })
+          body: JSON.stringify({ data: data, fn_index: 2, session_hash: session })
         });
         if (res.ok) {
           var j = await res.json().catch(function () { return {}; }); if (!j || typeof j !== "object") j = {};
@@ -2115,6 +2152,7 @@
       state.aspect = $("srvAspect") ? $("srvAspect").value : state.aspect;
       state.music = $("srvMusic") ? $("srvMusic").value : state.music;
       state.captions = $("srvCap") ? $("srvCap").checked : state.captions;
+      state.length = $("srvLength") ? normalizeLength($("srvLength").value) : normalizeLength(state.length);
     }
     return [
       (isRebuild ? lastUrl : urlInput.value).trim(),
@@ -2126,7 +2164,8 @@
       state.font,
       state.textColor,
       state.textSize,
-      state.mockup
+      state.mockup,
+      normalizeLength(state.length)
     ];
   }
 
@@ -2240,7 +2279,8 @@
     syncGenBtn();
   }
 
-  var q = new URLSearchParams(location.search).get("url");
+  var params = new URLSearchParams(location.search);
+  var q = params.get("url");
   if (q && urlInput && !urlInput.value) {
     urlInput.value = q;
     syncGenBtn();
@@ -2249,4 +2289,14 @@
   syncPlayState();
   syncTime();
   syncAll();
+
+  var directPath = location.pathname.replace(/\/+$/, "");
+  if (
+    directPath === "/editor" ||
+    directPath === "/studio" ||
+    params.get("edit") === "1" ||
+    location.hash === "#editor"
+  ) {
+    openEditor();
+  }
 })();

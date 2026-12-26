@@ -49,6 +49,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:
 input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--acc)}
 input[type=color]{padding:4px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.srv .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .chk{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:15px;
  margin-top:16px;min-height:44px;cursor:pointer}
 .note{color:var(--sec);font-size:14px;line-height:1.55;margin-top:12px}
@@ -113,18 +114,26 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
  .wrap{padding:0 16px}
- .nav{gap:16px;flex-wrap:wrap;padding:12px 0}
- .nav nav{order:3;width:100%;margin-left:0;gap:20px;overflow-x:auto;
-  white-space:nowrap;padding-bottom:4px;font-size:14px}
- .nav .btn{margin-left:auto}
- .hero{padding-top:40px;padding-bottom:32px;gap:32px}
+ header{position:static}
+ .nav{gap:10px 12px;flex-wrap:wrap;padding:12px 0;min-height:auto}
+ .logo{font-size:18px;white-space:nowrap;flex-shrink:0}
+ .nav nav{order:3;width:100%;margin-left:0;gap:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  white-space:nowrap;padding:4px 0;font-size:14px;scrollbar-width:none}
+ .nav nav::-webkit-scrollbar{display:none}
+ .nav nav a{display:inline-flex;align-items:center;min-height:40px;flex-shrink:0}
+ .nav .btn{margin-left:auto;min-height:44px;padding:10px 16px;font-size:14px;white-space:nowrap;flex-shrink:0}
+ .hero{padding-top:32px;padding-bottom:32px;gap:28px}
+ .hero h1{font-size:clamp(30px,8vw,40px);text-wrap:balance}
+ .hero p{font-size:16px}
  .srv{padding:20px 16px}
- .srv .row{grid-template-columns:minmax(0,1fr)}
- input,select{font-size:16px}
- section{padding:48px 0}
- h2{font-size:24px}
+ .srv .row{grid-template-columns:minmax(0,1fr);gap:0}
+ .srv .btn,.btn{min-height:48px}
+ input,select,textarea{font-size:16px}
+ section{padding:44px 0}
+ h2{font-size:24px;text-wrap:balance}
  .grid,.grid3,.pricegrid{grid-template-columns:minmax(0,1fr)}
- .card{padding:20px}}
+ .card{padding:20px 16px}
+ footer{padding:28px 0}}
 </style>
 <link rel="stylesheet" href="studio.css">
 </head>
@@ -158,6 +167,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <select id="srvAspect"><option value="16:9" selected>16:9 YouTube</option><option value="9:16">9:16 Reels and Shorts</option><option value="1:1">1:1 Square</option></select></div>
     <div><label for="srvMusic">Background music</label>
       <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
+    <div><label for="srvLength">Video length</label>
+      <select id="srvLength"><option value="15">15 second</option><option value="30">30 second</option><option value="60" selected>60 second</option></select></div>
   </div>
   <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
   <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
@@ -232,7 +243,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           <button class="db-pop-filter" type="button" data-pop-filter="mobile">Mobile</button>
           <button class="db-pop-filter" type="button" data-pop-filter="ide">IDE</button>
         </div>
-        <span class="db-pop-count" id="stPopCount">10 mockups</span>
+        <span class="db-pop-count" id="stPopCount">13 mockups</span>
       </div>
       <div class="db-pop-grid" id="stPopGrid"></div>
     </div>

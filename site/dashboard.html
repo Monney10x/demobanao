@@ -49,6 +49,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:
 input[type=checkbox]{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--acc)}
 input[type=color]{padding:4px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.srv .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .chk{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:15px;
  margin-top:16px;min-height:44px;cursor:pointer}
 .note{color:var(--sec);font-size:14px;line-height:1.55;margin-top:12px}
@@ -142,23 +143,25 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:960px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .layout{grid-template-columns:minmax(0,1fr)}
- aside{position:static;height:auto;overflow:visible;padding:16px;
+ aside{position:static;height:auto;overflow:visible;padding:14px 16px;
   border-right:0;border-bottom:1px solid var(--line)}
- aside .logo{margin:0 0 12px}
- aside nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:4px}
- aside nav a{white-space:nowrap;margin-bottom:0}
+ aside .logo{margin:0 0 10px;white-space:nowrap}
+ aside nav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:4px;scrollbar-width:none}
+ aside nav::-webkit-scrollbar{display:none}
+ aside nav a{white-space:nowrap;margin-bottom:0;min-height:44px;padding:10px 14px;flex-shrink:0}
  .credit{margin-top:12px}
- main{padding:24px 16px}
- h1{font-size:24px}
+ main{padding:20px 16px;min-width:0}
+ h1{font-size:24px;text-wrap:balance}
  .srv{padding:20px 16px}
- .srv .row,.row{grid-template-columns:minmax(0,1fr)}
+ .srv .row,.row{grid-template-columns:minmax(0,1fr);gap:0}
+ .srv .btn,.btn{min-height:48px}
  input,select,textarea{font-size:16px}
- .tabs button{flex:1 1 100%}
+ .tabs button{flex:1 1 100%;min-height:48px}
  .card{padding:20px 16px}
  .scene{flex-direction:column;gap:8px}
  .demo{flex-direction:column;align-items:stretch}
- .card .btn{width:100%}
- .demo .btn{width:auto}}
+ .demo .meta{min-width:0}
+ .card .btn,.demo .btn{width:100%;min-height:44px}}
 </style>
 <link rel="stylesheet" href="studio.css">
 </head>
@@ -201,6 +204,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <select id="srvAspect"><option value="16:9" selected>16:9 YouTube</option><option value="9:16">9:16 Reels and Shorts</option><option value="1:1">1:1 Square</option></select></div>
     <div><label for="srvMusic">Background music</label>
       <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
+    <div><label for="srvLength">Video length</label>
+      <select id="srvLength"><option value="15">15 second</option><option value="30">30 second</option><option value="60" selected>60 second</option></select></div>
   </div>
   <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
   <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
@@ -274,7 +279,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           <button class="db-pop-filter" type="button" data-pop-filter="mobile">Mobile</button>
           <button class="db-pop-filter" type="button" data-pop-filter="ide">IDE</button>
         </div>
-        <span class="db-pop-count" id="stPopCount">10 mockups</span>
+        <span class="db-pop-count" id="stPopCount">13 mockups</span>
       </div>
       <div class="db-pop-grid" id="stPopGrid"></div>
     </div>

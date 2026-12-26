@@ -265,34 +265,75 @@ body.db-editor-open {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 104px 310px minmax(0, 1fr) 260px;
+  grid-template-columns: 108px 312px minmax(0, 1fr) 256px;
 }
 
 .db-st-body.is-drawer-collapsed {
-  grid-template-columns: 104px 0px minmax(0, 1fr) 260px;
+  grid-template-columns: 108px 0px minmax(0, 1fr) 256px;
 }
 
 .db-st-body.is-layers-collapsed {
-  grid-template-columns: 104px 310px minmax(0, 1fr) 0px;
+  grid-template-columns: 108px 312px minmax(0, 1fr) 0px;
 }
 
 .db-st-body.is-drawer-collapsed.is-layers-collapsed {
-  grid-template-columns: 104px 0px minmax(0, 1fr) 0px;
+  grid-template-columns: 108px 0px minmax(0, 1fr) 0px;
 }
 
 @media (max-width: 1320px) {
-  .db-st-body { grid-template-columns: 98px 276px minmax(0, 1fr) 224px; }
-  .db-st-body.is-drawer-collapsed { grid-template-columns: 98px 0px minmax(0, 1fr) 224px; }
-  .db-st-body.is-layers-collapsed { grid-template-columns: 98px 276px minmax(0, 1fr) 0px; }
-  .db-st-body.is-drawer-collapsed.is-layers-collapsed { grid-template-columns: 98px 0px minmax(0, 1fr) 0px; }
+  .db-st-body { grid-template-columns: 100px 280px minmax(0, 1fr) 224px; }
+  .db-st-body.is-drawer-collapsed { grid-template-columns: 100px 0px minmax(0, 1fr) 224px; }
+  .db-st-body.is-layers-collapsed { grid-template-columns: 100px 280px minmax(0, 1fr) 0px; }
+  .db-st-body.is-drawer-collapsed.is-layers-collapsed { grid-template-columns: 100px 0px minmax(0, 1fr) 0px; }
   .db-st-host { display: none; }
 }
 
+@media (max-width: 1200px) and (min-width: 961px) {
+  .db-st-head { padding: 0 10px; gap: 8px; }
+  .db-st-actions { gap: 5px; }
+  .db-studio .db-st-actions .db-st-btn,
+  .db-studio .db-st-actions .db-st-save,
+  .db-studio .db-st-actions .db-st-dl,
+  .db-studio .db-st-actions .db-st-rebuild,
+  .db-studio .db-st-back { padding: 0 9px; font-size: 12px; gap: 5px; }
+  .db-st-brand h2 { font-size: 13px; }
+  .db-st-note { max-width: 170px; }
+}
+
 @media (max-width: 1120px) and (min-width: 961px) {
-  .db-st-body { grid-template-columns: 92px 248px minmax(0, 1fr) 204px; }
-  .db-st-body.is-drawer-collapsed { grid-template-columns: 92px 0px minmax(0, 1fr) 204px; }
-  .db-st-body.is-layers-collapsed { grid-template-columns: 92px 248px minmax(0, 1fr) 0px; }
-  .db-st-body.is-drawer-collapsed.is-layers-collapsed { grid-template-columns: 92px 0px minmax(0, 1fr) 0px; }
+  .db-st-body { grid-template-columns: 94px 252px minmax(0, 1fr) 204px; }
+  .db-st-body.is-drawer-collapsed { grid-template-columns: 94px 0px minmax(0, 1fr) 204px; }
+  .db-st-body.is-layers-collapsed { grid-template-columns: 94px 252px minmax(0, 1fr) 0px; }
+  .db-st-body.is-drawer-collapsed.is-layers-collapsed { grid-template-columns: 94px 0px minmax(0, 1fr) 0px; }
+}
+
+/* Subtle dark scrollbars inside studio */
+.db-st-rail,
+.db-st-panel,
+.db-layers-list,
+.db-pop-grid {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.db-st-rail::-webkit-scrollbar,
+.db-st-panel::-webkit-scrollbar,
+.db-layers-list::-webkit-scrollbar,
+.db-pop-grid::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.db-st-rail::-webkit-scrollbar-thumb,
+.db-st-panel::-webkit-scrollbar-thumb,
+.db-layers-list::-webkit-scrollbar-thumb,
+.db-pop-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+.db-st-rail::-webkit-scrollbar-track,
+.db-st-panel::-webkit-scrollbar-track,
+.db-layers-list::-webkit-scrollbar-track,
+.db-pop-grid::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Left Floating Pill Icon Rail — wide enough so every label ("Background", etc.) fits cleanly */
@@ -862,9 +903,9 @@ body.db-editor-open {
   display: none;
   position: absolute;
   top: 64px;
-  left: 422px;
+  left: 432px;
   z-index: 90;
-  width: min(560px, calc(100vw - 446px));
+  width: min(560px, calc(100vw - 456px));
   max-height: calc(100vh - 200px);
   background: #141418;
   border: 1px solid var(--st-border-strong);
@@ -877,15 +918,15 @@ body.db-editor-open {
 
 @media (max-width: 1320px) {
   .db-mockup-popover {
-    left: 382px;
-    width: min(520px, calc(100vw - 404px));
+    left: 392px;
+    width: min(520px, calc(100vw - 414px));
   }
 }
 
 @media (max-width: 1120px) and (min-width: 961px) {
   .db-mockup-popover {
-    left: 348px;
-    width: min(460px, calc(100vw - 368px));
+    left: 356px;
+    width: min(460px, calc(100vw - 376px));
   }
 }
 
@@ -2047,26 +2088,73 @@ body.db-editor-open {
 .db-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 30px; background: transparent; border: 0; }
 .db-seek::-moz-range-thumb { width: 12px; height: 30px; background: transparent; border: 0; }
 
-/* Mobile Layout: Header -> Video Canvas -> Timeline -> Settings Panel -> Layers -> Bottom Rail */
+/* Mobile Layout: Header -> Video Canvas -> Timeline -> Settings Panel -> Layers -> Sticky Bottom Rail */
 @media (max-width: 960px) {
   .db-studio-wrap.is-open {
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
 
-  .db-studio { height: auto; min-height: 100%; }
+  .db-studio {
+    height: auto;
+    min-height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100vw;
+  }
 
   .db-st-head {
     order: 1;
     height: auto;
-    padding: 10px 12px;
-    flex-wrap: wrap;
+    padding: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .db-st-brand {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .db-st-brand h2 {
+    font-size: 15px;
+    white-space: nowrap;
+    margin-right: auto;
+  }
+
+  .db-icon-btn {
+    width: 36px;
+    height: 40px;
   }
 
   .db-st-actions {
+    display: flex;
     flex-wrap: wrap;
+    overflow-x: visible;
     width: 100%;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 0;
+  }
+
+  .db-hd-sep {
+    display: none;
+  }
+
+  .db-studio .db-st-actions .db-st-btn,
+  .db-studio .db-st-actions .db-st-save,
+  .db-studio .db-st-actions .db-st-dl,
+  .db-studio .db-st-actions .db-st-rebuild,
+  .db-studio .db-st-back {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 4px;
   }
 
   .db-st-host,
@@ -2082,43 +2170,277 @@ body.db-editor-open {
 
   .db-st-stage {
     order: 2;
-    min-height: 260px;
-    height: 300px;
-    padding: 12px;
+    width: 100%;
+    min-height: 230px;
+    height: 36vh;
+    max-height: 340px;
+    padding: 10px;
+    flex-shrink: 0;
   }
 
   .db-stage-backdrop {
     height: 100%;
-    padding: 12px;
+    padding: 8px;
+    border-radius: 10px;
   }
 
-  .db-st-timeline { order: 3; }
-  .db-tl-transport { display: flex; justify-content: space-between; padding: 8px 12px; }
+  .db-stage-dropzone {
+    gap: 5px;
+    padding: 8px;
+  }
 
-  .db-st-panel { order: 4; border-right: 0; border-top: 1px solid var(--st-border); padding: 14px 12px; }
+  .db-drop-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .db-drop-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .db-drop-title {
+    font-size: 12px;
+  }
+
+  .db-drop-sub {
+    font-size: 11px;
+    display: none;
+  }
+
+  .db-drop-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .db-st-timeline {
+    order: 3;
+    flex-shrink: 0;
+  }
+
+  .db-tl-transport {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .db-play-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .db-skip-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .db-tl-aspect {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 28px 0 12px;
+    font-size: 13px;
+  }
+
+  .db-tl-tracks {
+    padding: 8px 12px 12px;
+  }
+
+  .db-tl-ruler-row,
+  .db-tl-track-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .db-tl-playhead {
+    left: calc(52px + (100% - 52px) * var(--playhead, 0));
+  }
+
+  .db-tl-lane {
+    height: 38px;
+  }
+
+  .db-tl-zoom-lane {
+    height: 32px;
+  }
+
+  .db-st-panel {
+    order: 4;
+    border-right: 0;
+    border-top: 1px solid var(--st-border);
+    padding: 16px 14px 20px;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
   .db-st-body.is-drawer-collapsed .db-st-panel { display: none; }
 
-  .db-st-layers { order: 5; border-left: 0; border-top: 1px solid var(--st-border); max-height: 220px; }
+  .db-subtabs button {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .db-swatch-grid {
+    gap: 8px;
+  }
+
+  .db-swatch-name {
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .db-color-grid,
+  .db-frame-colors,
+  .db-shapes-grid {
+    gap: 8px;
+  }
+
+  .db-frame-swatch {
+    height: 36px;
+  }
+
+  .db-input,
+  .db-solid-hex {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .db-copy-btn,
+  .db-ghost-full,
+  .db-add-frag,
+  .db-music-preview {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .db-music-pick,
+  .db-cap-toggle,
+  .db-font-btn {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .db-color-dot {
+    width: 34px;
+    height: 34px;
+  }
+
+  .db-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .db-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .db-st-layers {
+    order: 5;
+    border-left: 0;
+    border-top: 1px solid var(--st-border);
+    max-height: none;
+    overflow: visible;
+    flex-shrink: 0;
+    padding-bottom: 12px;
+  }
+
   .db-st-body.is-layers-collapsed .db-st-layers { display: none; }
+
+  .db-layer-row {
+    min-height: 50px;
+    padding: 10px 12px;
+  }
+
+  .db-layer-act {
+    width: 38px;
+    height: 38px;
+  }
 
   .db-st-rail {
     order: 6;
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+    width: 100%;
+    margin-top: auto;
+    background: var(--st-panel);
     border-right: 0;
-    border-top: 1px solid var(--st-border);
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding: 6px 4px;
-    gap: 2px;
+    border-top: 1px solid var(--st-border-strong);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    scrollbar-width: none;
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.5);
+  }
+
+  .db-st-rail::-webkit-scrollbar {
+    display: none;
   }
 
   .db-rail-dock {
     display: contents;
   }
 
-  .db-rail-btn { min-height: 52px; padding: 6px 2px; font-size: 10px; gap: 4px; }
-  .db-mockup-popover { left: 12px; right: 12px; width: auto; top: 110px; }
+  .db-rail-btn {
+    flex: 1 0 auto;
+    width: auto;
+    min-width: 82px;
+    min-height: 54px;
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .db-mockup-popover {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 70dvh;
+    z-index: 150;
+  }
+
+  .db-pop-filter {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
   .db-pop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .srv .srv-result-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .db-swatch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .db-color-grid,
+  .db-frame-colors,
+  .db-shapes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .db-suggested-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .db-rail-btn {
+    min-width: 84px;
+  }
 }
 
 .db-stage-item.is-graphic-item svg {
