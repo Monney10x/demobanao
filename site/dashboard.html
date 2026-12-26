@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — DemoBanao</title>
+<style>
+:root{--bg:#0b0e17;--card:#141926;--line:#232b42;--txt:#eef1f8;--mut:#9aa6c2;--acc:#ff7a1a;--acc2:#ffb020;--ok:#2ecc71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:22px 18px}
+.logo{font-weight:800;font-size:21px;margin-bottom:26px}
+.logo span{color:var(--acc)}
+aside nav a{display:block;padding:10px 12px;border-radius:9px;color:var(--mut);margin-bottom:4px}
+aside nav a.on,aside nav a:hover{background:var(--card);color:var(--txt)}
+.credit{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.credit b{font-size:24px}
+.credit p{color:var(--mut);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+main{padding:30px;max-width:920px}
+h1{font-size:27px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:16px}
+label{display:block;font-size:13.5px;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--txt);font-size:15px;font-family:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:var(--bg);border:1px solid var(--line);color:var(--mut);padding:9px 16px;border-radius:99px;cursor:pointer;font-size:14px}
+.tabs button.on{color:#161006;background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;font-weight:700}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#161006;font-weight:700;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;font-size:15px;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.steps{list-style:none}
+.steps li{padding:8px 0 8px 34px;position:relative;color:var(--mut)}
+.steps li::before{content:"○";position:absolute;left:6px}
+.steps li.done{color:var(--txt)}
+.steps li.done::before{content:"✓";color:var(--ok);font-weight:800}
+.steps li.now{color:var(--acc);font-weight:700}
+.steps li.now::before{content:"●";color:var(--acc)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s}
+.demo{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.demo:last-child{border-bottom:0}
+.demo .meta{flex:1;min-width:200px}
+.demo .meta p{color:var(--mut);font-size:13.5px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.scene{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.scene>span{background:rgba(255,122,26,.15);color:var(--acc);font-weight:800;border-radius:8px;padding:8px 11px}
+.note{color:var(--mut);font-size:13.5px;margin-top:12px}
+.hidden{display:none}
+.shotprev{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:14px;max-height:340px;object-fit:cover;object-position:top}
+video.shotprev{object-fit:contain;background:#000}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;flex-wrap:wrap;gap:6px}main{padding:20px}}
+
+.srv{background:linear-gradient(180deg,#171e30,#141926);border:1px solid #2c3a5e;border-radius:16px;padding:26px;margin:0 auto 8px;max-width:760px;text-align:left}
+.srv h2{font-size:24px;margin-bottom:6px}
+.srv .srvsub{color:var(--mut);margin-bottom:18px;font-size:15px}
+.srv label{display:block;font-size:13.5px;color:var(--mut);margin:14px 0 6px}
+.srv input[type=url],.srv select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 14px;color:var(--txt);font-size:15px;font-family:inherit}
+.srv .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.srv .chk{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:14.5px;margin-top:16px}
+.srv .chk input{width:auto}
+.srv .btn{margin-top:20px;width:100%;text-align:center;font-size:16px;padding:14px 22px}
+.srv .btn:disabled{opacity:.55;cursor:wait}
+.srv .prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0 10px;display:none}
+.srv .prog i{display:block;height:100%;width:4%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s}
+.srv .status{color:var(--mut);font-size:14.5px;min-height:22px;margin-top:10px}
+.srv .status.err{color:#ff8a8a}
+.srv video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;margin-top:16px;display:none}
+.srv .dl{display:none;margin-top:14px;text-align:center}
+.srv .sach{color:var(--mut);font-size:13px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+
+.srv{max-width:none;margin-bottom:20px}
+
+/* ===== fix round 26 Dec: size, kata text, mobile ===== */
+:root{--mut:#aeb9d4}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+select{appearance:none;-webkit-appearance:none;padding-right:42px!important;text-overflow:ellipsis;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23aeb9d4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 14px center}
+.srv select{background-color:var(--bg)}
+.srv label{font-size:14.5px}
+.srv .sach{font-size:14px;line-height:1.6}
+.srv .btn:disabled{opacity:.45;cursor:not-allowed}
+.srv .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.srv .chk{min-height:44px;cursor:pointer}
+.srv .chk input{width:20px;height:20px;flex:none}
+.note{font-size:14.5px;line-height:1.6}
+
+.layout{grid-template-columns:240px minmax(0,1fr)}
+aside{background:#0b0e17;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside nav a{padding:11px 12px;min-height:44px;font-size:15px}
+.credit p{font-size:14px}
+main{padding:30px 34px;max-width:1240px;width:100%}
+.sub{font-size:16px;margin-bottom:22px}
+.card{padding:22px;margin-bottom:18px}
+.card h2{font-size:19px}
+label{font-size:14.5px}
+input,select,textarea{min-height:48px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:-4px}
+.tabs{gap:10px}
+.tabs button{flex:1 1 200px;min-height:48px;padding:12px 16px;font-size:15px}
+.row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo{padding:12px 0}
+.demo .meta p{font-size:14.5px}
+.tag{font-size:13px;padding:5px 12px}
+details.card summary{cursor:pointer;font-size:18px;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.card .note{margin-top:8px}
+#bkPreview{padding:16px!important}
+#bkLogo{width:42px!important;height:42px!important;font-size:22px!important;margin-bottom:8px!important}
+#bkPrevName{font-size:19px!important}
+.shotprev{max-height:260px}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;height:auto;overflow:visible;padding:16px;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{margin-bottom:12px}
+ aside nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px}
+ aside nav a{white-space:nowrap;margin-bottom:0}
+ .credit{margin-top:12px;padding:12px 14px}
+ .credit b{font-size:20px}
+ main{padding:20px 16px}
+ h1{font-size:24px}
+ .srv{padding:20px 16px}
+ .srv .row{grid-template-columns:1fr}
+ .srv input[type=url],.srv select{font-size:16px;min-height:50px}
+ .row{grid-template-columns:1fr}
+ .tabs button{flex:1 1 100%}
+ .card{padding:18px 16px}
+ .scene{flex-direction:column;gap:8px}
+ .demo{flex-direction:column;align-items:stretch}
+ .demo .btn{text-align:center}
+ .btn{width:100%;text-align:center;min-height:50px}
+ .demo .btn{width:auto}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">Demo<span>Banao</span></div>
+  <nav>
+    <a href="#" class="on">＋ Naya demo</a>
+    <a href="#mere-demo">Mere demo</a>
+    <a href="#script">Script review</a>
+    <a href="#studio">Studio editor</a>
+    <a href="#brandkit">Brand Kit</a>
+    <a href="#autopilot">Autopilot</a>
+    <a href="#team">Hamari Team</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="index.html">← Website</a>
+  </nav>
+  <div class="credit">
+    <p>Plan</p>
+    <b>Free</b>
+    <div class="bar"><i></i></div>
+    <p style="margin-top:8px">Site par video banana bilkul free — koi credit nahi kat-ta</p>
+  </div>
+</aside>
+
+<main>
+  <h1>Naya demo banao — yahin, khud</h1>
+  <p class="sub">Link paste karo — free server asal website aur AI awaz wala MP4 yahin isi page par banayega, bilkul free.</p>
+
+  
+<div class="srv" id="video-banao">
+  <h2>🎬 Link do, video lo — yahin</h2>
+  <p class="srvsub">Website ka link paste karo, video isi page par banega — asal website, AI awaz, card aur sound effect ke saath. Dusra page nahi khulega.</p>
+  <label for="srvUrl">Website ka link</label>
+  <input type="url" id="srvUrl" placeholder="https://aapki-website.com" autocomplete="off">
+  <div class="row">
+    <div><label for="srvLang">Video ki bhasha</label>
+      <select id="srvLang"><option value="hi" selected>Hindi</option><option value="en">English</option></select></div>
+    <div><label for="srvAspect">Video ka size</label>
+      <select id="srvAspect"><option value="16:9" selected>16:9 — YouTube / website</option><option value="9:16">9:16 — Reels / Shorts</option><option value="1:1">1:1 — chaukor</option></select></div>
+    <div><label for="srvMusic">Background music</label>
+      <select id="srvMusic"><option value="subtle" selected>Halka</option><option value="calm">Shant</option><option value="upbeat">Tez</option><option value="none">Bina music</option></select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="srvCap" checked> Caption dikhao (neeche text)</label>
+  <button class="btn" id="srvBtn" type="button" disabled>▶ Video banao — bilkul free</button>
+  <div class="prog" id="srvProg"><i id="srvBar"></i></div>
+  <p class="status" id="srvStatus"></p>
+  <video id="srvVideo" controls playsinline></video>
+  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">⬇ MP4 download karo</a>
+  <p class="sach">Sach: bilkul free hai, koi payment nahi. Video banne me 2–5 minute lag sakte hain aur ek samay par ek hi video banta hai — line me koi aur ho to thoda intezaar hoga. Free server so raha ho to pehli baar jagne me zyada time lagega, page khud dobara koshish karega. Video ban jaye to turant download kar lo, server par hamesha nahi rehta.</p>
+</div>
+
+  <details class="card" id="studio-source">
+    <summary>Studio ke liye asal site jodo (optional)</summary>
+    <p class="note">Upar wala panel hi asal raasta hai — link do, AI awaz wala MP4 banta hai. Ye hissa sirf Studio editor ke liye hai, jahan scene badal kar browser me preview version banta hai.</p>
+    <div class="tabs" id="srcTabs">
+      <button class="on" data-src="url">🔗 Link paste karo</button>
+      <button data-src="tab">🖥️ Apna tab capture karo</button>
+      <button data-src="shot">🖼️ Screenshot upload karo</button>
+    </div>
+    <div id="src-url">
+      <label>Website ka link</label>
+      <input id="url" type="url" placeholder="https://aapki-website.com">
+      <button class="btn" id="shotBtn">Link pakka karo, script ke liye taiyaar</button>
+      <p class="note">Studio preview ke liye asal site tab capture ya screenshot se judti hai. Upar wale panel me ye sab nahi chahiye — wahan sirf link do, server khud asal site record karta hai.</p>
+    </div>
+    <div id="src-tab" class="hidden">
+      <p class="note">Pehle dusre tab me apni website kholo. Phir ye button dabao — browser permission mangega, apna website wala tab chuno. Asal site live video me aayegi; recording ke time us tab me scroll/click karoge to wo bhi dikhega. Permission aap dete ho, bina permission kuch record nahi hota.</p>
+      <button class="btn" id="tabBtn">Tab capture shuru karo</button>
+      <video id="tabPrev" class="shotprev hidden" autoplay muted playsinline></video>
+    </div>
+    <div id="src-shot" class="hidden">
+      <label>Screenshot chuno (lamba full-page screenshot sabse badhiya rahega)</label>
+      <input type="file" id="shotFile" accept="image/*">
+      <p class="note">Apne phone/computer se site ka screenshot leke yahan do — video me wahi asal site dikhegi, scroll/zoom editing ke saath.</p>
+    </div>
+    <img id="shotPrev" class="shotprev hidden" alt="Asal site ka screenshot">
+    <p class="note" id="shotStatus"></p>
+
+    <div class="row">
+      <div>
+        <label>Video ki bhasha</label>
+        <select id="lang">
+          <option value="hi" selected>Hindi</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div>
+        <label>Video ka size</label>
+        <select id="format">
+          <option value="16:9" selected>16:9 — YouTube / website</option>
+          <option value="9:16">9:16 — Reels / Shorts</option>
+          <option value="1:1">1:1 — chaukor</option>
+        </select>
+      </div>
+      <div>
+        <label>Background music</label>
+        <select id="musicSel">
+          <option value="subtle" selected>Halka</option>
+          <option value="calm">Shant</option>
+          <option value="upbeat">Tez</option>
+          <option value="none">Bina music</option>
+        </select>
+      </div>
+    </div>
+    <label><input type="checkbox" id="capChk" checked style="width:auto"> Caption dikhao (neeche text)</label>
+    <label><input type="checkbox" id="sfxChk" checked style="width:auto"> Sound effect lagao (whoosh, pop, click — halke)</label>
+    <label><input type="checkbox" id="micChk" style="width:auto"> 🎙️ Meri apni awaz record karo (mic permission lagegi — video chalte time bolte raho)</label>
+    <button class="btn" id="makeBtn">Script banao →</button>
+    <p class="note">Ye Studio preview browser me banta hai, isliye isme AI awaz nahi hoti. AI awaz wala MP4 upar wale panel se banta hai — wahi asal video hai.</p>
+  </details>
+
+  <div class="card hidden" id="script">
+    <h2>2 · Script review — banne se pehle badal sakte ho</h2>
+    <div id="scenes"></div>
+    <button class="btn" id="renderBtn">▶ Video banao — yahin site par</button>
+    <button class="btn ghost" id="backBtn">Wapas</button>
+    <canvas id="recCanvas" width="1280" height="720" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#0b0e17;margin-top:18px"></canvas>
+    <div class="prog" style="margin-top:14px"><i id="recBar"></i></div>
+    <a class="btn ghost hidden" id="recDownload" download="demobanao-video.webm">Video download karo</a>
+    <p class="note" id="recStatus"></p>
+  </div>
+
+  <div class="card" id="mere-demo">
+    <h2>Mere demo</h2>
+    <div class="demo">
+      <div class="meta">
+        <strong>Creator Champion — Hindi demo (asal site ke saath)</strong>
+        <p>creatorchamp.pages.dev · 53 second · 1280×720 · Hindi awaz</p>
+      </div>
+      <span class="tag ok">Taiyaar</span>
+      <a class="btn ghost" style="margin:0" href="sample-v4-creator-champion-hi.mp4" download>Download</a>
+    </div>
+    <div class="demo">
+      <div class="meta">
+        <strong>Aapka agla demo</strong>
+        <p>Upar link paste karo, yahin banega.</p>
+      </div>
+      <span class="tag">Khali</span>
+    </div>
+  </div>
+
+  <div class="card" id="brandkit">
+    <h2>Brand Kit — apne rang, apna naam</h2>
+    <p class="note">Ye rang video ke scene aur card me lagenge. Chun ke preview dekho.</p>
+    <div class="row">
+      <div><label>Brand ka naam</label><input id="bkName" value="DemoBanao"></div>
+      <div><label>Primary rang</label><input id="bkPrimary" type="color" value="#ff7a1a" style="height:46px;padding:4px"></div>
+      <div><label>Accent rang</label><input id="bkAccent" type="color" value="#ffb020" style="height:46px;padding:4px"></div>
+      <div><label>Background</label><input id="bkBg" type="color" value="#0b0e17" style="height:46px;padding:4px"></div>
+      <div><label>Font</label><select id="bkFont">
+        <option value="Inter,system-ui,sans-serif">Inter (saaf)</option>
+        <option value="Poppins,system-ui,sans-serif">Poppins (gol)</option>
+        <option value="Montserrat,system-ui,sans-serif">Montserrat (bold)</option>
+        <option value="Georgia,serif">Georgia (classic)</option>
+      </select></div>
+    </div>
+    <div id="bkPreview" style="margin-top:18px;border-radius:14px;padding:26px;text-align:center;border:1px solid var(--line)">
+      <div id="bkLogo" style="width:56px;height:56px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#161006">D</div>
+      <strong id="bkPrevName" style="font-size:22px">DemoBanao</strong>
+      <p class="note">Preview — video me yahi rang aur naam aayega</p>
+    </div>
+  </div>
+
+  <div class="card" id="studio">
+    <h2>Studio editor — scene badlo</h2>
+    <p class="note">Har scene ka text badal sakte ho, scene jod/hata sakte ho — ye Studio preview ke scene hain. AI awaz wala asal MP4 upar wale panel se banta hai, wahan sirf link chahiye.</p>
+    <div id="studioScenes"></div>
+    <button class="btn ghost" id="addSceneBtn">＋ Scene jodo</button>
+    <div class="row">
+      <div><label>Video ka size</label><select id="stAspect">
+        <option value="16:9">16:9 — YouTube / website</option>
+        <option value="9:16">9:16 — Reels / Shorts</option>
+        <option value="1:1">1:1 — chaukor</option>
+      </select></div>
+      <div><label>Background music</label><select id="stMusic">
+        <option value="subtle">Halka</option>
+        <option value="calm">Shant</option>
+        <option value="upbeat">Tez</option>
+        <option value="none">Bina music</option>
+      </select></div>
+      <div><label>Caption</label><select id="stCap">
+        <option value="on">Caption dikhao</option>
+        <option value="off">Caption nahi</option>
+      </select></div>
+    </div>
+    <button class="btn" id="orderBtn">Scene setting copy karo →</button>
+    <textarea id="orderOut" rows="9" class="hidden" style="margin-top:16px;font-family:monospace;font-size:12.5px" readonly></textarea>
+    <button class="btn ghost hidden" id="copyOrderBtn">Setting copy karo</button>
+  </div>
+
+  <div class="card" id="autopilot">
+    <h2>Autopilot — jald aa raha hai</h2>
+    <p class="note">Plan hai: tay time par site ka naya demo khud bane aur publish ho. Ye abhi bana nahi hai, isliye koi date ka vaada nahi kar rahe. Jab banega, yahin dikhega.</p>
+    <span class="tag">Ban raha hai</span>
+  </div>
+
+  <div class="card" id="team">
+    <h2>Hamari Team — sab apna kaam, khud discussion</h2>
+    <p class="note">Video bante time yahi usool chalte hain: sach wali script, asal site, saaf text. Galat ya jhootha kuch nahi jata.</p>
+    <div class="demo"><div class="meta"><strong>✍️ Script wala</strong><p>Link padh ke sach par script likhta hai — jhootha number bilkul nahi.</p></div><span class="tag">Scene script</span></div>
+    <div class="demo"><div class="meta"><strong>🎨 Design wala</strong><p>Asal site scene, card effect, brand rang aur format sambhalta hai.</p></div><span class="tag">Look</span></div>
+    <div class="demo"><div class="meta"><strong>🎙️ Awaz wala</strong><p>Hindi/English awaz, music aur sound effect ki timing milata hai.</p></div><span class="tag">Narration</span></div>
+    <div class="demo"><div class="meta"><strong>🔍 Quality wala</strong><p>Check: asal site dikhi, text kata to nahi, spelling sahi hai ya nahi.</p></div><span class="tag">Gate</span></div>
+    <div class="demo"><div class="meta"><strong>🧭 Leader</strong><p>Sab hissa jod ke final video taiyaar karta hai.</p></div><span class="tag ok">Final faisla</span></div>
+  </div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---- asal site ka source: screenshot image ya tab-capture video ----
+let siteImg=null, siteVideo=null, siteHost='', siteTitle='', siteDesc='';
+document.querySelectorAll('#srcTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#srcTabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  ['url','tab','shot'].forEach(k=>$('#src-'+k).classList.toggle('hidden',k!==b.dataset.src));
+});
+const q=new URLSearchParams(location.search);
+if(q.get('url')) $('#url').value=q.get('url');
+function normUrl(u){u=u.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u;}
+function privateHost(url){try{const h=new URL(url).hostname.toLowerCase();
+  return h==='localhost'||h.endsWith('.local')||h.endsWith('.internal')||
+    /^127\./.test(h)||/^10\./.test(h)||/^192\.168\./.test(h)||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(h)||h==='0.0.0.0';}catch(e){return true;}}
+$('#shotBtn').onclick=()=>{
+  const url=normUrl($('#url').value); $('#url').value=url;
+  if(!url){$('#shotStatus').textContent='Pehle website ka link paste karo.';return;}
+  if(privateHost(url)){$('#shotStatus').textContent='Private/local link nahi chalega — public website ka link do.';return;}
+  try{siteHost=new URL(url).hostname;}catch(e){$('#shotStatus').textContent='Link sahi nahi lag raha, dobara dekho.';return;}
+  siteTitle='';siteDesc='';
+  $('#shotStatus').textContent='✓ Link pakka ho gaya ('+siteHost+'). Ab asal site dikhane ke liye "Tab capture" ya "Screenshot upload" karo, phir "Script banao" dabao.';
+};
+$('#tabBtn').onclick=async()=>{
+  try{
+    const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:false});
+    const v=$('#tabPrev');v.srcObject=stream;v.classList.remove('hidden');
+    await v.play();siteVideo=v;siteImg=null;
+    siteHost=siteHost||'aapki-website';
+    $('#shotStatus').textContent='✓ Tab capture chal raha hai — asal site live dikh rahi hai. Ab "Script banao" dabao. Recording ke time us tab me scroll karoge to video me dikhega.';
+    stream.getVideoTracks()[0].onended=()=>{siteVideo=null;$('#shotStatus').textContent='Tab capture band ho gaya. Dobara shuru karo ya screenshot wala raasta lo.';};
+  }catch(e){
+    $('#shotStatus').textContent='Tab capture ki permission nahi mili. Permission doge tabhi asal tab record hoga — ya screenshot upload karo.';
+  }
+};
+$('#shotFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{siteImg=img;siteVideo=null;
+    const prev=$('#shotPrev');prev.src=img.src;prev.classList.remove('hidden');
+    $('#shotStatus').textContent='✓ Screenshot mil gaya ('+img.width+'×'+img.height+'). Ab "Script banao" dabao.';};
+  img.src=URL.createObjectURL(f);
+};
+</script>
+
+<script>
+// ---- Brand Kit ----
+const bk=()=>({name:$('#bkName').value||'DemoBanao',primary:$('#bkPrimary').value,
+  accent:$('#bkAccent').value,background:$('#bkBg').value,font:$('#bkFont').value});
+function bkDraw(){const b=bk();
+  $('#bkPreview').style.background=b.background;
+  $('#bkPreview').style.fontFamily=b.font;
+  $('#bkLogo').style.background='linear-gradient(135deg,'+b.primary+','+b.accent+')';
+  $('#bkLogo').textContent=b.name.trim()[0]||'D';
+  $('#bkPrevName').textContent=b.name;}
+['bkName','bkPrimary','bkAccent','bkBg','bkFont'].forEach(id=>$('#'+id).addEventListener('input',bkDraw));
+bkDraw();
+
+// ---- Studio scenes (yahi scene video me chalte hain) ----
+const sceneTypes=[['hook','Hook — bada text'],['site','Asal website (screenshot/tab)'],['pills','Problem pills'],
+  ['card','Feature card'],['beforeafter','Pehle-baad'],['end','End — logo/CTA']];
+let studioScenes=[
+ {type:'hook',headline:'Campaign dhundhna mushkil hai?',sub:'Har jagah alag post, alag rules',narration:'Crypto creator ho? Sahi campaign dhundhna sabse mushkil kaam hai.',caption:'Campaign dhundhna mushkil hai?'},
+ {type:'site',focus:'scroll',headline:'Ye rahi asal website',sub:'creatorchamp.pages.dev',narration:'Ye rahi asal website, jaise browser me dikhti hai. Neeche scroll karke dekho.',caption:'Asal site, scroll karke dekho'},
+ {type:'card',headline:'Miliye Creator Champion se',card_title:'Creator Champion',items:['Hand-picked campaigns, ek hub par','Join karna bilkul free','Ek ID, har campaign ke liye'],narration:'Isiliye hai Creator Champion — ek hi hub, join bilkul free.',caption:'Ek hub, free join'},
+ {type:'site',focus:'zoom',headline:'Free ID yahin banti hai',sub:'Ek minute me taiyaar',narration:'ID banana bhi yahin hai — button par click karo, ek minute me free ID taiyaar.',caption:'Create ID — bilkul free'},
+ {type:'end',headline:'Creator Champion',sub:'creatorchamp.pages.dev',narration:'Abhi preview hai, campaigns jald judenge. Free ID banao.',caption:'Abhi preview hai'}];
+function drawStudio(){
+  $('#studioScenes').innerHTML=studioScenes.map((sc,i)=>
+   '<div class="scene"><span>'+(i+1)+'</span><div style="flex:1">'+
+   '<select data-i="'+i+'" data-k="type">'+sceneTypes.map(t=>'<option value="'+t[0]+'"'+(sc.type===t[0]?' selected':'')+'>'+t[1]+'</option>').join('')+'</select>'+
+   '<label>Headline (screen par bada text)</label><input data-i="'+i+'" data-k="headline" value="'+esc(sc.headline)+'">'+
+   '<label>Awaz kya bolegi (narration / caption ki line)</label><textarea rows="2" data-i="'+i+'" data-k="narration">'+esc(sc.narration)+'</textarea>'+
+   '<label>Caption (neeche wala text)</label><input data-i="'+i+'" data-k="caption" value="'+esc(sc.caption)+'">'+
+   '<button class="btn ghost" style="margin-top:10px;padding:7px 14px" onclick="delScene('+i+')">Scene hatao</button>'+
+   '</div></div>').join('');
+  document.querySelectorAll('#studioScenes [data-k]').forEach(el=>{
+    el.addEventListener('input',()=>{studioScenes[+el.dataset.i][el.dataset.k]=el.value;});});
+}
+window.delScene=i=>{if(studioScenes.length>1){studioScenes.splice(i,1);drawStudio();}};
+$('#addSceneBtn').onclick=()=>{studioScenes.push({type:'site',focus:'scroll',headline:'Naya scene',sub:'',narration:'Yahan line likho.',caption:''});drawStudio();};
+drawStudio();
+$('#orderBtn').onclick=()=>{
+  const order={url:normUrl($('#url').value)||'https://creatorchamp.pages.dev/',
+    name:bk().name,lang:$('#lang').value,aspect:$('#stAspect').value,music:$('#stMusic').value,
+    captions:$('#stCap').value,brand:bk(),scenes:studioScenes};
+  const out=$('#orderOut');out.value=JSON.stringify(order,null,2);
+  out.classList.remove('hidden');$('#copyOrderBtn').classList.remove('hidden');
+  out.scrollIntoView({behavior:'smooth'});};
+$('#copyOrderBtn').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($('#orderOut').value);
+  this.textContent='Copy ho gaya';};
+
+// ---- Script banao: link/title se sach par scene (jhootha number nahi) ----
+$('#makeBtn').onclick=()=>{
+  const url=normUrl($('#url').value);
+  let host=siteHost;try{if(url)host=new URL(url).hostname;}catch(e){}
+  host=host||'aapki-website.com';
+  const name=siteTitle||host.replace(/^www\./,'').split('.')[0].replace(/^\w/,c=>c.toUpperCase());
+  const hi=$('#lang').value==='hi';
+  studioScenes=hi?[
+   {type:'hook',headline:name+' — ek nazar me',sub:host,narration:'Ye hai '+name+'. Chaliye, ek nazar me dekhte hain ye website kya karti hai.',caption:name+' — ek nazar me'},
+   {type:'site',focus:'scroll',headline:'Ye rahi asal website',sub:host+' — jaise browser me dikhti hai',narration:'Ye rahi asal website. Neeche scroll karke dekho, sab kuch saaf likha hai.',caption:'Asal site, scroll karke dekho'},
+   {type:'card',headline:'Yahan kya milega',card_title:name,items:[siteDesc?siteDesc.slice(0,60):'Site ki khaas baat, pehle screen par','Sab kuch ek jagah, saaf shabdon me'],narration:'Yahan aapko milega — '+(siteDesc?siteDesc:'site ki sabse khaas baat, pehle hi screen par')+'.',caption:'Yahan kya milega'},
+   {type:'site',focus:'zoom',headline:'Shuru karna asaan hai',sub:'Button yahin screen par hai',narration:'Shuru karna asaan hai — button yahin screen par hai, ek click aur kaam shuru.',caption:'Ek click, kaam shuru'},
+   {type:'end',headline:name,sub:host,narration:'To ye tha '+name+' ka chhota sa demo. Link screen par hai, khud jaa kar dekho.',caption:'Khud jaa kar dekho'}
+  ]:[
+   {type:'hook',headline:name+' — at a glance',sub:host,narration:'This is '+name+'. Let us see what this website does, in under a minute.',caption:name+' — at a glance'},
+   {type:'site',focus:'scroll',headline:'Here is the real website',sub:host,narration:'Here is the real website. Scroll down and everything is written clearly.',caption:'The real site, scroll and see'},
+   {type:'card',headline:'What you will find',card_title:name,items:[siteDesc?siteDesc.slice(0,60):'The main feature, right on the first screen','Everything in one place, in plain words'],narration:'Here you will find: '+(siteDesc||'the main feature, right on the first screen')+'.',caption:'What you will find'},
+   {type:'site',focus:'zoom',headline:'Easy to get started',sub:'The button is right here',narration:'Getting started is easy — the button is right here on screen, one click and you are in.',caption:'One click to start'},
+   {type:'end',headline:name,sub:host,narration:'That was a quick demo of '+name+'. The link is on screen — go take a look.',caption:'Go take a look'}
+  ];
+  drawStudio();
+  $('#scenes').innerHTML=studioScenes.map((sc,i)=>
+    '<div class="scene"><span>'+(i+1)+'</span><div style="flex:1"><strong>'+esc(sc.headline)+'</strong>'+
+    '<textarea rows="2" data-si="'+i+'">'+esc(sc.narration)+'</textarea></div></div>').join('');
+  document.querySelectorAll('#scenes [data-si]').forEach(el=>{
+    el.addEventListener('input',()=>{studioScenes[+el.dataset.si].narration=el.value;});});
+  $('#script').classList.remove('hidden');
+  $('#script').scrollIntoView({behavior:'smooth'});
+  if(!siteImg&&!siteVideo)$('#recStatus').textContent='Note: asal site abhi nahi judi — tab capture karo ya screenshot upload karo, warna site wale scene me card dikhega.';
+};
+$('#backBtn').onclick=()=>$('#script').classList.add('hidden');
+</script>
+
+<script>
+// ===== Canvas video engine: asal site scene + card effect + transition + sound =====
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const back=x=>{x=Math.min(1,Math.max(0,x));const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function wrapWords(ctx,text,maxW){const words=String(text||'').split(/\s+/).filter(Boolean);
+  const lines=[];let line='';
+  for(const w of words){const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;}
+  if(line)lines.push(line);return lines;}
+function drawHeadline(ctx,text,cx,y,maxW,size,brand,t,align){
+  ctx.font='900 '+size+'px '+brand.font;ctx.textAlign=align||'center';
+  const words=String(text||'').split(/\s+/).filter(Boolean);
+  const lines=wrapWords(ctx,text,maxW);let wi=0,yy=y;
+  for(const ln of lines){const lw=ctx.measureText(ln).width;
+    let x=(align==='left')?cx:cx-lw/2;
+    for(const w of ln.split(' ')){const p=back((t-wi*.11)/.38);
+      ctx.save();ctx.globalAlpha*=Math.min(1,Math.max(0,p));
+      ctx.translate(x+ctx.measureText(w).width/2,yy);ctx.scale(.7+.3*p,.7+.3*p);
+      ctx.fillStyle='#eef1f8';ctx.textAlign='center';ctx.fillText(w,0,0);ctx.restore();
+      x+=ctx.measureText(w+' ').width;wi++;}
+    yy+=size*1.18;}
+  ctx.textAlign='center';return yy-size*1.18;}
+function drawCursor(ctx,x,y,scale){
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=6;ctx.shadowOffsetY=3;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(20,12.5);ctx.lineTo(12.5,14);ctx.lineTo(16,22);
+  ctx.lineTo(13,23.5);ctx.lineTo(9.5,15.5);ctx.lineTo(4,20);ctx.closePath();
+  ctx.fillStyle='#fff';ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#111';ctx.lineWidth=1.4;ctx.stroke();
+  ctx.restore();}
+function drawSiteScene(ctx,W,H,sc,t,dur,brand,u){
+  const src=siteVideo||siteImg;
+  const fw=W*.88, fx=(W-fw)/2, barH=44*u, fh=H*.66, fy=H*.10;
+  const pop=back(t/.6), floatY=Math.sin(t*1.5)*4*u;
+  ctx.save();ctx.globalAlpha*=Math.min(1,Math.max(0,pop));
+  ctx.translate(W/2,fy+fh/2);ctx.scale(.94+.06*pop,.94+.06*pop);ctx.translate(-W/2,-(fy+fh/2)+floatY);
+  // browser frame: soft shadow, rounded corner
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=50*u;ctx.shadowOffsetY=24*u;
+  ctx.fillStyle='#fff';rr(ctx,fx,fy,fw,fh,18*u);ctx.fill();
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.fillStyle='#171d2e';rr(ctx,fx,fy,fw,barH,18*u);ctx.fill();
+  ctx.fillRect(fx,fy+barH-18*u,fw,18*u);
+  ['#e5484d','#ffb020','#2ecc71'].forEach((c,i)=>{ctx.fillStyle=c;
+    ctx.beginPath();ctx.arc(fx+26*u+i*26*u,fy+barH/2,7*u,0,7);ctx.fill();});
+  ctx.fillStyle='#0b0e17';rr(ctx,fx+112*u,fy+8*u,fw-132*u,barH-16*u,8*u);ctx.fill();
+  ctx.fillStyle='#9aa6c2';ctx.font='650 '+(17*u)+'px '+brand.font;ctx.textAlign='left';
+  ctx.fillText('🔒 '+(siteHost||'aapki-website.com'),fx+128*u,fy+barH/2+6*u);
+  // asal site: scroll pan ya zoom
+  const vx=fx,vy=fy+barH,vw=fw,vh=fh-barH;
+  ctx.save();rr(ctx,vx,vy,vw,vh,0);ctx.clip();
+  ctx.beginPath();ctx.rect(vx,vy,vw,vh);ctx.clip();
+  if(src){
+    const sw=siteVideo?siteVideo.videoWidth:src.width, sh=siteVideo?siteVideo.videoHeight:src.height;
+    const p=ease(Math.min(1,Math.max(0,(t-.25)/Math.max(.1,dur-1.1))));
+    const zoom=sc.focus==='zoom';
+    const scale=(vw/sw)*(zoom?1+.34*p:1.02+.05*p);
+    const dw=sw*scale,dh=sh*scale;
+    const maxPan=Math.max(0,dh-vh);
+    const panY=zoom?maxPan*.10*p:maxPan*.34*p;
+    const panX=zoom?-(dw-vw)*.55*p:-(dw-vw)/2;
+    ctx.drawImage(src,vx+panX,vy-panY,dw,dh);
+  }else{
+    ctx.fillStyle='#1a2138';ctx.fillRect(vx,vy,vw,vh);
+    ctx.fillStyle='#9aa6c2';ctx.font='700 '+(26*u)+'px '+brand.font;ctx.textAlign='center';
+    ctx.fillText('Asal site ke liye tab capture / screenshot upload karo',W/2,vy+vh/2);
+  }
+  ctx.restore();
+  // cursor + click ripple
+  const zoom=sc.focus==='zoom';
+  const tx=zoom?.82:.74, ty=zoom?.60:.44;
+  const cp=ease(Math.min(1,t/(dur*.55)));
+  const cx=vx+vw*(.25+(tx-.25)*cp), cy=vy+vh*(.78+(ty-.78)*cp);
+  // asal button ki jagah pata nahi — jhootha click nahi dikhayenge, cursor sirf ghumega
+  drawCursor(ctx,cx,cy,1.15*u);
+  ctx.restore();
+  // headline card overlay: pop bounce + float + shadow
+  const cp2=back((t-.45)/.55);
+  if(cp2>0){const cw=Math.min(W*.52,600*u),chh=(sc.sub?132:96)*u;
+    const cx0=W*.045,cy0=H*.76+(1-cp2)*52*u+Math.sin(t*1.7)*4*u;
+    ctx.save();ctx.globalAlpha*=Math.min(1,cp2);
+    ctx.translate(cx0+cw/2,cy0+chh/2);ctx.transform(1,(1-Math.min(1,cp2))*.06,0,(.9+.1*cp2)*(1-(1-Math.min(1,cp2))*.12),0,0);ctx.scale(.9+.1*cp2,1);ctx.translate(-(cx0+cw/2),-(cy0+chh/2));
+    ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=36*u;ctx.shadowOffsetY=16*u;
+    ctx.fillStyle='rgba(13,17,29,.985)';rr(ctx,cx0,cy0,cw,chh,16*u);ctx.fill();
+    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.fillStyle=brand.primary;rr(ctx,cx0,cy0,7*u,chh,3*u);ctx.fill();
+    drawHeadline(ctx,sc.headline,cx0+28*u,cy0+52*u,cw-52*u,36*u,brand,Math.max(0,t-.45),'left');
+    if(sc.sub){ctx.fillStyle='#9aa6c2';ctx.font='650 '+(21*u)+'px '+brand.font;ctx.textAlign='left';
+      ctx.fillText(sc.sub,cx0+28*u,cy0+92*u);}
+    ctx.restore();}
+}
+function drawScene(ctx,W,H,sc,t,dur,brand,capOn){
+  const u=Math.min(W,H)/720,cx=W/2;
+  ctx.fillStyle=brand.background;ctx.fillRect(0,0,W,H);
+  const g=ctx.createRadialGradient(W*.88,-H*.1,50,W*.88,-H*.1,W*.7);
+  g.addColorStop(0,brand.primary+'55');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  if(sc.type==='site'){drawSiteScene(ctx,W,H,sc,t,dur,brand,u);}
+  else{
+    let y=drawHeadline(ctx,sc.headline,cx,H*.30,W*.86,56*u,brand,t);
+    const items=sc.items||[];
+    if(sc.type==='pills'){items.forEach((it,i)=>{const p=back((t-.35-i*.5)/.45);if(p<=0)return;
+      ctx.save();ctx.globalAlpha*=Math.min(1,p);ctx.font='800 '+(30*u)+'px '+brand.font;
+      const w=ctx.measureText(it).width+70*u,yy=y+80*u+i*80*u+(1-p)*36*u+Math.sin(t*1.8+i)*3*u;
+      ctx.translate(cx,yy);ctx.rotate((i%2?1.6:-1.6)*Math.PI/180);ctx.scale(.9+.1*p,.9+.1*p);
+      ctx.shadowColor='rgba(229,72,77,.4)';ctx.shadowBlur=26*u;ctx.shadowOffsetY=12*u;
+      ctx.fillStyle='#e5484d';rr(ctx,-w/2,-38*u,w,58*u,29*u);ctx.fill();
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillStyle='#fff';ctx.fillText(it,0,2*u);ctx.restore();});}
+    else if(sc.type==='card'&&items.length){
+      const p=back((t-.3)/.55);ctx.save();ctx.globalAlpha*=Math.min(1,Math.max(0,p));
+      const cw=Math.min(W*.8,780*u),chh=(items.length*58+96)*u,cx0=cx-cw/2;
+      const cy0=y+46*u+(1-p)*44*u+Math.sin(t*1.6)*4*u;
+      ctx.translate(cx,cy0+chh/2);ctx.scale(.92+.08*p,.92+.08*p);ctx.translate(-cx,-(cy0+chh/2));
+      ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=44*u;ctx.shadowOffsetY=22*u;
+      ctx.fillStyle='#141926';ctx.strokeStyle='#232b42';rr(ctx,cx0,cy0,cw,chh,20*u);ctx.fill();ctx.stroke();
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      ctx.textAlign='left';ctx.fillStyle='#eef1f8';ctx.font='900 '+(30*u)+'px '+brand.font;
+      ctx.fillText(sc.card_title||'',cx0+36*u,cy0+54*u);
+      ctx.font='650 '+(26*u)+'px '+brand.font;
+      items.forEach((it,i)=>{const ip=back((t-.7-i*.45)/.4);if(ip<=0)return;
+        ctx.globalAlpha*=Math.min(1,ip);
+        ctx.fillStyle='#2ecc71';ctx.fillText('✓',cx0+36*u,cy0+(108+i*58)*u);
+        ctx.fillStyle='#dbe2f2';ctx.fillText(it,cx0+78*u,cy0+(108+i*58)*u);
+        ctx.globalAlpha/=Math.max(.01,Math.min(1,ip));});
+      ctx.restore();ctx.textAlign='center';}
+    else if(sc.type==='beforeafter'){
+      const col=(arr,label,color,x0,delay)=>{const p=back((t-delay)/.5);if(p<=0)return;
+        ctx.save();ctx.globalAlpha*=Math.min(1,p);
+        const cw2=W*.36,chh=(arr.length*52+96)*u,cy0=y+46*u+(1-p)*40*u;
+        ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=34*u;ctx.shadowOffsetY=16*u;
+        ctx.fillStyle='#141926';rr(ctx,x0,cy0,cw2,chh,18*u);ctx.fill();
+        ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+        ctx.fillStyle=color;ctx.font='900 '+(22*u)+'px '+brand.font;ctx.fillText(label,x0+cw2/2,cy0+46*u);
+        ctx.fillStyle='#dbe2f2';ctx.font='700 '+(25*u)+'px '+brand.font;
+        arr.forEach((it,i)=>ctx.fillText(it,x0+cw2/2,cy0+(98+i*52)*u));ctx.restore();};
+      col(sc.before||[],'PEHLE','#e5484d',W*.08,.3);col(sc.after||[],'AB','#2ecc71',W*.56,.75);}
+    else if(sc.type==='end'){
+      const p=back(t/.55);ctx.save();ctx.globalAlpha*=Math.min(1,Math.max(0,p));
+      ctx.translate(cx,H*.20);ctx.scale(.85+.15*p,.85+.15*p);ctx.translate(-cx,-H*.20);
+      const grad=ctx.createLinearGradient(cx-55*u,H*.13,cx+55*u,H*.13+110*u);
+      grad.addColorStop(0,brand.primary);grad.addColorStop(1,brand.accent);
+      ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=36*u;ctx.shadowOffsetY=16*u;
+      ctx.fillStyle=grad;rr(ctx,cx-55*u,H*.13,110*u,110*u,26*u);ctx.fill();
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      ctx.fillStyle='#161006';ctx.font='900 '+(58*u)+'px '+brand.font;
+      ctx.fillText((sc.headline||'D').trim()[0]||'D',cx,H*.13+76*u);ctx.restore();
+      if(sc.sub){ctx.fillStyle=brand.accent;ctx.font='800 '+(32*u)+'px '+brand.font;
+        ctx.fillText(sc.sub,cx,y+76*u);}}
+    else if(sc.sub){const p=back((t-.45)/.5);ctx.save();ctx.globalAlpha*=Math.min(1,Math.max(0,p));
+      ctx.fillStyle='#9aa6c2';ctx.font='600 '+(28*u)+'px '+brand.font;
+      ctx.fillText(sc.sub,cx,y+66*u+(1-p)*30*u);ctx.restore();}
+  }
+  if(capOn&&sc.caption){ctx.fillStyle='rgba(5,7,12,.85)';ctx.fillRect(0,H-64*u,W,64*u);
+    ctx.font='650 '+(25*u)+'px '+brand.font;ctx.textAlign='left';
+    const cws=sc.caption.split(/\s+/).filter(Boolean);
+    const totalW=ctx.measureText(sc.caption).width;let wx=cx-totalW/2;
+    const on=Math.floor(Math.min(1,t/Math.max(.1,dur-.3))*cws.length);
+    cws.forEach((w,i)=>{ctx.fillStyle=i<=on?brand.accent:'rgba(255,255,255,.45)';
+      ctx.fillText(w,wx,H-24*u);wx+=ctx.measureText(w+' ').width;});
+    ctx.textAlign='center';}
+  ctx.fillStyle='rgba(20,25,38,.9)';ctx.font='700 '+(17*u)+'px '+brand.font;
+  const bw=ctx.measureText(brand.name+' se bana').width+34*u;
+  rr(ctx,W-bw-24*u,H-(capOn?112:52)*u,bw,36*u,18*u);ctx.fill();
+  ctx.fillStyle='#9aa6c2';ctx.fillText(brand.name+' se bana',W-bw/2-24*u,H-(capOn?88:28)*u);
+}
+</script>
+
+<script>
+// ===== Record: transition + music/SFX/mic mixer (WebAudio, sab free) =====
+function sfxWhoosh(ac,dest,when,vol){const dur=.45,buf=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++){const x=i/d.length;
+    d[i]=(Math.random()*2-1)*Math.sin(Math.PI*x)**2*(0.4+0.6*x);}
+  const src=ac.createBufferSource();src.buffer=buf;
+  const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(400,when);f.frequency.exponentialRampToValueAtTime(2400,when+dur);
+  const g=ac.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(dest);src.start(when);}
+function sfxPop(ac,dest,when,vol){const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.setValueAtTime(520,when);
+  o.frequency.exponentialRampToValueAtTime(1400,when+.12);
+  g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(.001,when+.16);
+  o.connect(g);g.connect(dest);o.start(when);o.stop(when+.18);}
+function sfxClick(ac,dest,when,vol){const dur=.07,buf=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*6);
+  const src=ac.createBufferSource();src.buffer=buf;
+  const g=ac.createGain();g.gain.value=vol;src.connect(g);g.connect(dest);src.start(when);
+  sfxPop(ac,dest,when+.02,vol*.5);}
+$('#renderBtn').onclick=async()=>{
+  const btn=$('#renderBtn'),status=$('#recStatus'),bar=$('#recBar');
+  const aspect=$('#format').value;
+  $('#stAspect').value=aspect;
+  const dims={'16:9':[1280,720],'9:16':[720,1280],'1:1':[960,960]}[aspect];
+  const cv=$('#recCanvas');cv.width=dims[0];cv.height=dims[1];
+  const ctx=cv.getContext('2d'),brand=bk(),capOn=$('#capChk').checked;
+  const scenes=studioScenes.map(sc=>({...sc,dur:Math.max(3.4,(sc.narration||'').split(/\s+/).length/2.3)}));
+  const total=scenes.reduce((a,s)=>a+s.dur,0);
+  // audio mixer: music halka, SFX usse upar par awaz se neeche, mic sabse upar
+  let stream=cv.captureStream(30),audioCtx=null,micStream=null;
+  const wantMusic=$('#musicSel').value!=='none',wantSfx=$('#sfxChk').checked,wantMic=$('#micChk').checked;
+  if(wantMusic||wantSfx||wantMic){
+    try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const dest=audioCtx.createMediaStreamDestination();
+      const master=audioCtx.createGain();master.gain.value=1;master.connect(dest);
+      const t0a=audioCtx.currentTime+.05;
+      if(wantMusic){const mg=audioCtx.createGain();mg.gain.value=.045;mg.connect(master);
+        const chords=[[220,261.63,329.63],[174.61,220,261.63],[130.81,196,261.63],[196,246.94,293.66]];
+        chords.forEach((ch,ci)=>{ch.forEach(f=>{const o=audioCtx.createOscillator();
+          o.type='sine';o.frequency.value=f;o.connect(mg);
+          o.start(t0a+ci*(total/4));o.stop(t0a+(ci+1)*(total/4));});});}
+      if(wantSfx){let acc=0;scenes.forEach((sc,i)=>{
+        if(i>0)sfxWhoosh(audioCtx,master,t0a+acc-.12,.16);
+        sfxPop(audioCtx,master,t0a+acc+.32,.20);
+        if(sc.type==='site')sfxClick(audioCtx,master,t0a+acc+sc.dur*.55,.25);
+        acc+=sc.dur;});}
+      if(wantMic){micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+        const ms=audioCtx.createMediaStreamSource(micStream);
+        const mg2=audioCtx.createGain();mg2.gain.value=1;ms.connect(mg2);mg2.connect(master);
+        status.textContent='Mic chal raha hai — video chalte time apni line bolte raho.';}
+      stream=new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()]);
+    }catch(e){status.textContent='Audio/mic permission nahi mili — video bina uske banega.';}
+  }
+  const mime=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+  if(!mime){status.textContent='Is browser me Studio preview record nahi ho sakta. Upar wale panel se AI awaz wala MP4 banao.';return;}
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000});
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);
+  btn.disabled=true;btn.textContent='Video ban raha hai…';
+  $('#recDownload').classList.add('hidden');
+  rec.start(250);
+  const t0=performance.now(),TR=.5; // transition 500ms fade/slide
+  await new Promise(resolve=>{const frame=now=>{
+      const t=(now-t0)/1000;let acc=0,idx=scenes.length-1,lt=scenes[idx].dur;
+      for(let i=0;i<scenes.length;i++){if(t<acc+scenes[i].dur){idx=i;lt=t-acc;break;}acc+=scenes[i].dur;}
+      const sc=scenes[idx];
+      drawScene(ctx,dims[0],dims[1],sc,Math.min(lt,sc.dur),sc.dur,brand,capOn);
+      if(idx>0&&lt<TR){ // pichla scene fade-out hote hue upar (smooth transition, achanak cut nahi)
+        ctx.save();ctx.globalAlpha=1-ease(lt/TR);
+        ctx.translate(0,-ease(lt/TR)*26);
+        drawScene(ctx,dims[0],dims[1],scenes[idx-1],scenes[idx-1].dur-.01,scenes[idx-1].dur,brand,capOn);
+        ctx.restore();}
+      bar.style.width=Math.min(100,t/total*100)+'%';
+      if(!wantMic)status.textContent='Ban raha hai… '+Math.min(100,Math.round(t/total*100))+'% — scene '+(idx+1)+'/'+scenes.length;
+      if(t<total)requestAnimationFrame(frame);else resolve();};
+    requestAnimationFrame(frame);});
+  rec.stop();await done;
+  if(audioCtx)audioCtx.close();
+  if(micStream)micStream.getTracks().forEach(tr=>tr.stop());
+  const ext=mime.includes('mp4')?'mp4':'webm';
+  const blob=new Blob(chunks,{type:mime});
+  const a=$('#recDownload');a.href=URL.createObjectURL(blob);
+  a.download='demobanao-video.'+ext;a.classList.remove('hidden');
+  a.textContent='Video download karo ('+ext.toUpperCase()+', '+(blob.size/1e6).toFixed(1)+' MB)';
+  status.textContent='Studio preview taiyaar hai'+(wantMic?', aapki awaz ke saath':'')+'. AI awaz wala asal MP4 upar wale panel se banta hai.';
+  btn.disabled=false;btn.textContent='▶ Phir se banao';
+};
+</script>
+
+<script>
+(function(){
+  var SERVER = "https://raju124-demobanao.hf.space";
+  var $ = function(id){ return document.getElementById(id); };
+  var btn=$("srvBtn"), status=$("srvStatus"), bar=$("srvBar"), prog=$("srvProg"),
+      vid=$("srvVideo"), dl=$("srvDl");
+  if(!btn) return;
+  var t0=0, timer=null, busy=false;
+  var urlInput=$("srvUrl");
+  function syncBtn(){ if(!busy) btn.disabled = !urlInput.value.trim(); }
+  urlInput.addEventListener("input", syncBtn); syncBtn();
+
+  function say(msg, err){
+    status.textContent = msg;
+    status.className = "status" + (err ? " err" : "");
+  }
+  function elapsed(){
+    var s = Math.floor((Date.now()-t0)/1000);
+    return Math.floor(s/60) + ":" + ("0"+(s%60)).slice(-2);
+  }
+  function setBar(pct){ bar.style.width = Math.max(4, Math.min(100,pct)) + "%"; }
+
+  function checkUrl(raw){
+    var u;
+    try { u = new URL(raw.trim()); } catch(e){ return "Link sahi nahi lag raha — https:// ke saath pura link do."; }
+    if(u.protocol !== "http:" && u.protocol !== "https:") return "Sirf http/https wala website link chalega.";
+    if(u.username || u.password) return "Password wala link mat do — aam public link do.";
+    var h = u.hostname.toLowerCase();
+    if(h==="localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.indexOf(".")<0)
+      return "Ye private/local link hai — public website ka link do.";
+    var m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+    if(m){
+      var a=+m[1], b=+m[2];
+      if(a===10 || a===127 || a===0 || (a===172 && b>=16 && b<=31) || (a===192 && b===168) || (a===169 && b===254))
+        return "Ye private network ka link hai — public website ka link do.";
+    }
+    if(h.indexOf(":")>=0 || h.charAt(0)==="[") return "Ye link nahi chalega — aam website ka link do.";
+    return null;
+  }
+
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  async function joinQueue(data, session){
+    // Server so raha ho to pehli call fail hoti hai — dobara koshish karo.
+    for(var i=0;i<8;i++){
+      try{
+        var res = await fetch(SERVER + "/gradio_api/queue/join", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({data:data, fn_index:1, session_hash:session})
+        });
+        if(res.ok){ var j = await res.json(); if(j.event_id) return j.event_id; }
+        if(res.status===503 || res.status===502 || res.status===504){
+          say("Free server jag raha hai… dobara koshish ("+(i+1)+") · samay " + elapsed());
+        } else {
+          say("Server ne jawab nahi diya ("+res.status+")… dobara koshish ("+(i+1)+") · samay " + elapsed());
+        }
+      }catch(e){
+        say("Free server jag raha hai… dobara koshish ("+(i+1)+") · samay " + elapsed());
+      }
+      setBar(6 + i*3);
+      await sleep(15000);
+    }
+    throw new Error("Server abhi nahi jag paya. Ek minute ruk kar dobara Video banao dabao.");
+  }
+
+  async function watchQueue(session){
+    var res = await fetch(SERVER + "/gradio_api/queue/data?session_hash=" + encodeURIComponent(session));
+    if(!res.ok || !res.body) throw new Error("Server se haal nahi mil paya ("+res.status+"). Dobara koshish karo.");
+    var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
+    while(true){
+      var chunk = await reader.read();
+      if(chunk.done) break;
+      buf += dec.decode(chunk.value, {stream:true});
+      var parts = buf.split("\n\n"); buf = parts.pop();
+      for(var i=0;i<parts.length;i++){
+        var line = parts[i].trim();
+        if(line.indexOf("data:")!==0) continue;
+        var ev; try{ ev = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
+        if(ev.msg==="estimation"){
+          var pos = (typeof ev.rank==="number") ? ev.rank : null;
+          say(pos && pos>0 ? "Line me ho — aage "+pos+" video hai · samay " + elapsed()
+                           : "Line lag gayi, video shuru hone wala hai · samay " + elapsed());
+          setBar(12);
+        } else if(ev.msg==="process_starts"){
+          say("Video ban raha hai — asal site record ho rahi hai, awaz jud rahi hai · samay " + elapsed());
+          setBar(30);
+        } else if(ev.msg==="progress" && ev.progress_data && ev.progress_data.length){
+          var p = ev.progress_data[ev.progress_data.length-1];
+          var desc = p.desc || "Video ban raha hai";
+          if(typeof p.progress==="number") setBar(30 + p.progress*60);
+          say(desc + " · samay " + elapsed());
+        } else if(ev.msg==="process_completed"){
+          if(ev.success && ev.output && ev.output.data && ev.output.data.length){
+            return ev.output.data;
+          }
+          var why = (ev.output && ev.output.error) ? ev.output.error : "Video nahi ban paya.";
+          throw new Error(why + " Link check karke dobara koshish karo.");
+        }
+      }
+    }
+    throw new Error("Server se sampark toot gaya. Dobara koshish karo — video line me dobara lagega.");
+  }
+
+  btn.addEventListener("click", async function(){
+    if(busy) return;
+    var url = $("srvUrl").value;
+    var bad = checkUrl(url || "");
+    if(bad){ say(bad, true); $("srvUrl").focus(); return; }
+    busy = true; btn.disabled = true;
+    vid.style.display = "none"; dl.style.display = "none";
+    prog.style.display = "block"; setBar(5);
+    t0 = Date.now();
+    timer = setInterval(function(){
+      if(status.textContent.indexOf("samay")>=0)
+        status.textContent = status.textContent.replace(/samay [0-9:]+/, "samay " + elapsed());
+    }, 1000);
+    say("Server ko bhej raha hoon… · samay 0:00");
+    try{
+      var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var data = [url.trim(), $("srvLang").value, $("srvAspect").value,
+                  $("srvMusic").value, $("srvCap").checked];
+      await joinQueue(data, session);
+      setBar(12);
+      var out = await watchQueue(session);
+      var playUrl = out[0] && out[0].video && out[0].video.url;
+      var dlUrl = (out[1] && out[1].url) || playUrl;
+      if(!playUrl) throw new Error("Video bana lekin link nahi mila. Dobara koshish karo.");
+      vid.src = playUrl; vid.style.display = "block";
+      dl.href = dlUrl; dl.style.display = "block";
+      setBar(100);
+      say((out[2] || "Video taiyaar hai.") + " Turant download kar lo — server par hamesha nahi rehta.");
+    }catch(e){
+      prog.style.display = "none";
+      say(e.message || "Kuch gadbad ho gayi. Dobara koshish karo.", true);
+    }finally{
+      clearInterval(timer); busy = false; syncBtn();
+    }
+  });
+
+  // Dashboard link me ?url= aaya ho to panel me bhar do.
+  var q = new URLSearchParams(location.search).get("url");
+  if(q && !$("srvUrl").value){ $("srvUrl").value = q; syncBtn(); }
+})();
+</script>
+</body>
+</html>
