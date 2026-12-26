@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard, DemoBanao</title>
+<meta name="description" content="Paste your website link and DemoBanao makes a short narrated demo video of it, in Hindi or English, free">
+<meta property="og:title" content="DemoBanao">
+<meta property="og:description" content="Paste your website link and DemoBanao makes a short narrated demo video of it, in Hindi or English, free">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
 <style>
 /* unslop pass, full read 26 Dec. Direction: direct, warm, trustworthy.
    World: night edit room. Moment: the demo video itself.
@@ -64,132 +67,9 @@ input[type=color]{padding:4px}
 .srv .status.err{color:var(--err)}
 .srv video{width:100%;border-radius:12px;border:1px solid var(--line);
  background:#000;margin-top:16px;display:none}
-.srv .dl{margin-top:0}
+.srv .dl{display:none;margin-top:16px}
 .srv .edit{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
 .srv .edit h3{font-size:18px;font-weight:500;margin-bottom:4px}
-
-/* Studio editor: rail, panel, canvas, play patti. Quiet chrome, ek accent. */
-.studio{margin-top:24px;border:1px solid var(--line);border-radius:16px;
- background:var(--deep);overflow:hidden;text-align:left}
-@media(min-width:961px){
- .hero.editing{grid-template-columns:minmax(0,1fr)}
- .hero.editing>div:first-child{max-width:720px}}
-.sthead{display:flex;align-items:center;gap:12px;padding:12px 16px;
- border-bottom:1px solid var(--line);flex-wrap:wrap}
-.sthead h3{font-size:16px;font-weight:500}
-.sthead .stnote{font-family:var(--mono);font-size:12px;color:var(--mut)}
-.sthead .sp{flex:1}
-.srv .sthead .btn{width:auto;margin-top:0;min-height:40px;padding:8px 16px;font-size:14px}
-.stbody{display:grid;grid-template-columns:76px 272px minmax(0,1fr);min-height:420px}
-.strail{display:flex;flex-direction:column;gap:4px;padding:12px 8px;
- border-right:1px solid var(--line)}
-.strail button{display:flex;flex-direction:column;align-items:center;gap:4px;
- padding:10px 4px;background:none;border:0;border-radius:8px;color:var(--sec);
- font-size:11px;font-family:inherit;cursor:pointer;position:relative;
- transition:background 160ms var(--ease),color 160ms var(--ease)}
-.strail button svg{width:18px;height:18px;fill:none;stroke:currentColor;
- stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.strail button:hover{color:var(--txt)}
-.strail button.on{background:var(--raised);color:var(--txt)}
-.strail button.on::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;
- width:2px;border-radius:1px;background:var(--acc)}
-.stpanel{border-right:1px solid var(--line);padding:16px;overflow-y:auto;max-height:560px}
-.stpanel h4{font-size:15px;font-weight:500;margin-bottom:12px}
-.edpane{display:none}
-.edpane.on{display:block}
-.edlabel{font-size:13px;color:var(--sec);margin:20px 0 8px}
-.edlabel:first-of-type{margin-top:0}
-.edlist{display:grid;gap:8px}
-.edrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;
- padding:8px 8px 8px 12px;background:var(--card);border:1px solid var(--line);
- border-radius:12px;color:var(--txt);font-family:inherit;text-align:left;cursor:pointer;
- transition:background 160ms var(--ease),border-color 160ms var(--ease)}
-.edrow:hover{border-color:rgba(239,233,222,.22)}
-.edrow .dot{width:8px;height:8px;border-radius:50%;background:var(--raised);flex:none}
-.edrow.on{background:var(--raised);border-color:rgba(239,233,222,.22)}
-.edrow.on .dot{background:var(--acc)}
-.edrow .nm{font-size:14px;font-weight:500;line-height:1.3}
-.edrow .ds{display:block;font-size:12px;color:var(--mut);font-weight:400}
-.edrow .grow{flex:1;min-width:0}
-.edplay{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
- background:var(--bg);color:var(--sec);cursor:pointer;display:flex;
- align-items:center;justify-content:center;
- transition:color 160ms var(--ease),border-color 160ms var(--ease)}
-.edplay:hover{color:var(--txt);border-color:rgba(239,233,222,.3)}
-.edplay.playing{color:var(--acc);border-color:var(--acc)}
-.edplay svg{width:12px;height:12px;fill:currentColor}
-.edswatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.edswatch{background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left}
-.edswatch .tile{display:block;height:56px;border-radius:12px;border:1px solid var(--line)}
-.edswatch .nm{display:block;font-size:13px;color:var(--sec);margin-top:8px}
-.edswatch.on .tile{outline:2px solid var(--acc);outline-offset:2px}
-.edswatch.on .nm{color:var(--txt)}
-.eddots{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.eddot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
- cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
- font-family:inherit;font-size:13px;font-weight:500;color:var(--txt);background:var(--raised)}
-.eddot.on{outline:2px solid var(--acc);outline-offset:2px}
-.eddotname{font-family:var(--mono);font-size:12px;color:var(--mut)}
-.edseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.edseg button{min-height:44px;background:var(--card);border:1px solid var(--line);
- border-radius:8px;color:var(--sec);font-size:14px;font-family:inherit;cursor:pointer;
- transition:background 160ms var(--ease),color 160ms var(--ease)}
-.edseg button:hover{color:var(--txt)}
-.edseg button.on{background:var(--raised);color:var(--txt);
- border-color:rgba(239,233,222,.22)}
-.edcards{display:grid;gap:8px}
-.edcard{background:var(--card);border:1px solid var(--line);border-radius:12px;
- padding:12px;cursor:pointer;font-family:inherit;color:var(--sec);
- display:flex;align-items:center;gap:16px;min-height:72px;text-align:left;width:100%;
- transition:background 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
-.edcard:hover{color:var(--txt)}
-.edcard.on{background:var(--raised);color:var(--txt);border-color:rgba(239,233,222,.22)}
-.edcard .nm{font-size:14px;font-weight:500;display:block}
-.edcard .ds{font-size:12px;color:var(--mut);display:block;margin-top:2px}
-.edcard .shapebox{width:76px;display:flex;justify-content:center;flex:none}
-.shape{border:1.5px solid currentColor;border-radius:6px;position:relative;flex:none}
-.shape.browser{width:64px;height:42px}
-.shape.browser::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
- border-bottom:1.5px solid currentColor}
-.shape.browser::after{content:"";position:absolute;top:3px;left:5px;width:3px;height:3px;
- border-radius:50%;background:currentColor;box-shadow:7px 0 0 currentColor,14px 0 0 currentColor}
-.shape.mobile{width:28px;height:50px;border-radius:7px}
-.shape.mobile::before{content:"";position:absolute;top:4px;left:50%;width:11px;height:3px;
- margin-left:-5px;border-radius:2px;background:currentColor}
-.shape.none{width:64px;height:42px;border-style:dashed}
-.shape.none::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:1.5px;
- background:currentColor;transform:rotate(-22deg)}
-.shape.r169{width:64px;height:36px}
-.shape.r916{width:24px;height:42px}
-.shape.r11{width:38px;height:38px}
-.edfont{font-size:16px}
-.edfont.serif{font-family:Georgia,"Times New Roman",serif}
-.edfont.mono{font-family:var(--mono);font-size:14px}
-.edfont.bolditalic{font-weight:600;font-style:italic}
-.stcanvas{display:flex;flex-direction:column;background:#0d0c0b;min-width:0}
-.ststage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;min-height:0}
-.srv .ststage video{width:100%;aspect-ratio:16/9;object-fit:contain;max-height:520px;margin-top:0;border-radius:8px;display:block}
-.stbar{display:flex;align-items:center;gap:12px;padding:12px 16px;
- border-top:1px solid var(--line);background:var(--deep)}
-.stplay{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
- background:var(--raised);color:var(--txt);cursor:pointer;display:flex;
- align-items:center;justify-content:center}
-.stplay svg{width:14px;height:14px;fill:currentColor}
-.sttime{font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap;
- font-variant-numeric:tabular-nums}
-.stseek{flex:1;accent-color:var(--acc);min-height:0;padding:0;border:0;background:none}
-.srv .studio .btn:disabled{background:var(--raised);color:var(--mut);opacity:1;
- border:1px solid var(--line);box-shadow:none;cursor:not-allowed}
-@media(max-width:960px){
- .stbody{grid-template-columns:minmax(0,1fr);grid-template-areas:"canvas" "rail" "panel"}
- .stcanvas{grid-area:canvas}
- .strail{grid-area:rail;flex-direction:row;overflow-x:auto;border-right:0;
-  border-top:1px solid var(--line);padding:8px}
- .strail button{flex:1 0 auto;padding:8px 12px}
- .strail button.on::before{left:8px;right:8px;top:auto;bottom:-8px;width:auto;height:2px}
- .stpanel{grid-area:panel;border-right:0;border-top:1px solid var(--line);
-  max-height:none;overflow:visible}
- .ststage{padding:12px}}
 .srv .sach{color:var(--mut);font-size:13px;line-height:1.55;margin-top:20px;
  border-top:1px solid var(--line);padding-top:16px}
 
@@ -280,6 +160,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .card .btn{width:100%}
  .demo .btn{width:auto}}
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <div class="layout">
@@ -326,102 +207,254 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
   <div class="prog" id="srvProg"><i id="srvBar"></i></div>
   <p class="status" id="srvStatus"></p>
-  <div class="studio" id="srvStudio" style="display:none">
-    <div class="sthead">
-      <h3>Edit this video</h3>
-      <span class="stnote" id="edNote">No changes yet</span>
-      <span class="sp"></span>
-      <a class="btn ghost dl" id="srvDl" download="demobanao-video.mp4">Download MP4</a>
-      <button class="btn" id="edBtn" type="button" disabled>Rebuild video</button>
-    </div>
-    <div class="stbody">
-      <nav class="strail" role="tablist" aria-label="Edit settings">
-      <button type="button" class="on" data-tab="music" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Music</button>
-      <button type="button" class="" data-tab="background" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>Background</button>
-      <button type="button" class="" data-tab="text" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
-      <button type="button" class="" data-tab="frame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Frame</button>
-      <button type="button" class="" data-tab="size" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Size</button>
-      </nav>
-      <div class="stpanel">
-      <div class="edpane on" data-pane="music">
-        <h4>Music</h4>
-        <div class="edlist">
-        <button class="edrow" type="button" data-set="music" data-val="subtle"><span class="dot"></span><span class="grow"><span class="nm">Light</span><span class="ds">Soft and quiet</span></span><span class="edplay" data-preview="subtle" role="button" tabindex="0" aria-label="Preview Light"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
-        <button class="edrow" type="button" data-set="music" data-val="calm"><span class="dot"></span><span class="grow"><span class="nm">Calm</span><span class="ds">Slow and peaceful</span></span><span class="edplay" data-preview="calm" role="button" tabindex="0" aria-label="Preview Calm"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
-        <button class="edrow" type="button" data-set="music" data-val="upbeat"><span class="dot"></span><span class="grow"><span class="nm">Fast</span><span class="ds">Bright and quick</span></span><span class="edplay" data-preview="upbeat" role="button" tabindex="0" aria-label="Preview Fast"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
-        <button class="edrow" type="button" data-set="music" data-val="cinematic"><span class="dot"></span><span class="grow"><span class="nm">Cinematic</span><span class="ds">Deep, film like</span></span><span class="edplay" data-preview="cinematic" role="button" tabindex="0" aria-label="Preview Cinematic"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
-        <button class="edrow" type="button" data-set="music" data-val="happy"><span class="dot"></span><span class="grow"><span class="nm">Happy</span><span class="ds">Cheerful and bright</span></span><span class="edplay" data-preview="happy" role="button" tabindex="0" aria-label="Preview Happy"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></span></button>
-        <button class="edrow" type="button" data-set="music" data-val="none"><span class="dot"></span><span class="grow"><span class="nm">Mute</span><span class="ds">Voice only, no music</span></span></button>
-        </div>
-      </div>
-      <div class="edpane" data-pane="background">
-        <h4>Background</h4>
-        <div class="edswatches">
-        <button class="edswatch" type="button" data-set="bg" data-val="raat"><span class="tile" style="background:#141a2e"></span><span class="nm">Night</span></button>
-        <button class="edswatch" type="button" data-set="bg" data-val="baingani"><span class="tile" style="background:#2a0d4d"></span><span class="nm">Purple</span></button>
-        <button class="edswatch" type="button" data-set="bg" data-val="neela"><span class="tile" style="background:#06264f"></span><span class="nm">Blue</span></button>
-        <button class="edswatch" type="button" data-set="bg" data-val="hara"><span class="tile" style="background:#06331f"></span><span class="nm">Green</span></button>
-        <button class="edswatch" type="button" data-set="bg" data-val="sunset"><span class="tile" style="background:#4d1230"></span><span class="nm">Sunset</span></button>
-        <button class="edswatch" type="button" data-set="bg" data-val="safed"><span class="tile" style="background:#f2f4fa"></span><span class="nm">White</span></button>
-        </div>
-      </div>
-      <div class="edpane" data-pane="text">
-        <h4>Text</h4>
-        <p class="edlabel">Font style</p>
-        <div class="edlist">
-        <button class="edrow" type="button" data-set="font" data-val="modern"><span class="dot"></span><span class="grow"><span class="nm edfont ">Modern</span><span class="ds">Clean and simple</span></span></button>
-        <button class="edrow" type="button" data-set="font" data-val="serif"><span class="dot"></span><span class="grow"><span class="nm edfont serif">Serif</span><span class="ds">Classic book style</span></span></button>
-        <button class="edrow" type="button" data-set="font" data-val="mono"><span class="dot"></span><span class="grow"><span class="nm edfont mono">Mono</span><span class="ds">Typewriter style</span></span></button>
-        <button class="edrow" type="button" data-set="font" data-val="bolditalic"><span class="dot"></span><span class="grow"><span class="nm edfont bolditalic">Bold Italic</span><span class="ds">Strong and slanted</span></span></button>
-        </div>
-        <p class="edlabel">Text colour</p>
-        <div class="eddots">
-          <button class="eddot" type="button" data-set="textColor" data-val="default" data-name="Default" aria-label="Text colour Default">A</button>
-          <button class="eddot" type="button" data-set="textColor" data-val="safed" data-name="White" aria-label="Text colour White" style="background:#ffffff"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="peela" data-name="Yellow" aria-label="Text colour Yellow" style="background:#ffd60a"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="narangi" data-name="Orange" aria-label="Text colour Orange" style="background:#ff8a3d"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="hara" data-name="Green" aria-label="Text colour Green" style="background:#3ddc84"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="gulabi" data-name="Pink" aria-label="Text colour Pink" style="background:#ff6bb5"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="neela" data-name="Blue" aria-label="Text colour Blue" style="background:#4da3ff"></button>
-          <button class="eddot" type="button" data-set="textColor" data-val="kala" data-name="Black" aria-label="Text colour Black" style="background:#141a2a"></button>
-          <span class="eddotname" id="edColorName">Default</span>
-        </div>
-        <p class="edlabel">Text size</p>
-        <div class="edseg">
-          <button type="button" data-set="textSize" data-val="chhota">Small</button>
-          <button type="button" data-set="textSize" data-val="normal">Normal</button>
-          <button type="button" data-set="textSize" data-val="bada">Large</button>
-        </div>
-        <label class="chk"><input type="checkbox" id="edCap" checked> Show captions</label>
-      </div>
-      <div class="edpane" data-pane="frame">
-        <h4>Website frame</h4>
-        <div class="edcards">
-        <button class="edcard" type="button" data-set="mockup" data-val="browser"><span class="shapebox"><span class="shape browser"></span></span><span><span class="nm">Browser</span><span class="ds">Desktop window</span></span></button>
-        <button class="edcard" type="button" data-set="mockup" data-val="mobile"><span class="shapebox"><span class="shape mobile"></span></span><span><span class="nm">Mobile</span><span class="ds">Phone screen</span></span></button>
-        <button class="edcard" type="button" data-set="mockup" data-val="none"><span class="shapebox"><span class="shape none"></span></span><span><span class="nm">No frame</span><span class="ds">Site full size</span></span></button>
-        </div>
-      </div>
-      <div class="edpane" data-pane="size">
-        <h4>Video size</h4>
-        <div class="edcards">
-        <button class="edcard" type="button" data-set="aspect" data-val="16:9"><span class="shapebox"><span class="shape r169"></span></span><span><span class="nm">16:9</span><span class="ds">YouTube</span></span></button>
-        <button class="edcard" type="button" data-set="aspect" data-val="9:16"><span class="shapebox"><span class="shape r916"></span></span><span><span class="nm">9:16</span><span class="ds">Reels and Shorts</span></span></button>
-        <button class="edcard" type="button" data-set="aspect" data-val="1:1"><span class="shapebox"><span class="shape r11"></span></span><span><span class="nm">1:1</span><span class="ds">Square</span></span></button>
-        </div>
-      </div>
-      </div>
-      <div class="stcanvas">
-        <div class="ststage"><video id="srvVideo" playsinline></video></div>
-        <div class="stbar">
-          <button class="stplay" id="stPlay" type="button" aria-label="Play or pause"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></button>
-          <span class="sttime" id="stTime">0:00 / 0:00</span>
-          <input class="stseek" id="stSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
-        </div>
-      </div>
-    </div>
-  </div>
   <p class="sach">Free, with no payment. One video at a time, taking 2 to 5 minutes. Download it right away, because it is not stored forever.</p>
+</div>
+
+  
+<div class="db-studio-wrap in-dashboard" id="editor">
+  <section class="db-studio" id="srvStudio" aria-label="Edit this video">
+    <div class="db-st-head">
+      <div class="db-st-title">
+        <h2>Edit this video</h2>
+        <span class="db-st-host" id="stHost"></span>
+      </div>
+      <div class="db-st-actions">
+        <a class="btn db-st-dl is-disabled" id="stDl" download="demobanao-video.mp4">Download MP4</a>
+        <button class="btn db-st-rebuild" id="stRebuild" type="button" disabled>Rebuild video</button>
+      </div>
+    </div>
+
+    <div class="db-st-body">
+      <div class="db-st-rail" role="tablist" aria-label="Editor sections">
+        <button class="db-rail-btn is-active" type="button" role="tab" aria-selected="true" data-tab="music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Music</span>
+        </button>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="background">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 4-4 5 5"/></svg>
+          <span>Background</span>
+        </button>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          <span>Text</span>
+        </button>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="frame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
+          <span>Frame</span>
+        </button>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="size">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+          <span>Size</span>
+        </button>
+      </div>
+
+      <div class="db-st-panel">
+        <div class="db-pane is-active" data-pane="music" role="tabpanel">
+          <h3 class="db-pane-title">Music</h3>
+          <div class="db-music-list">
+            <div class="db-music-row is-active" data-music="subtle">
+              <button class="db-music-pick" type="button" data-music-pick="subtle">
+                <span>Light</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="subtle">Preview</button>
+            </div>
+            <div class="db-music-row" data-music="calm">
+              <button class="db-music-pick" type="button" data-music-pick="calm">
+                <span>Calm</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="calm">Preview</button>
+            </div>
+            <div class="db-music-row" data-music="upbeat">
+              <button class="db-music-pick" type="button" data-music-pick="upbeat">
+                <span>Fast</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="upbeat">Preview</button>
+            </div>
+            <div class="db-music-row" data-music="cinematic">
+              <button class="db-music-pick" type="button" data-music-pick="cinematic">
+                <span>Cinematic</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="cinematic">Preview</button>
+            </div>
+            <div class="db-music-row" data-music="happy">
+              <button class="db-music-pick" type="button" data-music-pick="happy">
+                <span>Happy</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="happy">Preview</button>
+            </div>
+            <div class="db-music-row" data-music="none">
+              <button class="db-music-pick" type="button" data-music-pick="none">
+                <span>Mute</span>
+                <svg class="db-music-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="db-music-preview" type="button" data-preview="none">Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-pane" data-pane="background" role="tabpanel">
+          <h3 class="db-pane-title">Background</h3>
+          <div class="db-bg-grid">
+            <button class="db-bg-tile is-active" type="button" data-bg="raat" aria-pressed="true">
+              <span class="db-bg-swatch" style="background:radial-gradient(120px 80px at 85% -10%,#1d2745 0%,#0b0e17 70%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">Night</span>
+            </button>
+            <button class="db-bg-tile" type="button" data-bg="baingani" aria-pressed="false">
+              <span class="db-bg-swatch" style="background:linear-gradient(140deg,#34105e 0%,#140726 60%,#20083d 100%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">Purple</span>
+            </button>
+            <button class="db-bg-tile" type="button" data-bg="neela" aria-pressed="false">
+              <span class="db-bg-swatch" style="background:linear-gradient(160deg,#07306b 0%,#04101f 68%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">Blue</span>
+            </button>
+            <button class="db-bg-tile" type="button" data-bg="hara" aria-pressed="false">
+              <span class="db-bg-swatch" style="background:linear-gradient(160deg,#07402a 0%,#04150c 68%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">Green</span>
+            </button>
+            <button class="db-bg-tile" type="button" data-bg="sunset" aria-pressed="false">
+              <span class="db-bg-swatch" style="background:linear-gradient(150deg,#571238 0%,#1c0716 55%,#421806 100%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">Sunset</span>
+            </button>
+            <button class="db-bg-tile" type="button" data-bg="safed" aria-pressed="false">
+              <span class="db-bg-swatch" style="background:linear-gradient(160deg,#ffffff 0%,#e6ebf6 100%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="db-bg-name">White</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="db-pane" data-pane="text" role="tabpanel">
+          <h3 class="db-pane-title">Text</h3>
+          <div class="db-field-group">
+            <div class="db-field-label"><span>Font</span></div>
+            <div class="db-font-grid">
+              <button class="db-font-btn db-font-modern is-active" type="button" data-font="modern" aria-pressed="true">Modern</button>
+              <button class="db-font-btn db-font-serif" type="button" data-font="serif" aria-pressed="false">Serif</button>
+              <button class="db-font-btn db-font-mono" type="button" data-font="mono" aria-pressed="false">Mono</button>
+              <button class="db-font-btn db-font-bolditalic" type="button" data-font="bolditalic" aria-pressed="false">Bold Italic</button>
+            </div>
+          </div>
+          <div class="db-field-group">
+            <div class="db-field-label"><span>Text colour</span><span class="db-field-val" id="stColorName">Default</span></div>
+            <div class="db-color-row">
+              <button class="db-color-dot is-default is-active" type="button" data-color="default" aria-label="Default" title="Default" aria-pressed="true"></button>
+              <button class="db-color-dot" style="--swatch:#ffffff" type="button" data-color="safed" aria-label="White" title="White" aria-pressed="false"></button>
+              <button class="db-color-dot" style="--swatch:#ffd60a" type="button" data-color="peela" aria-label="Yellow" title="Yellow" aria-pressed="false"></button>
+              <button class="db-color-dot" style="--swatch:#ff8a3d" type="button" data-color="narangi" aria-label="Orange" title="Orange" aria-pressed="false"></button>
+              <button class="db-color-dot" style="--swatch:#3ddc84" type="button" data-color="hara" aria-label="Green" title="Green" aria-pressed="false"></button>
+              <button class="db-color-dot" style="--swatch:#ff6bb5" type="button" data-color="gulabi" aria-label="Pink" title="Pink" aria-pressed="false"></button>
+              <button class="db-color-dot" style="--swatch:#4da3ff" type="button" data-color="neela" aria-label="Blue" title="Blue" aria-pressed="false"></button>
+              <button class="db-color-dot is-dark" style="--swatch:#141a2a" type="button" data-color="kala" aria-label="Black" title="Black" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="db-field-group">
+            <div class="db-field-label"><span>Text size</span></div>
+            <div class="db-seg">
+              <button type="button" data-text-size="chhota" aria-pressed="false">Small</button>
+              <button type="button" class="is-active" data-text-size="normal" aria-pressed="true">Normal</button>
+              <button type="button" data-text-size="bada" aria-pressed="false">Large</button>
+            </div>
+          </div>
+          <div class="db-field-group">
+            <label class="db-cap-toggle"><input type="checkbox" id="stCaptionChk" checked><span>Show captions</span></label>
+          </div>
+        </div>
+
+        <div class="db-pane" data-pane="frame" role="tabpanel">
+          <h3 class="db-pane-title">Frame</h3>
+          <div class="db-shape-list">
+            <button class="db-shape-btn is-active" type="button" data-mockup="browser" aria-pressed="true">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-frame-browser"><span class="db-frame-browser-bar"><i></i><i></i><i></i></span></span></span>
+              <span class="db-shape-meta"><strong>Browser</strong><span>Window bar</span></span>
+            </button>
+            <button class="db-shape-btn" type="button" data-mockup="mobile" aria-pressed="false">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-frame-mobile"><i></i></span></span>
+              <span class="db-shape-meta"><strong>Mobile</strong><span>Phone bezel</span></span>
+            </button>
+            <button class="db-shape-btn" type="button" data-mockup="none" aria-pressed="false">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-frame-none"></span></span>
+              <span class="db-shape-meta"><strong>No frame</strong><span>Full edge</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="db-pane" data-pane="size" role="tabpanel">
+          <h3 class="db-pane-title">Size</h3>
+          <div class="db-shape-list">
+            <button class="db-shape-btn is-active" type="button" data-aspect="16:9" aria-pressed="true">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-169"></span></span>
+              <span class="db-shape-meta"><strong>16:9</strong><span>YouTube</span></span>
+            </button>
+            <button class="db-shape-btn" type="button" data-aspect="9:16" aria-pressed="false">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-916"></span></span>
+              <span class="db-shape-meta"><strong>9:16</strong><span>Reels and Shorts</span></span>
+            </button>
+            <button class="db-shape-btn" type="button" data-aspect="1:1" aria-pressed="false">
+              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-11"></span></span>
+              <span class="db-shape-meta"><strong>1:1</strong><span>Square</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="db-st-stage" id="stStage">
+        <div class="db-stage-backdrop" id="stBackdrop">
+          <div class="db-stage-frame is-frame-browser" id="stFrame">
+            <div class="db-stage-chrome is-browser" aria-hidden="true">
+              <span class="db-chrome-dot" style="background:#e5484d"></span>
+              <span class="db-chrome-dot" style="background:#ffb020"></span>
+              <span class="db-chrome-dot" style="background:#4cc38a"></span>
+              <span class="db-chrome-url" id="stChromeUrl">your-website.com</span>
+            </div>
+            <div class="db-stage-chrome is-mobile" aria-hidden="true">
+              <span class="db-mobile-notch"></span>
+            </div>
+            <div class="db-stage-viewport" id="stViewport">
+              <video id="stVideo" playsinline preload="metadata"></video>
+              <div class="db-stage-empty">
+                <div class="db-empty-title" id="stEmptyTitle">Your demo video appears here</div>
+                <p class="db-empty-sub">Paste a link above to render your video and edit it here</p>
+              </div>
+              <div class="db-stage-caption" id="stCaption">Caption preview text</div>
+              <div class="db-stage-busy" id="stBusy" aria-live="polite">
+                <div class="db-busy-bar"><i id="stBusyBar"></i></div>
+                <div class="db-busy-msg" id="stBusyMsg">Making your video</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="db-st-timeline">
+      <div class="db-tl-transport">
+        <div class="db-tl-center">
+          <span class="db-time" id="stTime">0:00</span>
+          <button class="db-play-btn" id="stPlay" type="button" aria-label="Play video" disabled>
+            <svg id="stPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="stPauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <span class="db-time" id="stTimeDur">0:00</span>
+        </div>
+        <div class="db-st-note" id="stNote">Free render takes 2 to 5 minutes with no watermark</div>
+      </div>
+      <div class="db-tl-track-wrap">
+        <div class="db-tl-ruler" aria-hidden="true">
+          <span id="stTick0">0:00</span>
+          <span id="stTick1">0:00</span>
+          <span id="stTick2">0:00</span>
+          <span id="stTick3">0:00</span>
+          <span id="stTick4">0:00</span>
+        </div>
+        <div class="db-tl-lane" id="stTlLane">
+          <input class="db-seek" id="stSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek video" disabled>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
   <details class="card" id="studio-source">
@@ -966,340 +999,6 @@ $('#renderBtn').onclick=async()=>{
 };
 </script>
 
-<script>
-(function(){
-  var SERVER = "https://raju124-demobanao.hf.space";
-  var $ = function(id){ return document.getElementById(id); };
-  var btn=$("srvBtn"), status=$("srvStatus"), bar=$("srvBar"), prog=$("srvProg"),
-      vid=$("srvVideo"), dl=$("srvDl"), editBox=$("srvStudio"), edBtn=$("edBtn");
-  if(!btn) return;
-  var t0=0, timer=null, busy=false, lastUrl="";
-  var urlInput=$("srvUrl");
-  function syncBtn(){ if(!busy) btn.disabled = !urlInput.value.trim(); }
-  urlInput.addEventListener("input", syncBtn); syncBtn();
-
-  function say(msg, err){
-    status.textContent = msg;
-    status.className = "status" + (err ? " err" : "");
-  }
-  function elapsed(){
-    var s = Math.floor((Date.now()-t0)/1000);
-    return Math.floor(s/60) + ":" + ("0"+(s%60)).slice(-2);
-  }
-  function setBar(pct){ bar.style.transform = "scaleX(" + (Math.max(4, Math.min(100,pct))/100) + ")"; }
-
-  function checkUrl(raw){
-    var u;
-    try { u = new URL(raw.trim()); } catch(e){ return "That link looks wrong, paste the full link with https://"; }
-    if(u.protocol !== "http:" && u.protocol !== "https:") return "Only http and https website links work";
-    if(u.username || u.password) return "Do not paste a password link, use a public link";
-    var h = u.hostname.toLowerCase();
-    if(h==="localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.indexOf(".")<0)
-      return "That is a private or local link, paste a public website link";
-    var m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
-    if(m){
-      var a=+m[1], b=+m[2];
-      if(a===10 || a===127 || a===0 || (a===172 && b>=16 && b<=31) || (a===192 && b===168) || (a===169 && b===254))
-        return "That is a private network link, paste a public website link";
-    }
-    if(h.indexOf(":")>=0 || h.charAt(0)==="[") return "That link will not work, paste a normal website link";
-    return null;
-  }
-
-  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-
-  async function joinQueue(data, session){
-    // Free server may be asleep — first call can fail, keep retrying.
-    for(var i=0;i<8;i++){
-      try{
-        var res = await fetch(SERVER + "/gradio_api/queue/join", {
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({data:data, fn_index:1, session_hash:session})
-        });
-        if(res.ok){ var j = await res.json(); if(j.event_id) return j.event_id; }
-        say("Free server is waking up, retry " + (i+1) + " · time " + elapsed());
-      }catch(e){
-        say("Free server is waking up, retry " + (i+1) + " · time " + elapsed());
-      }
-      setBar(6 + i*3);
-      await sleep(15000);
-    }
-    throw new Error("Server did not wake up. Wait a minute and press the button again.");
-  }
-
-  async function watchQueue(session){
-    var res = await fetch(SERVER + "/gradio_api/queue/data?session_hash=" + encodeURIComponent(session));
-    if(!res.ok || !res.body) throw new Error("Could not get server status ("+res.status+"). Try again.");
-    var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
-    while(true){
-      var chunk = await reader.read();
-      if(chunk.done) break;
-      buf += dec.decode(chunk.value, {stream:true});
-      var parts = buf.split("\n\n"); buf = parts.pop();
-      for(var i=0;i<parts.length;i++){
-        var line = parts[i].trim();
-        if(line.indexOf("data:")!==0) continue;
-        var ev; try{ ev = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
-        if(ev.msg==="estimation"){
-          var pos = (typeof ev.rank==="number") ? ev.rank : null;
-          say(pos && pos>0 ? "In queue, " + pos + " video(s) ahead · time " + elapsed()
-                           : "Queued, starting soon · time " + elapsed());
-          setBar(12);
-        } else if(ev.msg==="process_starts"){
-          say("Making your video, recording the site and adding voice · time " + elapsed());
-          setBar(30);
-        } else if(ev.msg==="progress" && ev.progress_data && ev.progress_data.length){
-          var p = ev.progress_data[ev.progress_data.length-1];
-          if(typeof p.progress==="number") setBar(30 + p.progress*60);
-          say("Making your video · time " + elapsed());
-        } else if(ev.msg==="process_completed"){
-          if(ev.success && ev.output && ev.output.data && ev.output.data.length){
-            return ev.output.data;
-          }
-          var why = (ev.output && ev.output.error) ? ev.output.error : "Video could not be made.";
-          var err = new Error(why + " Check the link and try again.");
-          // Server update ke beech purana/naya setting format takra sakta hai
-          if(/input values/.test(why)) err.legacyRetry = true;
-          throw err;
-        }
-      }
-    }
-    throw new Error("Connection to the server broke. Try again.");
-  }
-
-  // Editor state: wahi 10 field jo server samajhta hai
-  var edState = {music:"subtle", bg:"raat", font:"modern", textColor:"default",
-                 textSize:"normal", aspect:"16:9", mockup:"browser", cap:true};
-  var builtState = null;
-  function currentData(edit){
-    if(edit){
-      return [lastUrl, $("srvLang").value, edState.aspect,
-              edState.music, edState.cap,
-              edState.bg, edState.font, edState.textColor,
-              edState.textSize, edState.mockup];
-    }
-    return [urlInput.value.trim(), $("srvLang").value, $("srvAspect").value,
-            $("srvMusic").value, $("srvCap").checked,
-            "raat", "modern", "default", "normal", "browser"];
-  }
-
-  async function run(edit){
-    if(busy) return;
-    var url = edit ? lastUrl : urlInput.value;
-    var bad = checkUrl(url || "");
-    if(bad){ say(bad, true); urlInput.focus(); return; }
-    busy = true; btn.disabled = true; if(edBtn) edBtn.disabled = true;
-    stopPreview();
-    prog.style.display = "block"; setBar(5);
-    t0 = Date.now();
-    timer = setInterval(function(){
-      if(status.textContent.indexOf("time")>=0)
-        status.textContent = status.textContent.replace(/time [0-9:]+/, "time " + elapsed());
-    }, 1000);
-    say("Sending to the server… · time 0:00");
-    try{
-      var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      var data = currentData(edit);
-      await joinQueue(data, session);
-      setBar(12);
-      var out;
-      try{
-        out = await watchQueue(session);
-      }catch(e2){
-        if(!e2.legacyRetry) throw e2;
-        // Server abhi update ho raha hai: basic setting se bana do,
-        // edit setting server update ke baad lagegi.
-        say("Server is updating, rebuilding with basic settings · time " + elapsed());
-        session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        await joinQueue(data.slice(0,5), session);
-        out = await watchQueue(session);
-      }
-      var playUrl = out[0] && out[0].video && out[0].video.url;
-      var dlUrl = (out[1] && out[1].url) || playUrl;
-      if(!playUrl) throw new Error("Video was made but the link is missing. Try again.");
-      lastUrl = url.trim();
-      vid.src = playUrl;
-      dl.href = dlUrl;
-      setBar(100);
-      say("Your video is ready. Download it now, because it is not stored forever.");
-      if(editBox){
-        if(!edit){ // first video: editor starts from the settings just used
-          edState.music = $("srvMusic").value;
-          edState.aspect = $("srvAspect").value;
-          edState.cap = $("srvCap").checked;
-        }
-        builtState = Object.assign({}, edState);
-        renderEditor();
-        var hero = document.querySelector(".hero");
-        if(hero) hero.classList.add("editing");
-        editBox.style.display = "block";
-        editBox.scrollIntoView({behavior:"smooth", block:"nearest"});
-      }
-    }catch(e){
-      prog.style.display = "none";
-      say(e.message || "Something went wrong. Try again.", true);
-    }finally{
-      clearInterval(timer); busy = false; syncBtn();
-      syncRebuild();
-    }
-  }
-  btn.addEventListener("click", function(){ run(false); });
-  if(edBtn) edBtn.addEventListener("click", function(){ run(true); });
-
-  // ---- music preview: same generated style, played in your browser ----
-  var CHORDS = {
-    subtle:    {c:[[220,261.63,329.63],[174.61,220,261.63]], d:1.9, arp:0},
-    calm:      {c:[[174.61,220,261.63],[146.83,174.61,220]], d:2.2, arp:0},
-    upbeat:    {c:[[261.63,329.63,392],[220,261.63,329.63]], d:1.4, arp:4},
-    cinematic: {c:[[110,164.81,220],[87.31,130.81,174.61]], d:2.6, arp:0, bass:true},
-    happy:     {c:[[261.63,329.63,392],[349.23,440,523.25]], d:1.2, arp:6}
-  };
-  var audioCtx=null, previewNodes=[], previewTimer=null;
-  var playingStyle = null;
-  function stopPreview(){
-    previewNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
-    previewNodes=[]; clearTimeout(previewTimer); playingStyle = null;
-    document.querySelectorAll("[data-preview]").forEach(function(b){
-      b.classList.remove("playing"); b.innerHTML = PLAY_SVG;
-    });
-  }
-  function playPreview(style, btnEl){
-    if(playingStyle === style){ stopPreview(); return; }
-    stopPreview();
-    var spec=CHORDS[style]; if(!spec) return;
-    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==="suspended") audioCtx.resume();
-    var master=audioCtx.createGain(); master.gain.value=0.16;
-    master.connect(audioCtx.destination);
-    var t0a=audioCtx.currentTime+0.05;
-    spec.c.forEach(function(chord,ci){
-      var start=t0a+ci*spec.d;
-      chord.forEach(function(f){
-        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-        o.type="sine"; o.frequency.value=f;
-        g.gain.setValueAtTime(0,start);
-        g.gain.linearRampToValueAtTime(0.5,start+0.35);
-        g.gain.setValueAtTime(0.5,start+spec.d-0.4);
-        g.gain.linearRampToValueAtTime(0,start+spec.d);
-        o.connect(g); g.connect(master);
-        o.start(start); o.stop(start+spec.d+0.05);
-        previewNodes.push(o);
-      });
-      if(spec.bass){
-        var bo=audioCtx.createOscillator(), bg=audioCtx.createGain();
-        bo.type="sine"; bo.frequency.value=chord[0]/2;
-        bg.gain.setValueAtTime(0,start);
-        bg.gain.linearRampToValueAtTime(0.8,start+0.4);
-        bg.gain.linearRampToValueAtTime(0,start+spec.d);
-        bo.connect(bg); bg.connect(master);
-        bo.start(start); bo.stop(start+spec.d+0.05);
-        previewNodes.push(bo);
-      }
-      if(spec.arp){
-        for(var k=0;k<spec.d*spec.arp;k++){
-          var ao=audioCtx.createOscillator(), ag=audioCtx.createGain();
-          var at=start+k/spec.arp;
-          ao.type="sine"; ao.frequency.value=chord[k%3]*4;
-          ag.gain.setValueAtTime(0.22,at);
-          ag.gain.exponentialRampToValueAtTime(0.001,at+0.22);
-          ao.connect(ag); ag.connect(master);
-          ao.start(at); ao.stop(at+0.25);
-          previewNodes.push(ao);
-        }
-      }
-    });
-    playingStyle = style;
-    if(btnEl){ btnEl.classList.add("playing"); btnEl.innerHTML = STOP_SVG; }
-    previewTimer=setTimeout(stopPreview, spec.c.length*spec.d*1000+300);
-  }
-
-  // ---- studio wiring: rail, choices, rebuild only after a change ----
-  var PLAY_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>';
-  var STOP_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3h8v8H3z"/></svg>';
-  var PAUSE_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg>';
-  function changeCount(){
-    if(!builtState) return 0;
-    var n = 0;
-    for(var k in edState) if(edState[k] !== builtState[k]) n++;
-    return n;
-  }
-  function syncRebuild(){
-    if(!edBtn) return;
-    var n = changeCount();
-    edBtn.disabled = busy || n === 0;
-    var note = $("edNote");
-    if(note) note.textContent = busy ? "Rebuilding, wait a little"
-      : n === 0 ? "No changes yet"
-      : n + (n === 1 ? " change" : " changes") + " ready";
-  }
-  function renderEditor(){
-    document.querySelectorAll("[data-set]").forEach(function(b){
-      b.classList.toggle("on", edState[b.dataset.set] === b.dataset.val);
-    });
-    var cap = $("edCap"); if(cap) cap.checked = edState.cap;
-    var sel = document.querySelector('[data-set="textColor"].on');
-    var nm = $("edColorName");
-    if(nm && sel) nm.textContent = sel.dataset.name;
-    syncRebuild();
-  }
-  document.querySelectorAll(".strail button").forEach(function(t){
-    t.addEventListener("click", function(){
-      document.querySelectorAll(".strail button").forEach(function(x){
-        x.classList.toggle("on", x === t);
-        x.setAttribute("aria-selected", x === t ? "true" : "false");
-      });
-      document.querySelectorAll(".edpane").forEach(function(p){
-        p.classList.toggle("on", p.dataset.pane === t.dataset.tab);
-      });
-    });
-  });
-  document.querySelectorAll("[data-set]").forEach(function(b){
-    b.addEventListener("click", function(e){
-      if(e.target.closest && e.target.closest("[data-preview]")) return;
-      edState[b.dataset.set] = b.dataset.val;
-      renderEditor();
-    });
-  });
-  document.querySelectorAll("[data-preview]").forEach(function(b){
-    function go(e){ e.stopPropagation(); playPreview(b.dataset.preview, b); }
-    b.addEventListener("click", go);
-    b.addEventListener("keydown", function(e){
-      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(e); }
-    });
-  });
-  var edCapEl = $("edCap");
-  if(edCapEl) edCapEl.addEventListener("change", function(){
-    edState.cap = edCapEl.checked; syncRebuild();
-  });
-
-  // ---- player patti: play, seek, time ----
-  var stPlay = $("stPlay"), stSeek = $("stSeek"), stTime = $("stTime");
-  function fmt(s){
-    if(!isFinite(s) || s < 0) s = 0;
-    return Math.floor(s/60) + ":" + ("0" + Math.floor(s%60)).slice(-2);
-  }
-  if(stPlay) stPlay.addEventListener("click", function(){
-    if(vid.paused) vid.play(); else vid.pause();
-  });
-  vid.addEventListener("play", function(){ if(stPlay) stPlay.innerHTML = PAUSE_SVG; });
-  vid.addEventListener("pause", function(){ if(stPlay) stPlay.innerHTML = PLAY_SVG; });
-  vid.addEventListener("loadedmetadata", function(){
-    if(stTime) stTime.textContent = "0:00 / " + fmt(vid.duration);
-  });
-  vid.addEventListener("timeupdate", function(){
-    if(stTime) stTime.textContent = fmt(vid.currentTime) + " / " + fmt(vid.duration);
-    if(stSeek && vid.duration) stSeek.value = Math.round(vid.currentTime / vid.duration * 1000);
-  });
-  if(stSeek) stSeek.addEventListener("input", function(){
-    if(vid.duration) vid.currentTime = stSeek.value / 1000 * vid.duration;
-  });
-  renderEditor();
-
-  // Link passed in the URL (?url=) fills the panel.
-  var q = new URLSearchParams(location.search).get("url");
-  if(q && !urlInput.value){ urlInput.value = q; syncBtn(); }
-})();
-</script>
+<script src="studio.js"></script>
 </body>
 </html>
