@@ -2038,7 +2038,7 @@
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  async function joinQueue(data, session) {
+  async function joinQueue(data, session) { var lastErr = null;
     for (var i = 0; i < 8; i++) {
       try {
         var res = await fetch(SERVER + "/gradio_api/queue/join", {
@@ -2047,17 +2047,17 @@
           body: JSON.stringify({ data: data, fn_index: 1, session_hash: session })
         });
         if (res.ok) {
-          var j = await res.json();
-          if (j.event_id) return j.event_id;
-        } else if (res.status === 400) {
+          var j = await res.json().catch(function () { return {}; }); if (!j || typeof j !== "object") j = {};
+          if (j.event_id) return j.event_id; var okDetail = j.detail || j.error; if (okDetail && typeof okDetail !== "string") okDetail = JSON.stringify(okDetail); throw new Error(okDetail || "Server did not return an event id.");
+        } else {
           var bad = await res.json().catch(function () { return {}; });
-          throw new Error(bad.error || "Invalid link or settings");
+          if (!bad || typeof bad !== "object") bad = {}; var detail = bad.detail || bad.error; if (detail && typeof detail !== "string") detail = JSON.stringify(detail); var asleep = res.status === 502 || res.status === 503 || res.status === 504; if (!asleep) throw new Error(detail || ("Server error (" + res.status + ").")); lastErr = new Error(detail || ("Server error (" + res.status + ")."));
         }
         var waitMsg = "Server is waking up, retry " + (i + 1) + " · time " + elapsed();
         sayGen(waitMsg);
         sayStudio(waitMsg);
       } catch (e) {
-        if (e && /Invalid link|private|public|http/i.test(e.message || "")) throw e;
+        if (!(e instanceof TypeError)) throw e; lastErr = e;
         var retryMsg = "Server is waking up, retry " + (i + 1) + " · time " + elapsed();
         sayGen(retryMsg);
         sayStudio(retryMsg);
@@ -2065,7 +2065,7 @@
       setBusyProgress(6 + i * 3, "Waking up video server");
       await sleep(15000);
     }
-    throw new Error("Server did not wake up. Wait a minute and try again.");
+    throw new Error("Server did not wake up. Wait a minute and try again." + (lastErr && lastErr.message ? " (" + lastErr.message + ")" : ""));
   }
 
   async function watchQueue(session) {
