@@ -170,7 +170,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <a href="#" class="on">New demo</a>
     <a href="#mere-demo">My demos</a>
     <a href="#script">Script review</a>
-    <a href="#editor" id="navStudioBtn">Open Studio</a>
     <a href="#studio">Studio editor</a>
     <a href="#brandkit">Brand Kit</a>
     <a href="#autopilot">Autopilot</a>
@@ -244,7 +243,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
         <span class="db-hd-sep" aria-hidden="true"></span>
+        <button class="db-st-save" id="stSave" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Save</span>
+        </button>
         <button class="db-st-rebuild" id="stRebuild" type="button" disabled>Rebuild video</button>
+        <button class="db-st-dl" id="stExport" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Export</span>
+        </button>
         <a class="db-st-dl is-disabled" id="stDl" download="demobanao-video.mp4">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Download MP4</span>
@@ -259,6 +266,20 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </div>
     </header>
 
+    <!-- Floating Mockup Gallery Popover -->
+    <div class="db-mockup-popover" id="stMockupPopover" role="dialog" aria-label="Mockup gallery">
+      <div class="db-pop-head">
+        <div class="db-pop-filters">
+          <button class="db-pop-filter is-active" type="button" data-pop-filter="all">All</button>
+          <button class="db-pop-filter" type="button" data-pop-filter="browser">Browser</button>
+          <button class="db-pop-filter" type="button" data-pop-filter="mobile">Mobile</button>
+          <button class="db-pop-filter" type="button" data-pop-filter="ide">IDE</button>
+        </div>
+        <span class="db-pop-count" id="stPopCount">10 mockups</span>
+      </div>
+      <div class="db-pop-grid" id="stPopGrid"></div>
+    </div>
+
     <div class="db-st-body" id="stBody">
       <nav class="db-st-rail" role="tablist" aria-label="Studio tools">
         <button class="db-rail-btn is-active" type="button" role="tab" aria-selected="true" data-tab="background">
@@ -269,21 +290,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
           <span>Mockup</span>
         </button>
-        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="text">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-          <span>Text</span>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="elements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 19 15 5 15"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+          <span>Elements</span>
         </button>
         <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="audio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           <span>Audio</span>
         </button>
+        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span>Voice</span>
+        </button>
         <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="zoom">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
           <span>Zoom</span>
-        </button>
-        <button class="db-rail-btn" type="button" role="tab" aria-selected="false" data-tab="size">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-          <span>Size</span>
         </button>
       </nav>
 
@@ -354,25 +375,43 @@ footer a{text-decoration:underline;text-underline-offset:3px}
               <button class="db-preset-chip" type="button" data-color-preset data-c1="#38bdf8" data-c2="#1e3a8a" data-server-bg="neela" style="background:linear-gradient(135deg,#38bdf8,#1e3a8a)" aria-label="Sky preset"></button>
               <button class="db-preset-chip" type="button" data-color-preset data-c1="#34d399" data-c2="#064e3b" data-server-bg="hara" style="background:linear-gradient(135deg,#34d399,#064e3b)" aria-label="Emerald preset"></button>
               <button class="db-preset-chip" type="button" data-color-preset data-c1="#fbbf24" data-c2="#b45309" data-server-bg="sunset" style="background:linear-gradient(135deg,#fbbf24,#b45309)" aria-label="Gold preset"></button>
-              <button class="db-preset-chip" type="button" data-color-preset data-c1="#27272a" data-c2="#09090b" data-server-bg="raat" style="background:linear-gradient(135deg,#27272a,#09090b)" aria-label="Graphite preset"></button>
+              <button class="db-preset-chip" type="button" data-color-preset data-c1="#8d8d8d" data-c2="#27272a" data-server-bg="raat" style="background:linear-gradient(135deg,#8d8d8d,#27272a)" aria-label="Graphite preset"></button>
             </div>
-            <div id="stBgTypeWrap">
+
+            <div id="stBgGradBox">
               <div class="db-sec-label"><span>Type</span></div>
               <div class="db-subtabs is-three">
                 <button class="is-active" type="button" data-bg-type="linear">Linear</button>
                 <button type="button" data-bg-type="radial">Radial</button>
                 <button type="button" data-bg-type="conic">Conic</button>
               </div>
+              <div class="db-slider-row" id="stBgAngleWrap">
+                <div class="db-slider-head"><span>Angle</span><span id="stBgAngleVal">135°</span></div>
+                <input class="db-range" id="stBgAngle" type="range" min="0" max="360" step="1" value="135">
+              </div>
+              <div class="db-sec-label">
+                <span>Colors</span>
+                <button class="db-inline-act" id="stAddStopBtn" type="button">+ Add</button>
+              </div>
+              <div class="db-stops-list" id="stStopsList"></div>
+              <div class="db-grad-bar" id="stGradBar"></div>
             </div>
-            <div class="db-slider-row" id="stBgAngleWrap">
-              <div class="db-slider-head"><span>Angle</span><span id="stBgAngleVal">135°</span></div>
-              <input class="db-range" id="stBgAngle" type="range" min="0" max="360" step="1" value="135">
+
+            <div id="stBgSolidBox" style="display:none">
+              <div class="db-sec-label"><span>Customize</span></div>
+              <div class="db-solid-card">
+                <input type="color" id="stSolidColor" value="#27272a" aria-label="Solid background color">
+                <input class="db-solid-hex" id="stSolidHex" type="text" value="#27272A" aria-label="Hex color code">
+                <button class="db-copy-btn" id="stCopyHex" type="button">Copy</button>
+              </div>
             </div>
-            <div class="db-sec-label"><span>Colors</span></div>
-            <div class="db-color-stops">
-              <label class="db-color-stop"><input type="color" id="stBgStop1" value="#1d2745"><span id="stBgStop1Hex">#1D2745</span></label>
-              <label class="db-color-stop" id="stBgStop2Wrap"><input type="color" id="stBgStop2" value="#0b0e17"><span id="stBgStop2Hex">#0B0E17</span></label>
-            </div>
+          </div>
+
+          <div class="db-sec-label"><span>Video size</span></div>
+          <div class="db-subtabs is-three">
+            <button class="is-active" type="button" data-aspect="16:9">16:9</button>
+            <button type="button" data-aspect="9:16">9:16</button>
+            <button type="button" data-aspect="1:1">1:1</button>
           </div>
 
           <div class="db-slider-row">
@@ -387,6 +426,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
             <div class="db-slider-head"><span>Rounded corners</span><span id="stBgRadVal">12px</span></div>
             <input class="db-range" id="stBgRad" type="range" min="0" max="28" step="1" value="12">
           </div>
+          <div class="db-slider-row">
+            <div class="db-slider-head"><span>Shadows</span><span id="stBgShadowVal">55%</span></div>
+            <input class="db-range" id="stBgShadow" type="range" min="0" max="100" step="5" value="55">
+          </div>
         </div>
 
         <!-- Mockup -->
@@ -396,12 +439,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
             <h3 class="db-pane-title">Mockup</h3>
           </div>
           <div class="db-sec-label"><span>Window type</span></div>
-          <div class="db-mockup-hero">
+          <button class="db-mockup-hero" id="stMockupTrigger" type="button">
             <div class="db-mockup-hero-art is-dark" id="stMockupHeroArt">
               <div class="db-mini-win"><div class="db-mini-bar"><i></i><i></i><i></i></div></div>
             </div>
-            <div class="db-mockup-hero-label" id="stMockupHeroLabel">macOS Dark</div>
-          </div>
+            <div class="db-mockup-hero-foot">
+              <span id="stMockupHeroLabel">macOS Dark</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/></svg>
+            </div>
+          </button>
 
           <div class="db-sec-label"><span>Suggested</span></div>
           <div class="db-suggested-grid">
@@ -417,13 +463,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
               <span class="db-sug-thumb is-glass"><span class="db-mini-win"></span></span>
               <span>Glass</span>
             </button>
-            <button class="db-sug-card" type="button" data-mockup-preset="mobileDark">
+            <button class="db-sug-card" type="button" data-mockup-preset="iphoneSlim">
               <span class="db-sug-thumb is-mobile"><span class="db-mini-win"></span></span>
               <span>Mobile</span>
             </button>
-            <button class="db-sug-card" type="button" data-mockup-preset="minimal">
-              <span class="db-sug-thumb is-none"><span class="db-mini-win"></span></span>
-              <span>Minimal</span>
+            <button class="db-sug-card" type="button" data-mockup-preset="ideDark">
+              <span class="db-sug-thumb is-ide"><span class="db-mini-win"></span></span>
+              <span>Code IDE</span>
             </button>
             <button class="db-sug-card" type="button" data-mockup-preset="none">
               <span class="db-sug-thumb is-none"><span class="db-mini-win"></span></span>
@@ -461,43 +507,92 @@ footer a{text-decoration:underline;text-underline-offset:3px}
           <button class="db-ghost-full" id="stRemoveMockup" type="button">Remove mockup</button>
         </div>
 
-        <!-- Text -->
-        <div class="db-pane" data-pane="text" role="tabpanel">
+        <!-- Elements (Shapes, Text & Captions, Uploads) -->
+        <div class="db-pane" data-pane="elements" role="tabpanel">
           <div class="db-pane-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h16v3"/><path d="M12 4v16"/></svg>
-            <h3 class="db-pane-title">Text</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 19 15 5 15"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+            <h3 class="db-pane-title">Elements</h3>
           </div>
-          <div class="db-sec-label"><span>Font</span></div>
-          <div class="db-font-grid">
-            <button class="db-font-btn db-font-modern is-active" type="button" data-font="modern">Modern</button>
-            <button class="db-font-btn db-font-serif" type="button" data-font="serif">Serif</button>
-            <button class="db-font-btn db-font-mono" type="button" data-font="mono">Mono</button>
-            <button class="db-font-btn db-font-bolditalic" type="button" data-font="bolditalic">Bold Italic</button>
-          </div>
-
-          <div class="db-sec-label"><span>Text colour</span><span class="db-sec-val" id="stColorName">Default</span></div>
-          <div class="db-color-row">
-            <button class="db-color-dot is-default is-active" type="button" data-color="default" title="Default" aria-label="Default"></button>
-            <button class="db-color-dot" type="button" data-color="safed" style="--swatch:#ffffff" title="White" aria-label="White"></button>
-            <button class="db-color-dot" type="button" data-color="peela" style="--swatch:#ffd60a" title="Yellow" aria-label="Yellow"></button>
-            <button class="db-color-dot" type="button" data-color="narangi" style="--swatch:#ff8a3d" title="Orange" aria-label="Orange"></button>
-            <button class="db-color-dot" type="button" data-color="hara" style="--swatch:#3ddc84" title="Green" aria-label="Green"></button>
-            <button class="db-color-dot" type="button" data-color="gulabi" style="--swatch:#ff6bb5" title="Pink" aria-label="Pink"></button>
-            <button class="db-color-dot" type="button" data-color="neela" style="--swatch:#4da3ff" title="Blue" aria-label="Blue"></button>
-            <button class="db-color-dot" type="button" data-color="kala" style="--swatch:#141a2a" title="Black" aria-label="Black"></button>
-          </div>
-
-          <div class="db-sec-label"><span>Text size</span></div>
           <div class="db-subtabs is-three">
-            <button type="button" data-text-size="chhota">Small</button>
-            <button class="is-active" type="button" data-text-size="normal">Normal</button>
-            <button type="button" data-text-size="bada">Large</button>
+            <button class="is-active" type="button" data-elem-tab="elements">Elements</button>
+            <button type="button" data-elem-tab="text">Text</button>
+            <button type="button" data-elem-tab="uploads">Uploads</button>
           </div>
 
-          <div class="db-sec-label"><span>Captions</span></div>
-          <label class="db-cap-toggle"><input type="checkbox" id="stCaptionChk" checked><span>Show captions</span></label>
-          <div class="db-sec-label"><span>Caption preview</span></div>
-          <input class="db-input" id="stCapText" type="text" value="Your narrated caption preview">
+          <div id="stElemShapesPane">
+            <div class="db-sec-label"><span>Shapes</span></div>
+            <div class="db-shapes-grid">
+              <button class="db-shape-tile" type="button" data-add-shape="square" data-label="Square">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                <span>Square</span>
+              </button>
+              <button class="db-shape-tile" type="button" data-add-shape="circle" data-label="Circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
+                <span>Circle</span>
+              </button>
+              <button class="db-shape-tile" type="button" data-add-shape="triangle" data-label="Triangle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 4 21 19 3 19"/></svg>
+                <span>Triangle</span>
+              </button>
+              <button class="db-shape-tile" type="button" data-add-shape="arrow" data-label="Arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                <span>Arrow</span>
+              </button>
+              <button class="db-shape-tile" type="button" data-add-shape="star" data-label="Star">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 14.9 8.9 21.4 9.8 16.7 14.3 17.8 20.8 12 17.7 6.2 20.8 7.3 14.3 2.6 9.8 9.1 8.9"/></svg>
+                <span>Star</span>
+              </button>
+              <button class="db-shape-tile" type="button" data-add-shape="badge" data-label="Badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="6"/></svg>
+                <span>Badge</span>
+              </button>
+            </div>
+            <button class="db-ghost-full" id="stAddTextOverlayBtn" type="button">+ Add text callout</button>
+          </div>
+
+          <div id="stElemTextPane" style="display:none">
+            <div class="db-sec-label"><span>Font</span></div>
+            <div class="db-font-grid">
+              <button class="db-font-btn db-font-modern is-active" type="button" data-font="modern">Modern</button>
+              <button class="db-font-btn db-font-serif" type="button" data-font="serif">Serif</button>
+              <button class="db-font-btn db-font-mono" type="button" data-font="mono">Mono</button>
+              <button class="db-font-btn db-font-bolditalic" type="button" data-font="bolditalic">Bold Italic</button>
+            </div>
+
+            <div class="db-sec-label"><span>Text colour</span><span class="db-sec-val" id="stColorName">Default</span></div>
+            <div class="db-color-row">
+              <button class="db-color-dot is-default is-active" type="button" data-color="default" title="Default" aria-label="Default"></button>
+              <button class="db-color-dot" type="button" data-color="safed" style="--swatch:#ffffff" title="White" aria-label="White"></button>
+              <button class="db-color-dot" type="button" data-color="peela" style="--swatch:#ffd60a" title="Yellow" aria-label="Yellow"></button>
+              <button class="db-color-dot" type="button" data-color="narangi" style="--swatch:#ff8a3d" title="Orange" aria-label="Orange"></button>
+              <button class="db-color-dot" type="button" data-color="hara" style="--swatch:#3ddc84" title="Green" aria-label="Green"></button>
+              <button class="db-color-dot" type="button" data-color="gulabi" style="--swatch:#ff6bb5" title="Pink" aria-label="Pink"></button>
+              <button class="db-color-dot" type="button" data-color="neela" style="--swatch:#4da3ff" title="Blue" aria-label="Blue"></button>
+              <button class="db-color-dot" type="button" data-color="kala" style="--swatch:#141a2a" title="Black" aria-label="Black"></button>
+            </div>
+
+            <div class="db-sec-label"><span>Text size</span></div>
+            <div class="db-subtabs is-three">
+              <button type="button" data-text-size="chhota">Small</button>
+              <button class="is-active" type="button" data-text-size="normal">Normal</button>
+              <button type="button" data-text-size="bada">Large</button>
+            </div>
+
+            <div class="db-sec-label"><span>Captions</span></div>
+            <label class="db-cap-toggle"><input type="checkbox" id="stCaptionChk" checked><span>Show captions</span></label>
+            <div class="db-sec-label"><span>Caption preview</span></div>
+            <input class="db-input" id="stCapText" type="text" value="Your narrated caption preview">
+          </div>
+
+          <div id="stElemUploadsPane" style="display:none">
+            <div class="db-upload-box">
+              <strong>Add overlay image</strong>
+              <span>Place a logo or graphic on the stage</span>
+              <button class="db-drop-btn" id="stOverlayImgBtn" type="button">Upload image</button>
+              <input id="stOverlayImgInput" type="file" accept="image/*" style="display:none">
+            </div>
+            <button class="db-ghost-full" id="stSwapVideoBtn" type="button">Replace video clip</button>
+          </div>
         </div>
 
         <!-- Audio -->
@@ -506,12 +601,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             <h3 class="db-pane-title">Audio</h3>
           </div>
-          <div class="db-sec-label"><span>Voice language</span></div>
-          <div class="db-subtabs">
-            <button class="is-active" type="button" data-lang-pick="hi">Hindi</button>
-            <button type="button" data-lang-pick="en">English</button>
-          </div>
-
           <div class="db-sec-label"><span>Background music</span></div>
           <div class="db-music-list">
             <div class="db-music-row is-active" data-music="subtle">
@@ -539,6 +628,22 @@ footer a{text-decoration:underline;text-underline-offset:3px}
               <button class="db-music-preview" type="button" data-preview="none">Preview</button>
             </div>
           </div>
+        </div>
+
+        <!-- Voice -->
+        <div class="db-pane" data-pane="voice" role="tabpanel">
+          <div class="db-pane-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <h3 class="db-pane-title">Voice</h3>
+          </div>
+          <div class="db-sec-label"><span>Narration language</span></div>
+          <div class="db-subtabs">
+            <button class="is-active" type="button" data-lang-pick="hi">Hindi</button>
+            <button type="button" data-lang-pick="en">English</button>
+          </div>
+          <div class="db-sec-label"><span>Subtitles</span></div>
+          <label class="db-cap-toggle"><input type="checkbox" id="stVoiceCaptionChk" checked><span>Burn voice captions into video</span></label>
+          <p class="db-voice-info">Narration is generated from your website text in the selected language when you rebuild the MP4.</p>
         </div>
 
         <!-- Zoom -->
@@ -570,59 +675,49 @@ footer a{text-decoration:underline;text-underline-offset:3px}
             <div class="db-zoom-hint"><span class="db-kbd">Click track</span><span>Add fragment at position</span></div>
           </div>
         </div>
-
-        <!-- Size -->
-        <div class="db-pane" data-pane="size" role="tabpanel">
-          <div class="db-pane-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-            <h3 class="db-pane-title">Size</h3>
-          </div>
-          <div class="db-shape-list">
-            <button class="db-shape-btn is-active" type="button" data-aspect="16:9">
-              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-169"></span></span>
-              <span class="db-shape-meta"><strong>16:9</strong><span>YouTube</span></span>
-            </button>
-            <button class="db-shape-btn" type="button" data-aspect="9:16">
-              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-916"></span></span>
-              <span class="db-shape-meta"><strong>9:16</strong><span>Reels and Shorts</span></span>
-            </button>
-            <button class="db-shape-btn" type="button" data-aspect="1:1">
-              <span class="db-shape-icon" aria-hidden="true"><span class="db-size-box db-size-11"></span></span>
-              <span class="db-shape-meta"><strong>1:1</strong><span>Square</span></span>
-            </button>
-          </div>
-        </div>
       </aside>
 
       <!-- Center Dot-Grid Canvas Stage -->
       <div class="db-st-stage" id="stStage">
         <div class="db-stage-backdrop" id="stBackdrop">
           <div class="db-stage-blur-layer" id="stBlurLayer"></div>
-          <div class="db-stage-frame is-frame-browser" id="stFrame">
-            <div class="db-stage-chrome is-browser" id="stChromeBrowser" aria-hidden="true">
-              <span class="db-chrome-dot" style="background:#ef4444"></span>
-              <span class="db-chrome-dot" style="background:#f59e0b"></span>
-              <span class="db-chrome-dot" style="background:#22c55e"></span>
-              <span class="db-chrome-url" id="stChromeUrl">your-website.com</span>
-            </div>
-            <div class="db-stage-chrome is-mobile" id="stChromeMobile" aria-hidden="true">
-              <span class="db-mobile-notch"></span>
-            </div>
-            <div class="db-stage-viewport" id="stViewport">
-              <video id="stVideo" playsinline preload="metadata"></video>
-              <div class="db-stage-dropzone" id="stDropzone">
-                <div class="db-drop-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </div>
-                <div class="db-drop-title">Click to upload or drag your video</div>
-                <div class="db-drop-sub">MP4, WebM, MOV or MKV</div>
-                <button class="db-drop-btn" id="stFileBtn" type="button">Select file</button>
-                <input id="stFileInput" type="file" accept="video/*" style="display:none">
+          <div class="db-stage-fit">
+            <div class="db-stage-frame is-frame-browser" id="stFrame">
+              <div class="db-stage-chrome is-browser" id="stChromeBrowser" aria-hidden="true">
+                <span class="db-chrome-dot" style="background:#ef4444"></span>
+                <span class="db-chrome-dot" style="background:#f59e0b"></span>
+                <span class="db-chrome-dot" style="background:#22c55e"></span>
+                <span class="db-chrome-url" id="stChromeUrl">your-website.com</span>
               </div>
-              <div class="db-stage-caption" id="stCaption">Your narrated caption preview</div>
-              <div class="db-stage-busy" id="stBusy" aria-live="polite">
-                <div class="db-busy-bar"><i id="stBusyBar"></i></div>
-                <div class="db-busy-msg" id="stBusyMsg">Making your video</div>
+              <div class="db-stage-chrome is-mobile" id="stChromeMobile" aria-hidden="true">
+                <span class="db-mobile-notch"></span>
+              </div>
+              <div class="db-stage-chrome is-ide" id="stChromeIde" aria-hidden="true">
+                <div class="db-ide-menu">
+                  <span class="db-chrome-dot" style="background:#ef4444"></span>
+                  <span class="db-chrome-dot" style="background:#f59e0b"></span>
+                  <span class="db-chrome-dot" style="background:#22c55e"></span>
+                  <span>File</span><span>Edit</span><span>View</span><span>Run</span>
+                </div>
+                <span class="db-ide-file" id="stIdeFile">index.tsx</span>
+              </div>
+              <div class="db-stage-viewport" id="stViewport">
+                <video id="stVideo" playsinline preload="metadata"></video>
+                <div class="db-stage-overlays" id="stOverlayLayer"></div>
+                <div class="db-stage-dropzone" id="stDropzone">
+                  <div class="db-drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="db-drop-title">Click to upload or drag your video</div>
+                  <div class="db-drop-sub">MP4, WebM, MOV or MKV</div>
+                  <button class="db-drop-btn" id="stFileBtn" type="button">Select file</button>
+                  <input id="stFileInput" type="file" accept="video/*" style="display:none">
+                </div>
+                <div class="db-stage-caption" id="stCaption">Your narrated caption preview</div>
+                <div class="db-stage-busy" id="stBusy" aria-live="polite">
+                  <div class="db-busy-bar"><i id="stBusyBar"></i></div>
+                  <div class="db-busy-msg" id="stBusyMsg">Making your video</div>
+                </div>
               </div>
             </div>
           </div>
@@ -651,12 +746,16 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
         <div class="db-tl-center">
           <span class="db-time" id="stTime">0:00</span>
-          <button class="db-skip-btn" id="stSkipBack" type="button" disabled>-5s</button>
+          <button class="db-skip-btn" id="stSkipBack" type="button" title="Back 5 seconds" aria-label="Back 5 seconds" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-family="IBM Plex Mono,monospace" font-weight="600">5</text></svg>
+          </button>
           <button class="db-play-btn" id="stPlay" type="button" aria-label="Play video" disabled>
             <svg id="stPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             <svg id="stPauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
-          <button class="db-skip-btn" id="stSkipFwd" type="button" disabled>+5s</button>
+          <button class="db-skip-btn" id="stSkipFwd" type="button" title="Forward 5 seconds" aria-label="Forward 5 seconds" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="7.5" font-family="IBM Plex Mono,monospace" font-weight="600">5</text></svg>
+          </button>
           <span class="db-time" id="stTimeDur">0:00</span>
         </div>
 

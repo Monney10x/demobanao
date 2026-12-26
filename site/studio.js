@@ -1,5 +1,5 @@
 (function () {
-  var SERVER = "https://raju124-demobanao.hf.space";
+  var SERVER = "";
   var $ = function (id) { return document.getElementById(id); };
 
   var urlInput = $("srvUrl");
@@ -11,7 +11,6 @@
   var inlineVid = $("srvVideo");
   var inlineDl = $("srvDl");
   var openEditBtn = $("srvOpenEdit");
-  var navStudioBtn = $("navStudioBtn");
 
   var studioWrap = $("editor");
   var studioEl = $("srvStudio");
@@ -22,20 +21,51 @@
   var undoBtn = $("stUndo");
   var redoBtn = $("stRedo");
   var resetBtn = $("stReset");
+  var saveBtn = $("stSave");
   var collapseDrawerBtn = $("stCollapseDrawer");
   var toggleLayersBtn = $("stToggleLayers");
   var studioHost = $("stHost");
-  var dlBtn = $("stDl");
   var rebuildBtn = $("stRebuild");
+  var exportBtn = $("stExport");
+  var dlBtn = $("stDl");
 
+  var mockupTriggerBtn = $("stMockupTrigger");
+  var mockupPopover = $("stMockupPopover");
+  var popCountEl = $("stPopCount");
+  var popGridEl = $("stPopGrid");
+
+  var bgGradBox = $("stBgGradBox");
+  var addStopBtn = $("stAddStopBtn");
+  var stopsListEl = $("stStopsList");
+  var gradBarEl = $("stGradBar");
+  var bgSolidBox = $("stBgSolidBox");
+  var solidColorInput = $("stSolidColor");
+  var solidHexInput = $("stSolidHex");
+  var copyHexBtn = $("stCopyHex");
+  var bgShadowRange = $("stBgShadow");
+  var bgShadowVal = $("stBgShadowVal");
+
+  var elemShapesPane = $("stElemShapesPane");
+  var elemTextPane = $("stElemTextPane");
+  var elemUploadsPane = $("stElemUploadsPane");
+  var addTextOverlayBtn = $("stAddTextOverlayBtn");
+  var overlayImgBtn = $("stOverlayImgBtn");
+  var overlayImgInput = $("stOverlayImgInput");
+  var swapVideoBtn = $("stSwapVideoBtn");
+  var voiceCaptionChk = $("stVoiceCaptionChk");
+
+  var stageEl = $("stStage");
   var stageBackdrop = $("stBackdrop");
   var stageBlur = $("stBlurLayer");
   var frameEl = $("stFrame");
   var browserChrome = $("stChromeBrowser");
   var mobileChrome = $("stChromeMobile");
+  var ideChrome = $("stChromeIde");
   var chromeUrl = $("stChromeUrl");
+  var ideFileEl = $("stIdeFile");
   var viewportEl = $("stViewport");
   var vid = $("stVideo");
+  var overlayLayer = $("stOverlayLayer");
   var dropzone = $("stDropzone");
   var filePickBtn = $("stFileBtn");
   var fileInput = $("stFileInput");
@@ -93,44 +123,70 @@
 
   var TEXT_SIZES = { chhota: "12px", normal: "14px", bada: "17px" };
 
-  var MOCKUP_PRESETS = {
-    macosDark: { mockup: "browser", theme: "dark", label: "macOS Dark" },
-    chromeLight: { mockup: "browser", theme: "light", label: "Browser" },
-    chromeGlass: { mockup: "browser", theme: "glass", label: "Browser Glass" },
-    mobileDark: { mockup: "mobile", theme: "dark", label: "Mobile" },
-    minimal: { mockup: "none", theme: "dark", label: "Minimal" },
-    none: { mockup: "none", theme: "dark", label: "No Frame" }
+  var MOCKUP_GALLERY = [
+    { id: "macosDark", cat: "browser", mockup: "browser", chrome: "browser", theme: "dark", label: "macOS Dark", thumb: "is-dark" },
+    { id: "macosLight", cat: "browser", mockup: "browser", chrome: "browser", theme: "light", label: "macOS Light", thumb: "" },
+    { id: "macosGlass", cat: "browser", mockup: "browser", chrome: "browser", theme: "glass", label: "macOS Glass", thumb: "is-glass" },
+    { id: "chromeLight", cat: "browser", mockup: "browser", chrome: "browser", theme: "light", label: "Browser", thumb: "" },
+    { id: "chromeGlass", cat: "browser", mockup: "browser", chrome: "browser", theme: "glass", label: "Glass", thumb: "is-glass" },
+    { id: "browserDark", cat: "browser", mockup: "browser", chrome: "browser", theme: "dark", label: "Browser Dark", thumb: "is-dark" },
+    { id: "iphoneSlim", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "dark", label: "Mobile", thumb: "is-mobile" },
+    { id: "mobileGlass", cat: "mobile", mockup: "mobile", chrome: "mobile", theme: "glass", label: "Glass Mobile", thumb: "is-mobile" },
+    { id: "ideDark", cat: "ide", mockup: "browser", chrome: "ide", theme: "dark", label: "Code IDE", thumb: "is-ide", ideFile: "index.tsx" },
+    { id: "ideApp", cat: "ide", mockup: "browser", chrome: "ide", theme: "dark", label: "IDE Python", thumb: "is-ide", ideFile: "app.py" },
+    { id: "none", cat: "browser", mockup: "none", chrome: "none", theme: "dark", label: "No Frame", thumb: "is-none" }
+  ];
+
+  var MOCKUP_BY_ID = {};
+  MOCKUP_GALLERY.forEach(function (item) {
+    MOCKUP_BY_ID[item.id] = item;
+  });
+
+  var SHAPE_SVGS = {
+    square: '<svg viewBox="0 0 24 24" fill="rgba(255,106,26,0.22)" stroke="#ff6a1a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>',
+    circle: '<svg viewBox="0 0 24 24" fill="rgba(59,130,246,0.22)" stroke="#60a5fa" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>',
+    triangle: '<svg viewBox="0 0 24 24" fill="rgba(34,197,94,0.22)" stroke="#4ade80" stroke-width="2"><polygon points="12 3 21 19 3 19"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="#ff6a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="rgba(250,204,21,0.28)" stroke="#facc15" stroke-width="1.8"><polygon points="12 2 15 8.5 22 9.5 17 14.5 18.2 21.5 12 18.2 5.8 21.5 7 14.5 2 9.5 9 8.5"/></svg>',
+    badge: '<svg viewBox="0 0 24 24" fill="rgba(168,85,247,0.24)" stroke="#c084fc" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/></svg>'
   };
 
   function defaultState() {
     return {
       lang: $("srvLang") ? $("srvLang").value : "hi",
-      aspect: "16:9",
-      music: "subtle",
-      captions: true,
+      aspect: $("srvAspect") ? $("srvAspect").value : "16:9",
+      music: $("srvMusic") ? $("srvMusic").value : "subtle",
+      captions: $("srvCap") ? $("srvCap").checked : true,
       captionText: "Your narrated caption preview",
       bg: "raat",
       bgMode: "wallpaper",
       bgColorMode: "gradient",
       bgType: "linear",
       bgAngle: 135,
-      bgStop1: "#1d2745",
-      bgStop2: "#0b0e17",
+      bgStops: [
+        { color: "#1d2745", pos: 0 },
+        { color: "#0b0e17", pos: 100 }
+      ],
+      bgSolid: "#27272a",
       bgBlur: 0,
       bgPadding: 18,
       bgRadius: 12,
+      bgShadow: 55,
       font: "modern",
       textColor: "default",
       textSize: "normal",
       mockup: "browser",
       mockupPreset: "macosDark",
+      mockupChrome: "browser",
       mockupTheme: "dark",
       frameColor: "#18181b",
       pageUrl: "",
+      ideFile: "index.tsx",
       headerScale: 100,
       headerOpacity: 100,
       stageZoom: 1,
-      zoomFragments: []
+      zoomFragments: [],
+      overlays: []
     };
   }
 
@@ -139,7 +195,11 @@
   var undoStack = [];
   var redoStack = [];
   var activeTab = "background";
+  var activeElemTab = "elements";
+  var activePopFilter = "all";
   var selectedFragId = null;
+  var selectedOverlayId = null;
+  var dragOverlayState = null;
   var lastUrl = "";
   var localFileName = "";
   var localObjectUrl = "";
@@ -148,9 +208,23 @@
   var timer = null;
   var seeking = false;
   var zoomRaf = null;
+  var saveResetTimer = null;
+  var copyResetTimer = null;
 
   function cloneState(s) {
     return JSON.parse(JSON.stringify(s));
+  }
+
+  function normalizeStops(stops) {
+    if (!Array.isArray(stops) || stops.length < 2) {
+      return [{ color: "#1d2745", pos: 0 }, { color: "#0b0e17", pos: 100 }];
+    }
+    return stops.map(function (st, idx) {
+      return {
+        color: /^#[0-9a-fA-F]{6}$/.test(st && st.color || "") ? st.color : "#27272a",
+        pos: typeof (st && st.pos) === "number" ? Math.max(0, Math.min(100, Math.round(st.pos))) : (idx === 0 ? 0 : 100)
+      };
+    });
   }
 
   function pushHistory() {
@@ -169,7 +243,9 @@
     if (!undoStack.length) return;
     redoStack.push(cloneState(state));
     state = undoStack.pop();
+    state.bgStops = normalizeStops(state.bgStops);
     selectedFragId = null;
+    selectedOverlayId = null;
     syncAll();
   }
 
@@ -177,7 +253,9 @@
     if (!redoStack.length) return;
     undoStack.push(cloneState(state));
     state = redoStack.pop();
+    state.bgStops = normalizeStops(state.bgStops);
     selectedFragId = null;
+    selectedOverlayId = null;
     syncAll();
   }
 
@@ -206,6 +284,12 @@
 
   function hostFromUrl(raw) {
     try { return new URL(raw).hostname; } catch { return ""; }
+  }
+
+  function escHtml(str) {
+    return String(str || "").replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
   }
 
   function sayGen(msg, isErr) {
@@ -238,19 +322,304 @@
     }
   }
 
+  function storageKey(url) {
+    return "demobanao.studio.v2:" + (url || "draft");
+  }
+
+  function saveStudioState() {
+    try {
+      var payload = cloneState(state);
+      localStorage.setItem(storageKey(lastUrl), JSON.stringify(payload));
+      if (saveBtn) {
+        saveBtn.classList.add("is-saved");
+        var span = saveBtn.querySelector("span");
+        if (span) span.textContent = "Saved";
+        clearTimeout(saveResetTimer);
+        saveResetTimer = setTimeout(function () {
+          saveBtn.classList.remove("is-saved");
+          if (span) span.textContent = "Save";
+        }, 1600);
+      }
+      sayStudio("Studio edits saved in this browser", false);
+    } catch {
+      sayStudio("Could not save edits in browser storage", true);
+    }
+  }
+
+  function tryLoadSavedState(url) {
+    try {
+      var raw = localStorage.getItem(storageKey(url));
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return false;
+      var base = defaultState();
+      Object.keys(base).forEach(function (k) {
+        if (parsed[k] !== undefined) base[k] = parsed[k];
+      });
+      base.bgStops = normalizeStops(base.bgStops);
+      if (!Array.isArray(base.zoomFragments)) base.zoomFragments = [];
+      if (!Array.isArray(base.overlays)) base.overlays = [];
+      state = base;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function computeGradientCss() {
+    var stops = normalizeStops(state.bgStops)
+      .slice()
+      .sort(function (a, b) { return a.pos - b.pos; });
+    var stopStr = stops.map(function (st) { return st.color + " " + st.pos + "%"; }).join(", ");
+    if (state.bgType === "radial") {
+      return "radial-gradient(circle at 50% 45%, " + stopStr + ")";
+    }
+    if (state.bgType === "conic") {
+      return "conic-gradient(from " + state.bgAngle + "deg, " + stopStr + ", " + stops[0].color + ")";
+    }
+    return "linear-gradient(" + state.bgAngle + "deg, " + stopStr + ")";
+  }
+
   function computeBackdropCss() {
     if (state.bgMode === "none") return "transparent";
     if (state.bgMode === "color") {
-      if (state.bgColorMode === "solid") return state.bgStop1;
-      if (state.bgType === "radial") {
-        return "radial-gradient(circle at 50% 40%, " + state.bgStop1 + " 0%, " + state.bgStop2 + " 100%)";
-      }
-      if (state.bgType === "conic") {
-        return "conic-gradient(from " + state.bgAngle + "deg, " + state.bgStop1 + ", " + state.bgStop2 + ", " + state.bgStop1 + ")";
-      }
-      return "linear-gradient(" + state.bgAngle + "deg, " + state.bgStop1 + " 0%, " + state.bgStop2 + " 100%)";
+      if (state.bgColorMode === "solid") return state.bgSolid || "#27272a";
+      return computeGradientCss();
     }
     return (BG_STYLES[state.bg] || BG_STYLES.raat).css;
+  }
+
+  function renderGradientStops() {
+    if (!stopsListEl) return;
+    state.bgStops = normalizeStops(state.bgStops);
+    var canDelete = state.bgStops.length > 2;
+    stopsListEl.innerHTML = state.bgStops.map(function (st, idx) {
+      return (
+        '<div class="db-stop-row" data-stop-idx="' + idx + '">' +
+          '<input class="db-stop-color" type="color" value="' + escHtml(st.color) + '" data-stop-color="' + idx + '" aria-label="Color stop ' + (idx + 1) + '">' +
+          '<div class="db-stop-meta">' +
+            '<div class="db-stop-top"><span>' + escHtml(st.color.toUpperCase()) + '</span><span>' + st.pos + '%</span></div>' +
+            '<input class="db-range" type="range" min="0" max="100" step="1" value="' + st.pos + '" data-stop-pos="' + idx + '" aria-label="Stop ' + (idx + 1) + ' position">' +
+          "</div>" +
+          '<button class="db-stop-del" type="button" data-stop-del="' + idx + '" title="Remove color"' + (canDelete ? "" : " disabled") + ">" +
+            '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+          "</button>" +
+        "</div>"
+      );
+    }).join("");
+
+    stopsListEl.querySelectorAll("[data-stop-color]").forEach(function (inp) {
+      inp.addEventListener("change", pushHistory);
+      inp.addEventListener("input", function () {
+        var i = parseInt(inp.dataset.stopColor, 10);
+        if (!state.bgStops[i]) return;
+        state.bgMode = "color";
+        state.bgColorMode = "gradient";
+        state.bgStops[i].color = inp.value;
+        var row = inp.closest(".db-stop-row");
+        if (row) {
+          var hexSpan = row.querySelector(".db-stop-top span");
+          if (hexSpan) hexSpan.textContent = inp.value.toUpperCase();
+        }
+        syncBackdropAndPreview();
+      });
+    });
+
+    stopsListEl.querySelectorAll("[data-stop-pos]").forEach(function (rng) {
+      rng.addEventListener("mousedown", pushHistory);
+      rng.addEventListener("touchstart", pushHistory, { passive: true });
+      rng.addEventListener("input", function () {
+        var i = parseInt(rng.dataset.stopPos, 10);
+        if (!state.bgStops[i]) return;
+        state.bgMode = "color";
+        state.bgColorMode = "gradient";
+        state.bgStops[i].pos = parseInt(rng.value, 10);
+        var row = rng.closest(".db-stop-row");
+        if (row) {
+          var spans = row.querySelectorAll(".db-stop-top span");
+          if (spans[1]) spans[1].textContent = rng.value + "%";
+        }
+        syncBackdropAndPreview();
+      });
+    });
+
+    stopsListEl.querySelectorAll("[data-stop-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (state.bgStops.length <= 2) return;
+        var i = parseInt(btn.dataset.stopDel, 10);
+        pushHistory();
+        state.bgStops.splice(i, 1);
+        syncAll();
+      });
+    });
+  }
+
+  function applyMockupPreset(key) {
+    var spec = MOCKUP_BY_ID[key] || MOCKUP_BY_ID.macosDark;
+    state.mockupPreset = spec.id;
+    state.mockup = spec.mockup;
+    state.mockupChrome = spec.chrome;
+    state.mockupTheme = spec.theme;
+    if (spec.ideFile) state.ideFile = spec.ideFile;
+  }
+
+  function renderMockupPopover() {
+    if (!popGridEl || !popCountEl) return;
+    var items = MOCKUP_GALLERY.filter(function (item) {
+      return activePopFilter === "all" || item.cat === activePopFilter;
+    });
+    popCountEl.textContent = items.length + (items.length === 1 ? " mockup" : " mockups");
+    popGridEl.innerHTML = items.map(function (item) {
+      var activeCls = item.id === state.mockupPreset ? " is-active" : "";
+      var thumbCls = item.thumb ? " " + item.thumb : "";
+      return (
+        '<button class="db-pop-card' + activeCls + '" type="button" data-pop-pick="' + item.id + '">' +
+          '<div class="db-pop-thumb' + thumbCls + '"><div class="db-mini-win"></div></div>' +
+          "<span>" + escHtml(item.label) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    popGridEl.querySelectorAll("[data-pop-pick]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pushHistory();
+        applyMockupPreset(btn.dataset.popPick);
+        closeMockupPopover();
+        syncAll();
+      });
+    });
+  }
+
+  function openMockupPopover() {
+    if (!mockupPopover) return;
+    renderMockupPopover();
+    mockupPopover.classList.add("is-open");
+  }
+
+  function closeMockupPopover() {
+    if (mockupPopover) mockupPopover.classList.remove("is-open");
+  }
+
+  function renderStageOverlays() {
+    if (!overlayLayer) return;
+    var items = Array.isArray(state.overlays) ? state.overlays : [];
+    overlayLayer.innerHTML = "";
+
+    items.forEach(function (item) {
+      var el = document.createElement("div");
+      var isSel = item.id === selectedOverlayId;
+      el.className = "db-stage-item" + (item.kind === "text" ? " is-text-item" : "") + (isSel ? " is-selected" : "");
+      el.dataset.overlayId = item.id;
+      el.style.left = item.x + "%";
+      el.style.top = item.y + "%";
+
+      if (item.kind === "shape") {
+        el.innerHTML = SHAPE_SVGS[item.shape] || SHAPE_SVGS.square;
+      } else if (item.kind === "text") {
+        el.textContent = item.label || "Callout";
+        el.title = "Drag to move or double click to edit text";
+        el.addEventListener("dblclick", function (ev) {
+          ev.stopPropagation();
+          el.contentEditable = "true";
+          el.focus();
+        });
+        el.addEventListener("keydown", function (ev) {
+          if (el.contentEditable === "true" && ev.key === "Enter") {
+            ev.preventDefault();
+            el.blur();
+          }
+        });
+        el.addEventListener("blur", function () {
+          if (el.contentEditable === "true") {
+            el.contentEditable = "false";
+            var nextText = (el.textContent || "").trim();
+            if (nextText && nextText !== item.label) {
+              pushHistory();
+              item.label = nextText.slice(0, 60);
+              renderLayers();
+            } else {
+              el.textContent = item.label;
+            }
+          }
+        });
+      } else if (item.kind === "image" && item.src) {
+        var img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.label || "Overlay image";
+        el.appendChild(img);
+      }
+
+      el.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+      });
+
+      el.addEventListener("pointerdown", function (ev) {
+        if (el.contentEditable === "true") return;
+        ev.stopPropagation();
+        selectedOverlayId = item.id;
+        dragOverlayState = {
+          id: item.id,
+          startClientX: ev.clientX,
+          startClientY: ev.clientY,
+          origX: item.x,
+          origY: item.y,
+          moved: false
+        };
+        if (el.setPointerCapture) {
+          try { el.setPointerCapture(ev.pointerId); } catch {}
+        }
+        renderStageOverlays();
+        renderLayers();
+      });
+
+      el.addEventListener("pointermove", function (ev) {
+        if (!dragOverlayState || dragOverlayState.id !== item.id || !viewportEl) return;
+        var rect = viewportEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dx = ev.clientX - dragOverlayState.startClientX;
+        var dy = ev.clientY - dragOverlayState.startClientY;
+        if (!dragOverlayState.moved && Math.hypot(dx, dy) > 3) {
+          pushHistory();
+          dragOverlayState.moved = true;
+        }
+        if (dragOverlayState.moved) {
+          item.x = Math.max(6, Math.min(94, Number((dragOverlayState.origX + (dx / rect.width) * 100).toFixed(1))));
+          item.y = Math.max(8, Math.min(92, Number((dragOverlayState.origY + (dy / rect.height) * 100).toFixed(1))));
+          el.style.left = item.x + "%";
+          el.style.top = item.y + "%";
+        }
+      });
+
+      el.addEventListener("pointerup", function () {
+        if (dragOverlayState && dragOverlayState.id === item.id) {
+          dragOverlayState = null;
+        }
+      });
+
+      overlayLayer.appendChild(el);
+    });
+  }
+
+  function deleteOverlay(id) {
+    if (!id || !Array.isArray(state.overlays)) return;
+    pushHistory();
+    state.overlays = state.overlays.filter(function (o) { return o.id !== id; });
+    if (selectedOverlayId === id) selectedOverlayId = null;
+    syncAll();
+  }
+
+  function addOverlay(entry) {
+    pushHistory();
+    if (!Array.isArray(state.overlays)) state.overlays = [];
+    var offset = (state.overlays.length % 4) * 5;
+    var item = Object.assign({
+      id: "ov" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      x: 50 + offset - 6,
+      y: 46 + offset - 6
+    }, entry);
+    state.overlays.push(item);
+    selectedOverlayId = item.id;
+    syncAll();
   }
 
   function renderLayers() {
@@ -261,12 +630,22 @@
     var bgLabel = state.bgMode === "none"
       ? "Transparent"
       : state.bgMode === "color"
-        ? (state.bgColorMode === "solid" ? state.bgStop1 : "Custom gradient")
+        ? (state.bgColorMode === "solid" ? state.bgSolid.toUpperCase() : state.bgType.charAt(0).toUpperCase() + state.bgType.slice(1) + " gradient")
         : (BG_STYLES[state.bg] || BG_STYLES.raat).label;
-    var mockLabel = (MOCKUP_PRESETS[state.mockupPreset] || MOCKUP_PRESETS.macosDark).label;
+    var mockLabel = (MOCKUP_BY_ID[state.mockupPreset] || MOCKUP_BY_ID.macosDark).label;
 
     var html = "";
-    html += '<div class="db-layer-row" data-layer-tab="size">' +
+
+    (state.overlays || []).forEach(function (ov) {
+      var activeCls = ov.id === selectedOverlayId ? " is-active" : "";
+      var kindSub = ov.kind === "text" ? "Text callout" : ov.kind === "image" ? "Uploaded image" : "Shape element";
+      html += '<div class="db-layer-row' + activeCls + '" data-layer-overlay="' + ov.id + '">' +
+        '<span class="db-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 19 15 5 15"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span>' +
+        '<div class="db-layer-meta"><div class="db-layer-name">' + escHtml(ov.label || "Element") + '</div><div class="db-layer-sub">' + escHtml(kindSub) + "</div></div>" +
+        '<button class="db-layer-act" type="button" data-del-overlay="' + ov.id + '" title="Delete layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div>';
+    });
+
+    html += '<div class="db-layer-row" data-layer-tab="elements" data-layer-elemtab="uploads">' +
       '<span class="db-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span>' +
       '<div class="db-layer-meta"><div class="db-layer-name">Video Clip</div><div class="db-layer-sub">' + escHtml(hostLabel) + (dur > 0 ? " · " + formatTime(dur) : "") + "</div></div></div>";
 
@@ -275,7 +654,7 @@
       '<div class="db-layer-meta"><div class="db-layer-name">Mockup Frame</div><div class="db-layer-sub">' + escHtml(mockLabel) + "</div></div>" +
       '<button class="db-layer-act" type="button" data-layer-toggle="mockup" title="Toggle frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>';
 
-    html += '<div class="db-layer-row" data-layer-tab="text">' +
+    html += '<div class="db-layer-row" data-layer-tab="elements" data-layer-elemtab="text">' +
       '<span class="db-layer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M12 4v16"/></svg></span>' +
       '<div class="db-layer-meta"><div class="db-layer-name">Captions</div><div class="db-layer-sub">' + (state.captions ? (FONT_STYLES[state.font] || FONT_STYLES.modern).label : "Hidden") + "</div></div>" +
       '<button class="db-layer-act" type="button" data-layer-toggle="captions" title="Toggle captions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>';
@@ -294,9 +673,26 @@
 
     layersList.innerHTML = html;
 
+    layersList.querySelectorAll("[data-layer-overlay]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        selectedOverlayId = row.dataset.layerOverlay;
+        activeTab = "elements";
+        studioBody.classList.remove("is-drawer-collapsed");
+        syncAll();
+      });
+    });
+
+    layersList.querySelectorAll("[data-del-overlay]").forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        deleteOverlay(btn.dataset.delOverlay);
+      });
+    });
+
     layersList.querySelectorAll("[data-layer-tab]").forEach(function (row) {
       row.addEventListener("click", function () {
         activeTab = row.dataset.layerTab;
+        if (row.dataset.layerElemtab) activeElemTab = row.dataset.layerElemtab;
         studioBody.classList.remove("is-drawer-collapsed");
         syncStudioUI();
       });
@@ -310,11 +706,9 @@
           state.captions = !state.captions;
         } else if (btn.dataset.layerToggle === "mockup") {
           if (state.mockup === "none") {
-            state.mockup = "browser";
-            state.mockupPreset = "macosDark";
+            applyMockupPreset("macosDark");
           } else {
-            state.mockup = "none";
-            state.mockupPreset = "none";
+            applyMockupPreset("none");
           }
         }
         syncAll();
@@ -335,12 +729,6 @@
         ev.stopPropagation();
         deleteFragment(btn.dataset.delFrag);
       });
-    });
-  }
-
-  function escHtml(str) {
-    return String(str || "").replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
 
@@ -408,8 +796,23 @@
     vid.style.transform = activeFrag ? "scale(" + activeFrag.scale + ")" : "scale(1)";
   }
 
+  function syncBackdropAndPreview() {
+    var backdropCss = computeBackdropCss();
+    if (gradBarEl) {
+      gradBarEl.style.background = computeGradientCss();
+    }
+    if (stageBackdrop) {
+      stageBackdrop.style.padding = state.bgPadding + "px";
+      stageBackdrop.style.background = backdropCss;
+    }
+    if (stageBlur) {
+      stageBlur.style.background = backdropCss;
+      stageBlur.style.filter = state.bgBlur > 0 ? "blur(" + state.bgBlur + "px)" : "none";
+    }
+  }
+
   function syncStudioUI() {
-    // Active rail tab + pane
+    // Active rail tab & pane
     studioEl.querySelectorAll("[data-tab]").forEach(function (btn) {
       var on = btn.dataset.tab === activeTab;
       btn.classList.toggle("is-active", on);
@@ -419,7 +822,7 @@
       pane.classList.toggle("is-active", pane.dataset.pane === activeTab);
     });
 
-    // Background subtabs
+    // Background subtabs & mode panes
     var isColorMode = state.bgMode === "color";
     studioEl.querySelectorAll("[data-bg-tab]").forEach(function (btn) {
       btn.classList.toggle("is-active", (btn.dataset.bgTab === "color") === isColorMode);
@@ -428,27 +831,42 @@
     if ($("stBgColorPane")) $("stBgColorPane").style.display = isColorMode ? "block" : "none";
 
     studioEl.querySelectorAll("[data-bg]").forEach(function (btn) {
-      var on = state.bgMode === "wallpaper" && btn.dataset.bg === state.bg;
-      btn.classList.toggle("is-active", on);
+      btn.classList.toggle("is-active", state.bgMode === "wallpaper" && btn.dataset.bg === state.bg);
     });
     if ($("stBgNoneBtn")) $("stBgNoneBtn").classList.toggle("is-active", state.bgMode === "none");
 
     studioEl.querySelectorAll("[data-bg-colormode]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.bgColormode === state.bgColorMode);
     });
+    if (bgGradBox) bgGradBox.style.display = state.bgColorMode === "gradient" ? "block" : "none";
+    if (bgSolidBox) bgSolidBox.style.display = state.bgColorMode === "solid" ? "block" : "none";
+
     studioEl.querySelectorAll("[data-bg-type]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.bgType === state.bgType);
     });
-    if ($("stBgTypeWrap")) $("stBgTypeWrap").style.display = state.bgColorMode === "solid" ? "none" : "block";
-    if ($("stBgAngleWrap")) $("stBgAngleWrap").style.display = state.bgColorMode === "gradient" && state.bgType !== "radial" ? "block" : "none";
-    if ($("stBgStop2Wrap")) $("stBgStop2Wrap").style.display = state.bgColorMode === "solid" ? "none" : "flex";
-
+    if ($("stBgAngleWrap")) {
+      $("stBgAngleWrap").style.display = state.bgColorMode === "gradient" && state.bgType !== "radial" ? "block" : "none";
+    }
     if ($("stBgAngle")) $("stBgAngle").value = String(state.bgAngle);
     if ($("stBgAngleVal")) $("stBgAngleVal").textContent = state.bgAngle + "°";
-    if ($("stBgStop1")) $("stBgStop1").value = state.bgStop1;
-    if ($("stBgStop1Hex")) $("stBgStop1Hex").textContent = state.bgStop1.toUpperCase();
-    if ($("stBgStop2")) $("stBgStop2").value = state.bgStop2;
-    if ($("stBgStop2Hex")) $("stBgStop2Hex").textContent = state.bgStop2.toUpperCase();
+
+    var stops = normalizeStops(state.bgStops);
+    studioEl.querySelectorAll("[data-color-preset]").forEach(function (btn) {
+      var match = isColorMode &&
+        ((state.bgColorMode === "solid" && btn.dataset.c1.toLowerCase() === (state.bgSolid || "").toLowerCase()) ||
+          (state.bgColorMode === "gradient" &&
+            stops[0] && stops[1] &&
+            btn.dataset.c1.toLowerCase() === stops[0].color.toLowerCase() &&
+            btn.dataset.c2.toLowerCase() === stops[1].color.toLowerCase()));
+      btn.classList.toggle("is-active", Boolean(match));
+    });
+
+    if (solidColorInput) solidColorInput.value = state.bgSolid || "#27272a";
+    if (solidHexInput && document.activeElement !== solidHexInput) {
+      solidHexInput.value = (state.bgSolid || "#27272a").toUpperCase();
+    }
+
+    renderGradientStops();
 
     if ($("stBgBlur")) $("stBgBlur").value = String(state.bgBlur);
     if ($("stBgBlurVal")) $("stBgBlurVal").textContent = state.bgBlur + "px";
@@ -456,14 +874,14 @@
     if ($("stBgPadVal")) $("stBgPadVal").textContent = state.bgPadding + "px";
     if ($("stBgRad")) $("stBgRad").value = String(state.bgRadius);
     if ($("stBgRadVal")) $("stBgRadVal").textContent = state.bgRadius + "px";
+    if (bgShadowRange) bgShadowRange.value = String(state.bgShadow);
+    if (bgShadowVal) bgShadowVal.textContent = state.bgShadow + "%";
 
     // Mockup controls
-    var preset = MOCKUP_PRESETS[state.mockupPreset] || MOCKUP_PRESETS.macosDark;
+    var preset = MOCKUP_BY_ID[state.mockupPreset] || MOCKUP_BY_ID.macosDark;
     if ($("stMockupHeroLabel")) $("stMockupHeroLabel").textContent = preset.label;
     if ($("stMockupHeroArt")) {
-      $("stMockupHeroArt").className = "db-mockup-hero-art" +
-        (state.mockup === "mobile" ? " is-mobile" : state.mockup === "none" ? " is-none" : "") +
-        (state.mockupTheme === "dark" ? " is-dark" : "");
+      $("stMockupHeroArt").className = "db-mockup-hero-art" + (preset.thumb ? " " + preset.thumb : "");
     }
     studioEl.querySelectorAll("[data-mockup-preset]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.mockupPreset === state.mockupPreset);
@@ -474,6 +892,13 @@
     studioEl.querySelectorAll("[data-frame-color]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.frameColor === state.frameColor);
     });
+    studioEl.querySelectorAll("[data-pop-filter]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.dataset.popFilter === activePopFilter);
+    });
+    if (mockupPopover && mockupPopover.classList.contains("is-open")) {
+      renderMockupPopover();
+    }
+
     if ($("stHeaderScale")) $("stHeaderScale").value = String(state.headerScale);
     if ($("stHeaderScaleVal")) $("stHeaderScaleVal").textContent = state.headerScale + "%";
     if ($("stHeaderOpacity")) $("stHeaderOpacity").value = String(state.headerOpacity);
@@ -484,7 +909,15 @@
       $("stPageUrl").value = state.pageUrl || (lastUrl || "");
     }
 
-    // Text controls
+    // Elements subtabs & panes
+    studioEl.querySelectorAll("[data-elem-tab]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.dataset.elemTab === activeElemTab);
+    });
+    if (elemShapesPane) elemShapesPane.style.display = activeElemTab === "elements" ? "block" : "none";
+    if (elemTextPane) elemTextPane.style.display = activeElemTab === "text" ? "block" : "none";
+    if (elemUploadsPane) elemUploadsPane.style.display = activeElemTab === "uploads" ? "block" : "none";
+
+    // Text & caption controls
     studioEl.querySelectorAll("[data-font]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.font === state.font);
     });
@@ -496,9 +929,10 @@
       btn.classList.toggle("is-active", btn.dataset.textSize === state.textSize);
     });
     if ($("stCaptionChk")) $("stCaptionChk").checked = Boolean(state.captions);
+    if (voiceCaptionChk) voiceCaptionChk.checked = Boolean(state.captions);
     if ($("stCapText") && document.activeElement !== $("stCapText")) $("stCapText").value = state.captionText;
 
-    // Audio controls
+    // Audio & Voice controls
     studioEl.querySelectorAll("[data-lang-pick]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.langPick === state.lang);
     });
@@ -506,31 +940,35 @@
       row.classList.toggle("is-active", row.dataset.music === state.music);
     });
 
-    // Size controls
+    // Aspect ratio
     studioEl.querySelectorAll("[data-aspect]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.dataset.aspect === state.aspect);
     });
     if (tlAspectSel) tlAspectSel.value = state.aspect;
 
-    // Live Stage Rendering
-    var backdropCss = computeBackdropCss();
-    if (stageBackdrop) {
-      stageBackdrop.style.padding = state.bgPadding + "px";
-      stageBackdrop.style.background = backdropCss;
-    }
-    if (stageBlur) {
-      stageBlur.style.background = backdropCss;
-      stageBlur.style.filter = state.bgBlur > 0 ? "blur(" + state.bgBlur + "px)" : "none";
-    }
+    // Live Stage Backdrop, Frame & Chrome
+    syncBackdropAndPreview();
 
     if (frameEl) {
+      var chromeMode = state.mockup === "none"
+        ? "none"
+        : state.mockup === "mobile"
+          ? "mobile"
+          : (state.mockupChrome === "ide" ? "ide" : "browser");
+
       frameEl.classList.toggle("is-aspect-916", state.aspect === "9:16");
       frameEl.classList.toggle("is-aspect-11", state.aspect === "1:1");
-      frameEl.classList.toggle("is-frame-browser", state.mockup === "browser");
-      frameEl.classList.toggle("is-frame-mobile", state.mockup === "mobile");
-      frameEl.classList.toggle("is-frame-none", state.mockup === "none");
-      frameEl.style.borderRadius = state.mockup === "mobile" ? Math.max(20, state.bgRadius + 10) + "px" : state.bgRadius + "px";
-      frameEl.style.borderColor = state.mockup === "mobile" ? state.frameColor : "rgba(255,255,255,0.14)";
+      frameEl.classList.toggle("is-frame-browser", chromeMode === "browser");
+      frameEl.classList.toggle("is-frame-mobile", chromeMode === "mobile");
+      frameEl.classList.toggle("is-frame-ide", chromeMode === "ide");
+      frameEl.classList.toggle("is-frame-none", chromeMode === "none");
+      frameEl.style.borderRadius = chromeMode === "mobile" ? Math.max(20, state.bgRadius + 10) + "px" : state.bgRadius + "px";
+      frameEl.style.borderColor = chromeMode === "mobile" ? state.frameColor : "rgba(255,255,255,0.14)";
+      var shadowAlpha = Math.max(0, Math.min(0.85, (state.bgShadow / 100) * 0.85));
+      var shadowBlur = Math.round(12 + (state.bgShadow / 100) * 64);
+      frameEl.style.boxShadow = state.bgShadow > 0
+        ? "0 24px " + shadowBlur + "px rgba(0,0,0," + shadowAlpha.toFixed(2) + ")"
+        : "none";
       frameEl.style.transform = "scale(" + state.stageZoom + ")";
     }
 
@@ -539,14 +977,17 @@
       browserChrome.classList.toggle("is-glass", state.mockupTheme === "glass");
       browserChrome.style.opacity = String(state.headerOpacity / 100);
       browserChrome.style.padding = Math.round(7 * (state.headerScale / 100)) + "px 12px";
-      if (state.mockupTheme === "dark") browserChrome.style.background = state.frameColor;
-      else browserChrome.style.background = "";
+      browserChrome.style.background = state.mockupTheme === "dark" ? state.frameColor : "";
     }
     if (mobileChrome) {
       mobileChrome.style.opacity = String(state.headerOpacity / 100);
       mobileChrome.style.background = state.frameColor;
     }
-
+    if (ideChrome) {
+      ideChrome.style.opacity = String(state.headerOpacity / 100);
+      ideChrome.style.padding = Math.round(7 * (state.headerScale / 100)) + "px 12px";
+    }
+    if (ideFileEl) ideFileEl.textContent = state.ideFile || "index.tsx";
     if (chromeUrl) chromeUrl.textContent = displayHost;
     if (studioHost) studioHost.textContent = hostFromUrl(lastUrl) || localFileName || "Studio";
 
@@ -569,40 +1010,44 @@
     }
 
     if (viewportEl) {
-      viewportEl.classList.toggle("is-text-preview", activeTab === "text");
+      viewportEl.classList.toggle("is-text-preview", activeTab === "elements" && activeElemTab === "text");
     }
 
     if (stageZoomRange) stageZoomRange.value = String(state.stageZoom);
     if (stageZoomVal) stageZoomVal.textContent = state.stageZoom.toFixed(1) + "x";
 
-    // Rebuild & Download buttons
+    // Header Action Buttons (Rebuild, Export, Download MP4)
     var dirty = isDirty();
+    var hasDl = Boolean(dlBtn && dlBtn.getAttribute("href"));
     if (rebuildBtn) {
       rebuildBtn.disabled = busy || !lastUrl;
       rebuildBtn.classList.toggle("is-dirty", Boolean(lastUrl && dirty && !busy));
     }
     if (dlBtn) {
-      var hasDl = Boolean(dlBtn.getAttribute("href"));
       dlBtn.classList.toggle("is-disabled", !hasDl);
       dlBtn.classList.toggle("is-ready", Boolean(hasDl && !dirty));
+    }
+    if (exportBtn) {
+      exportBtn.classList.toggle("is-ready", Boolean(hasDl && !dirty));
     }
 
     if (!busy) {
       if (lastUrl) {
         sayStudio(
           dirty
-            ? "Server settings changed, select Rebuild video"
-            : "Video ready, download MP4 or keep editing",
+            ? "Settings changed, select Rebuild video"
+            : "Video ready, export or keep editing",
           false
         );
       } else if (localFileName) {
-        sayStudio("Local video loaded, paste a website URL on the main form for AI voice MP4", false);
+        sayStudio("Local video loaded, paste a website URL for AI voice MP4", false);
       }
     }
   }
 
   function syncAll() {
     syncStudioUI();
+    renderStageOverlays();
     syncZoomInspector();
     renderZoomTrack();
     renderLayers();
@@ -625,6 +1070,7 @@
   }
 
   function closeEditor() {
+    closeMockupPopover();
     stopPreview();
     if (vid && !vid.paused) vid.pause();
     studioWrap.classList.remove("is-open");
@@ -632,17 +1078,12 @@
   }
 
   if (openEditBtn) openEditBtn.addEventListener("click", openEditor);
-  if (navStudioBtn) {
-    navStudioBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      openEditor();
-    });
-  }
   if (backBtn) backBtn.addEventListener("click", closeEditor);
 
   if (collapseDrawerBtn) {
     collapseDrawerBtn.addEventListener("click", function () {
       studioBody.classList.toggle("is-drawer-collapsed");
+      closeMockupPopover();
     });
   }
   if (toggleLayersBtn) {
@@ -652,6 +1093,7 @@
   }
   if (undoBtn) undoBtn.addEventListener("click", undo);
   if (redoBtn) redoBtn.addEventListener("click", redo);
+  if (saveBtn) saveBtn.addEventListener("click", saveStudioState);
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       pushHistory();
@@ -659,24 +1101,69 @@
       state = defaultState();
       state.pageUrl = preservedUrl;
       selectedFragId = null;
+      selectedOverlayId = null;
       syncAll();
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", function () {
+      if (busy) return;
+      if (lastUrl && isDirty()) {
+        runRender(true);
+        return;
+      }
+      if (dlBtn && dlBtn.getAttribute("href")) {
+        dlBtn.click();
+        sayStudio("Downloading MP4 video", false);
+        return;
+      }
+      sayStudio("Generate or upload a video before exporting", true);
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (!mockupPopover || !mockupPopover.classList.contains("is-open")) return;
+    if (mockupPopover.contains(ev.target)) return;
+    if (mockupTriggerBtn && mockupTriggerBtn.contains(ev.target)) return;
+    closeMockupPopover();
+  });
+
+  if (stageEl) {
+    stageEl.addEventListener("click", function () {
+      if (selectedOverlayId) {
+        selectedOverlayId = null;
+        renderStageOverlays();
+        renderLayers();
+      }
     });
   }
 
   document.addEventListener("keydown", function (ev) {
     if (!studioWrap.classList.contains("is-open")) return;
-    var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
-    var typing = tag === "input" || tag === "textarea" || tag === "select";
+    var active = document.activeElement;
+    var tag = (active && active.tagName || "").toLowerCase();
+    var typing = tag === "input" || tag === "textarea" || tag === "select" || (active && active.contentEditable === "true");
     if (ev.key === "Escape") {
-      if (selectedFragId) {
+      if (mockupPopover && mockupPopover.classList.contains("is-open")) {
+        closeMockupPopover();
+      } else if (selectedOverlayId) {
+        selectedOverlayId = null;
+        syncAll();
+      } else if (selectedFragId) {
         selectedFragId = null;
         syncAll();
       } else {
         closeEditor();
       }
-    } else if ((ev.key === "Delete" || ev.key === "Backspace") && selectedFragId && !typing) {
-      ev.preventDefault();
-      deleteFragment(selectedFragId);
+    } else if ((ev.key === "Delete" || ev.key === "Backspace") && !typing) {
+      if (selectedOverlayId) {
+        ev.preventDefault();
+        deleteOverlay(selectedOverlayId);
+      } else if (selectedFragId) {
+        ev.preventDefault();
+        deleteFragment(selectedFragId);
+      }
     }
   });
 
@@ -827,6 +1314,15 @@
   });
   seekEl.addEventListener("change", function () { seeking = false; });
 
+  if (videoLane) {
+    videoLane.addEventListener("click", function () {
+      activeTab = "elements";
+      activeElemTab = "uploads";
+      studioBody.classList.remove("is-drawer-collapsed");
+      syncStudioUI();
+    });
+  }
+
   if (zoomLane) {
     zoomLane.addEventListener("click", function (ev) {
       var rect = zoomLane.getBoundingClientRect();
@@ -946,11 +1442,13 @@
   studioEl.querySelectorAll("[data-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       activeTab = btn.dataset.tab;
+      if (activeTab !== "mockup") closeMockupPopover();
       studioBody.classList.remove("is-drawer-collapsed");
       syncStudioUI();
     });
   });
 
+  // Background
   studioEl.querySelectorAll("[data-bg-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       pushHistory();
@@ -998,12 +1496,75 @@
     btn.addEventListener("click", function () {
       pushHistory();
       state.bgMode = "color";
-      state.bgStop1 = btn.dataset.c1;
-      state.bgStop2 = btn.dataset.c2;
+      state.bgStops = [
+        { color: btn.dataset.c1, pos: 0 },
+        { color: btn.dataset.c2, pos: 100 }
+      ];
+      state.bgSolid = btn.dataset.c1;
       if (btn.dataset.serverBg) state.bg = btn.dataset.serverBg;
       syncAll();
     });
   });
+
+  if (addStopBtn) {
+    addStopBtn.addEventListener("click", function () {
+      state.bgStops = normalizeStops(state.bgStops);
+      if (state.bgStops.length >= 6) {
+        sayStudio("Maximum of 6 color stops reached", false);
+        return;
+      }
+      pushHistory();
+      var lastStop = state.bgStops[state.bgStops.length - 1];
+      var palette = ["#ff6a1a", "#3b82f6", "#22c55e", "#ec4899"];
+      var nextColor = palette[state.bgStops.length % palette.length];
+      var nextPos = Math.round((state.bgStops[0].pos + lastStop.pos) / 2);
+      state.bgStops.splice(state.bgStops.length - 1, 0, { color: nextColor, pos: nextPos });
+      syncAll();
+    });
+  }
+
+  if (solidColorInput) {
+    solidColorInput.addEventListener("change", pushHistory);
+    solidColorInput.addEventListener("input", function () {
+      state.bgMode = "color";
+      state.bgColorMode = "solid";
+      state.bgSolid = solidColorInput.value;
+      if (solidHexInput) solidHexInput.value = solidColorInput.value.toUpperCase();
+      syncBackdropAndPreview();
+      renderLayers();
+    });
+  }
+
+  if (solidHexInput) {
+    solidHexInput.addEventListener("input", function () {
+      var val = solidHexInput.value.trim();
+      if (val && val.charAt(0) !== "#") val = "#" + val;
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        pushHistory();
+        state.bgMode = "color";
+        state.bgColorMode = "solid";
+        state.bgSolid = val.toLowerCase();
+        if (solidColorInput) solidColorInput.value = state.bgSolid;
+        syncBackdropAndPreview();
+        renderLayers();
+      }
+    });
+  }
+
+  if (copyHexBtn) {
+    copyHexBtn.addEventListener("click", function () {
+      var hex = (state.bgSolid || "#27272a").toUpperCase();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).catch(function () {});
+      }
+      copyHexBtn.textContent = "Copied";
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(function () {
+        copyHexBtn.textContent = "Copy";
+      }, 1500);
+      sayStudio("Copied hex color " + hex, false);
+    });
+  }
 
   function bindRange(id, prop, isFloat) {
     var el = $(id);
@@ -1019,34 +1580,36 @@
   bindRange("stBgBlur", "bgBlur", false);
   bindRange("stBgPad", "bgPadding", false);
   bindRange("stBgRad", "bgRadius", false);
+  bindRange("stBgShadow", "bgShadow", false);
   bindRange("stHeaderScale", "headerScale", false);
   bindRange("stHeaderOpacity", "headerOpacity", false);
 
-  if ($("stBgStop1")) {
-    $("stBgStop1").addEventListener("input", function () {
-      state.bgMode = "color";
-      state.bgStop1 = $("stBgStop1").value;
-      syncAll();
+  // Mockup controls & popover
+  if (mockupTriggerBtn) {
+    mockupTriggerBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (mockupPopover && mockupPopover.classList.contains("is-open")) {
+        closeMockupPopover();
+      } else {
+        openMockupPopover();
+      }
     });
-    $("stBgStop1").addEventListener("change", pushHistory);
   }
-  if ($("stBgStop2")) {
-    $("stBgStop2").addEventListener("input", function () {
-      state.bgMode = "color";
-      state.bgStop2 = $("stBgStop2").value;
-      syncAll();
+
+  studioEl.querySelectorAll("[data-pop-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activePopFilter = btn.dataset.popFilter;
+      studioEl.querySelectorAll("[data-pop-filter]").forEach(function (b) {
+        b.classList.toggle("is-active", b.dataset.popFilter === activePopFilter);
+      });
+      renderMockupPopover();
     });
-    $("stBgStop2").addEventListener("change", pushHistory);
-  }
+  });
 
   studioEl.querySelectorAll("[data-mockup-preset]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       pushHistory();
-      var key = btn.dataset.mockupPreset;
-      var spec = MOCKUP_PRESETS[key] || MOCKUP_PRESETS.macosDark;
-      state.mockupPreset = key;
-      state.mockup = spec.mockup;
-      state.mockupTheme = spec.theme;
+      applyMockupPreset(btn.dataset.mockupPreset);
       syncAll();
     });
   });
@@ -1076,9 +1639,68 @@
   if ($("stRemoveMockup")) {
     $("stRemoveMockup").addEventListener("click", function () {
       pushHistory();
-      state.mockup = "none";
-      state.mockupPreset = "none";
+      applyMockupPreset("none");
+      closeMockupPopover();
       syncAll();
+    });
+  }
+
+  // Elements subtabs & tools (Shapes, Text, Uploads)
+  studioEl.querySelectorAll("[data-elem-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeElemTab = btn.dataset.elemTab;
+      syncStudioUI();
+    });
+  });
+
+  studioEl.querySelectorAll("[data-add-shape]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      addOverlay({
+        kind: "shape",
+        shape: btn.dataset.addShape,
+        label: btn.dataset.label || btn.dataset.addShape
+      });
+    });
+  });
+
+  if (addTextOverlayBtn) {
+    addTextOverlayBtn.addEventListener("click", function () {
+      addOverlay({
+        kind: "text",
+        label: "Double click to edit"
+      });
+    });
+  }
+
+  if (overlayImgBtn && overlayImgInput) {
+    overlayImgBtn.addEventListener("click", function () {
+      overlayImgInput.click();
+    });
+    overlayImgInput.addEventListener("change", function () {
+      var file = overlayImgInput.files && overlayImgInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        sayStudio("Please select an image file", true);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (typeof reader.result === "string") {
+          addOverlay({
+            kind: "image",
+            label: file.name || "Image overlay",
+            src: reader.result
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+      overlayImgInput.value = "";
+    });
+  }
+
+  if (swapVideoBtn && fileInput) {
+    swapVideoBtn.addEventListener("click", function () {
+      fileInput.click();
     });
   }
 
@@ -1110,6 +1732,14 @@
     $("stCaptionChk").addEventListener("change", function () {
       pushHistory();
       state.captions = $("stCaptionChk").checked;
+      if ($("srvCap") && !lastUrl) $("srvCap").checked = state.captions;
+      syncAll();
+    });
+  }
+  if (voiceCaptionChk) {
+    voiceCaptionChk.addEventListener("change", function () {
+      pushHistory();
+      state.captions = voiceCaptionChk.checked;
       if ($("srvCap") && !lastUrl) $("srvCap").checked = state.captions;
       syncAll();
     });
@@ -1180,6 +1810,8 @@
   function bindFragRange(id, prop) {
     var el = $(id);
     if (!el) return;
+    el.addEventListener("mousedown", pushHistory);
+    el.addEventListener("touchstart", pushHistory, { passive: true });
     el.addEventListener("input", function () {
       var frag = state.zoomFragments.find(function (f) { return f.id === selectedFragId; });
       if (!frag) return;
@@ -1211,7 +1843,7 @@
     });
   });
 
-  // ---- Gradio Queue API (fn_index 1, 10 fields) ----
+  // ---- Gradio Queue API (fn_index 1, 10 fields) via Express Proxy ----
   function checkUrl(raw) {
     var u;
     try { u = new URL(raw.trim()); } catch { return "That link looks wrong, paste the full link with https://"; }
@@ -1364,6 +1996,9 @@
 
     try {
       var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      if (!isRebuild) {
+        tryLoadSavedState(rawUrl.trim());
+      }
       var data = buildPayloadData(isRebuild);
       var snapshot = cloneState(state);
 
