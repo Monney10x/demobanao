@@ -1,5 +1,5 @@
 (function () {
-  var SERVER = "";
+  var SERVER = "https://raju124-demobanao.hf.space";
   var $ = function (id) { return document.getElementById(id); };
 
   var urlInput = $("srvUrl");
