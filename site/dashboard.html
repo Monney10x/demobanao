@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -143,6 +143,49 @@ details.card .note{margin-top:8px}
 .srv .edit{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;text-align:left}
 .srv .edit h3{font-size:19px;margin-bottom:4px}
 .srv .btn.small{width:auto;padding:8px 16px;font-size:14px;margin-top:10px;min-height:40px}
+
+/* ===== unslop pass 26 Dec: quiet chrome, one accent (record orange) =====
+   Direction: seedha, garam, bharosemand. World: raat ka edit room.
+   Moment: demo video khud. Signature: chhota record dot logo ke saath. */
+:root{--bg:#161513;--card:#1c1a18;--raised:#262421;--line:rgba(239,233,222,.09);
+ --txt:#efe9de;--mut:#aaa398;--acc:#ff6a1a;--acc2:#ff6a1a;--ok:#4cc38a}
+body{background:var(--bg);color:var(--txt)}
+header{background:var(--bg);box-shadow:none;border-bottom:1px solid var(--line)}
+aside{background:#12110f}
+.logo{font-weight:600;letter-spacing:-.01em}
+.logo span{color:var(--txt)}
+.logo::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+ background:var(--acc);margin-right:9px;vertical-align:1px}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em}
+.hero{text-align:left;padding:64px 0 40px}
+.hero h1{font-weight:600}
+.hero h1 em{color:var(--txt);box-shadow:inset 0 -3px 0 var(--acc)}
+.hero p{margin:16px 0 28px}
+.hero .note{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.btn{background:var(--acc);color:#1c1005;font-weight:600;border-radius:8px;
+ transition:background .15s ease}
+.btn:hover{background:#ff7d38}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--raised)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.card .n{background:transparent;border:1px solid var(--line);color:var(--mut);
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:500}
+.srv{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.srv input[type=url],.srv select,input,select,textarea{background:var(--bg);
+ border:1px solid var(--line);border-radius:8px}
+.srv input[type=url]:focus,.srv select:focus,input:focus,select:focus,textarea:focus{
+ outline:2px solid var(--acc);outline-offset:1px}
+.srv .prog{background:var(--raised)}
+.srv .prog i,.prog i,.bar i{background:var(--acc)}
+.tabs button{border-radius:8px}
+.tabs button.on{background:var(--acc);color:#1c1005;font-weight:600}
+.scene>span{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.price{font-weight:600}
+footer{border-top:1px solid var(--line)}
+footer .credit-line{margin-top:8px;font-size:13px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){.hero{padding:40px 0 28px}}
 </style>
 </head>
 <body>
@@ -150,7 +193,7 @@ details.card .note{margin-top:8px}
 <aside>
   <div class="logo">Demo<span>Banao</span></div>
   <nav>
-    <a href="#" class="on">＋ New demo</a>
+    <a href="#" class="on">New demo</a>
     <a href="#mere-demo">My demos</a>
     <a href="#script">Script review</a>
     <a href="#studio">Studio editor</a>
@@ -175,7 +218,7 @@ details.card .note{margin-top:8px}
 
   
 <div class="srv" id="video-banao">
-  <h2>🎬 Paste a link, get a video</h2>
+  <h2>Paste a link, get a video</h2>
   <p class="srvsub">Your real website, AI voice and effects — made right here. Free.</p>
   <label for="srvUrl">Website link</label>
   <input type="url" id="srvUrl" placeholder="https://your-website.com" autocomplete="off">
@@ -188,20 +231,20 @@ details.card .note{margin-top:8px}
       <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
   </div>
   <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
-  <button class="btn" id="srvBtn" type="button" disabled>▶ Make my video — free</button>
+  <button class="btn" id="srvBtn" type="button" disabled>Make my video — free</button>
   <div class="prog" id="srvProg"><i id="srvBar"></i></div>
   <p class="status" id="srvStatus"></p>
   <video id="srvVideo" controls playsinline></video>
-  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">⬇ Download MP4</a>
+  <a class="btn dl" id="srvDl" download="demobanao-video.mp4">Download MP4</a>
   <div class="edit" id="srvEdit" style="display:none">
-    <h3>✏️ Edit this video</h3>
+    <h3>Edit this video</h3>
     <p class="srvsub">Change anything, then rebuild. It renders again (2–5 min) — no watermark, ever.</p>
     <div class="row">
       <div><label for="edMusic">Music</label>
         <select id="edMusic"><option value="subtle">Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select>
-        <button class="btn ghost small" id="edPreview" type="button">🔊 Preview</button></div>
+        <button class="btn ghost small" id="edPreview" type="button">Preview</button></div>
       <div><label for="edBg">Background</label>
-        <select id="edBg"><option value="raat">🌙 Night</option><option value="baingani">🟣 Purple</option><option value="neela">🔵 Blue</option><option value="hara">🟢 Green</option><option value="sunset">🌇 Sunset</option><option value="safed">⚪ White</option></select></div>
+        <select id="edBg"><option value="raat">Night</option><option value="baingani">Purple</option><option value="neela">Blue</option><option value="hara">Green</option><option value="sunset">Sunset</option><option value="safed">White</option></select></div>
       <div><label for="edFont">Font style</label>
         <select id="edFont"><option value="modern">Modern</option><option value="serif">Serif</option><option value="mono">Mono</option><option value="bolditalic">Bold Italic</option></select></div>
     </div>
@@ -218,7 +261,7 @@ details.card .note{margin-top:8px}
         <select id="edMockup"><option value="browser">Browser frame</option><option value="mobile">Mobile frame</option><option value="none">No frame</option></select></div>
       <div><label class="chk"><input type="checkbox" id="edCap" checked> Show captions</label></div>
     </div>
-    <button class="btn" id="edBtn" type="button">↻ Rebuild with these settings</button>
+    <button class="btn" id="edBtn" type="button">Rebuild with these settings</button>
   </div>
   <p class="sach">Free, no payment. One video at a time, 2–5 minutes. Download it right away — it is not stored forever.</p>
 </div>
@@ -227,9 +270,9 @@ details.card .note{margin-top:8px}
     <summary>Studio preview source (optional)</summary>
     <p class="note">Optional. The panel above makes the real AI-voice MP4. This is only for the Studio preview.</p>
     <div class="tabs" id="srcTabs">
-      <button class="on" data-src="url">🔗 Paste link</button>
-      <button data-src="tab">🖥️ Capture my tab</button>
-      <button data-src="shot">🖼️ Upload screenshot</button>
+      <button class="on" data-src="url">Paste link</button>
+      <button data-src="tab">Capture my tab</button>
+      <button data-src="shot">Upload screenshot</button>
     </div>
     <div id="src-url">
       <label>Website link</label>
@@ -278,7 +321,7 @@ details.card .note{margin-top:8px}
     </div>
     <label><input type="checkbox" id="capChk" checked style="width:auto"> Show captions</label>
     <label><input type="checkbox" id="sfxChk" checked style="width:auto"> Sound effects (whoosh, pop, click)</label>
-    <label><input type="checkbox" id="micChk" style="width:auto"> 🎙️ Record my own voice (mic permission needed)</label>
+    <label><input type="checkbox" id="micChk" style="width:auto"> Record my own voice (mic permission needed)</label>
     <button class="btn" id="makeBtn">Build script →</button>
     <p class="note">Preview has no AI voice. The real MP4 comes from the panel above.</p>
   </details>
@@ -286,7 +329,7 @@ details.card .note{margin-top:8px}
   <div class="card hidden" id="script">
     <h2>2 · Script — edit before rendering</h2>
     <div id="scenes"></div>
-    <button class="btn" id="renderBtn">▶ Render preview</button>
+    <button class="btn" id="renderBtn">Render preview</button>
     <button class="btn ghost" id="backBtn">Back</button>
     <canvas id="recCanvas" width="1280" height="720" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#0b0e17;margin-top:18px"></canvas>
     <div class="prog" style="margin-top:14px"><i id="recBar"></i></div>
@@ -339,7 +382,7 @@ details.card .note{margin-top:8px}
     <h2>Studio editor</h2>
     <p class="note">Edit preview scenes here. The real AI-voice MP4 comes from the panel above.</p>
     <div id="studioScenes"></div>
-    <button class="btn ghost" id="addSceneBtn">＋ Add scene</button>
+    <button class="btn ghost" id="addSceneBtn">Add scene</button>
     <div class="row">
       <div><label>Video size</label><select id="stAspect">
         <option value="16:9">16:9 — YouTube / website</option>
@@ -371,12 +414,13 @@ details.card .note{margin-top:8px}
   <div class="card" id="team">
     <h2>Team</h2>
     <p class="note">Honest script, real site, clean text.</p>
-    <div class="demo"><div class="meta"><strong>✍️ Script</strong><p>Writes only what your page says.</p></div><span class="tag">Scene script</span></div>
-    <div class="demo"><div class="meta"><strong>🎨 Design</strong><p>Site scene, cards, colours, format.</p></div><span class="tag">Look</span></div>
-    <div class="demo"><div class="meta"><strong>🎙️ Voice</strong><p>Hindi/English voice, music, effects.</p></div><span class="tag">Narration</span></div>
-    <div class="demo"><div class="meta"><strong>🔍 Quality</strong><p>Real site shown, text clean, spelling checked.</p></div><span class="tag">Gate</span></div>
-    <div class="demo"><div class="meta"><strong>🧭 Leader</strong><p>Puts it all together.</p></div><span class="tag ok">Final call</span></div>
+    <div class="demo"><div class="meta"><strong>Script</strong><p>Writes only what your page says.</p></div><span class="tag">Scene script</span></div>
+    <div class="demo"><div class="meta"><strong>Design</strong><p>Site scene, cards, colours, format.</p></div><span class="tag">Look</span></div>
+    <div class="demo"><div class="meta"><strong>Voice</strong><p>Hindi/English voice, music, effects.</p></div><span class="tag">Narration</span></div>
+    <div class="demo"><div class="meta"><strong>Quality</strong><p>Real site shown, text clean, spelling checked.</p></div><span class="tag">Gate</span></div>
+    <div class="demo"><div class="meta"><strong>Leader</strong><p>Puts it all together.</p></div><span class="tag ok">Final call</span></div>
   </div>
+  <footer style="padding:8px 0 4px"><p class="credit-line">Design polish inspired by <a href="https://github.com/heydamir/unslop" rel="noopener">unslop</a> by Damir Sokolovsky</p></footer>
 </main>
 </div>
 
@@ -760,7 +804,7 @@ $('#renderBtn').onclick=async()=>{
   a.download='demobanao-video.'+ext;a.classList.remove('hidden');
   a.textContent='Download video ('+ext.toUpperCase()+', '+(blob.size/1e6).toFixed(1)+' MB)';
   status.textContent='Preview ready'+(wantMic?' with your voice':'')+'. The AI-voice MP4 comes from the panel above.';
-  btn.disabled=false;btn.textContent='▶ Render again';
+  btn.disabled=false;btn.textContent='Render again';
 };
 </script>
 
@@ -948,7 +992,7 @@ $('#renderBtn').onclick=async()=>{
   function stopPreview(){
     previewNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
     previewNodes=[]; clearTimeout(previewTimer);
-    var b=$("edPreview"); if(b) b.textContent="🔊 Preview";
+    var b=$("edPreview"); if(b) b.textContent="Preview";
   }
   function playPreview(){
     var style=$("edMusic").value, b=$("edPreview");
@@ -996,7 +1040,7 @@ $('#renderBtn').onclick=async()=>{
         }
       }
     });
-    b.textContent="⏹ Stop";
+    b.textContent="Stop";
     previewTimer=setTimeout(stopPreview, spec.c.length*spec.d*1000+300);
   }
   var prevBtn=$("edPreview");
