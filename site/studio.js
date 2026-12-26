@@ -8,7 +8,13 @@
   var genBar = $("srvBar");
   var genProg = $("srvProg");
 
+  var studioWrap = $("editor");
   var studioEl = $("srvStudio");
+  var backBtn = $("stBack");
+  var inlineResult = $("srvResult");
+  var inlineVid = $("srvVideo");
+  var inlineDl = $("srvDl");
+  var openEditBtn = $("srvOpenEdit");
   var studioHost = $("stHost");
   var dlBtn = $("stDl");
   var rebuildBtn = $("stRebuild");
@@ -313,6 +319,36 @@
       );
     }
   }
+
+  function openEditor() {
+    if (!studioWrap || !lastUrl) return;
+    if (inlineVid && !inlineVid.paused) inlineVid.pause();
+    var syncTimePos = inlineVid ? inlineVid.currentTime || 0 : 0;
+    studioWrap.classList.add("is-open");
+    document.body.classList.add("db-editor-open");
+    if (vid && syncTimePos > 0 && Number.isFinite(vid.duration) && syncTimePos < vid.duration) {
+      vid.currentTime = syncTimePos;
+    }
+    syncPlayState();
+    syncTime();
+    syncStudioUI();
+  }
+
+  function closeEditor() {
+    if (!studioWrap) return;
+    stopPreview();
+    if (vid && !vid.paused) vid.pause();
+    studioWrap.classList.remove("is-open");
+    document.body.classList.remove("db-editor-open");
+  }
+
+  if (openEditBtn) openEditBtn.addEventListener("click", openEditor);
+  if (backBtn) backBtn.addEventListener("click", closeEditor);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && studioWrap && studioWrap.classList.contains("is-open")) {
+      closeEditor();
+    }
+  });
 
   // ---- Playback bar ----
   function syncPlayState() {
@@ -809,6 +845,16 @@
       lastUrl = rawUrl.trim();
       renderedState = snapshot;
 
+      if (inlineVid) {
+        inlineVid.src = playUrl;
+      }
+      if (inlineDl) {
+        inlineDl.href = dlUrl;
+      }
+      if (inlineResult) {
+        inlineResult.classList.add("is-show");
+      }
+
       vid.src = playUrl;
       viewportEl.classList.add("has-video");
       if (dlBtn) {
@@ -816,11 +862,11 @@
         dlBtn.classList.remove("is-disabled");
       }
       setBusyProgress(100, "Video ready");
-      sayGen("Your video is ready Edit it below or download MP4");
+      sayGen("Your video is ready Play it below or open Edit this video");
       sayStudio("Your video is ready Download it now because it is not stored forever");
 
-      if (!isRebuild) {
-        studioEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!isRebuild && inlineResult) {
+        inlineResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       syncPlayState();
       syncTime();
