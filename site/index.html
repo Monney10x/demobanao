@@ -172,7 +172,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </div>
   <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
   <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
-  <div class="prog" id="srvProg"><i id="srvBar"></i></div>
+  <div class="db-gen-prog" id="srvProg" aria-live="polite">
+    <div class="db-gp-head">
+      <span class="db-gp-label" id="srvProgLabel">Queued for processing</span>
+      <span class="db-gp-meta"><span class="db-gp-time" id="srvProgTime">0:00</span><span class="db-gp-pct" id="srvPct">0%</span></span>
+    </div>
+    <div class="db-gp-track"><i id="srvBar"></i></div>
+    <ol class="db-gp-steps" id="srvSteps">
+      <li data-step="0"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Queued for processing</span></li>
+      <li data-step="1"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">AI is analyzing your site and writing the script</span></li>
+      <li data-step="2"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Script ready</span></li>
+      <li data-step="3"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Generating narration audio</span></li>
+      <li data-step="4"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Recording scenes</span></li>
+      <li data-step="5"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Combining into final video</span></li>
+    </ol>
+  </div>
   <p class="status" id="srvStatus"></p>
   <div class="srv-result" id="srvResult">
     <video id="srvVideo" controls playsinline></video>
@@ -744,8 +758,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
                 </div>
                 <div class="db-stage-caption" id="stCaption">Your narrated caption preview</div>
                 <div class="db-stage-busy" id="stBusy" aria-live="polite">
-                  <div class="db-busy-bar"><i id="stBusyBar"></i></div>
-                  <div class="db-busy-msg" id="stBusyMsg">Making your video</div>
+                  <div class="db-gen-prog is-compact is-show" id="stBusyCard">
+                    <div class="db-gp-head">
+                      <span class="db-gp-label" id="stBusyMsg">Queued for processing</span>
+                      <span class="db-gp-meta"><span class="db-gp-time" id="stBusyTime">0:00</span><span class="db-gp-pct" id="stBusyPct">0%</span></span>
+                    </div>
+                    <div class="db-gp-track"><i id="stBusyBar"></i></div>
+                    <ol class="db-gp-steps" id="stBusySteps">
+                      <li data-step="0"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Queued for processing</span></li>
+                      <li data-step="1"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">AI is analyzing your site and writing the script</span></li>
+                      <li data-step="2"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Script ready</span></li>
+                      <li data-step="3"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Generating narration audio</span></li>
+                      <li data-step="4"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Recording scenes</span></li>
+                      <li data-step="5"><span class="db-gp-dot" aria-hidden="true"></span><span class="db-gp-txt">Combining into final video</span></li>
+                    </ol>
+                  </div>
                 </div>
               </div>
             </div>
