@@ -158,20 +158,42 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div class="srv" id="video-banao">
   <h2>Paste a link, get a video</h2>
   <p class="srvsub">Your real website with AI voice and effects, made right here for free</p>
-  <label for="srvUrl">Website link</label>
-  <input type="url" id="srvUrl" placeholder="https://your-website.com" autocomplete="off">
-  <div class="row">
-    <div><label for="srvLang">Voice language</label>
-      <select id="srvLang"><option value="hi" selected>Hindi</option><option value="en">English</option></select></div>
-    <div><label for="srvAspect">Video size</label>
-      <select id="srvAspect"><option value="16:9" selected>16:9 YouTube</option><option value="9:16">9:16 Reels and Shorts</option><option value="1:1">1:1 Square</option></select></div>
-    <div><label for="srvMusic">Background music</label>
-      <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
-    <div><label for="srvLength">Video length</label>
-      <select id="srvLength"><option value="15">15 second</option><option value="30">30 second</option><option value="60" selected>60 second</option></select></div>
+  <div class="srv-form-wrap" id="srvFormWrap">
+    <label for="srvUrl">Website link</label>
+    <input type="url" id="srvUrl" placeholder="https://your-website.com" autocomplete="off">
+    <div class="row">
+      <div><label for="srvLang">Voice language</label>
+        <select id="srvLang"><option value="hi" selected>Hindi</option><option value="en">English</option></select></div>
+      <div><label for="srvAspect">Video size</label>
+        <select id="srvAspect"><option value="16:9" selected>16:9 YouTube</option><option value="9:16">9:16 Reels and Shorts</option><option value="1:1">1:1 Square</option></select></div>
+      <div><label for="srvMusic">Background music</label>
+        <select id="srvMusic"><option value="subtle" selected>Light</option><option value="calm">Calm</option><option value="upbeat">Fast</option><option value="cinematic">Cinematic</option><option value="happy">Happy</option><option value="none">Mute / No music</option></select></div>
+      <div><label for="srvLength">Video length</label>
+        <select id="srvLength"><option value="15">15 second</option><option value="30">30 second</option><option value="60" selected>60 second</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
+    <button class="btn" id="srvBtn" type="button" disabled>Write &amp; review script</button>
   </div>
-  <label class="chk"><input type="checkbox" id="srvCap" checked> Show captions</label>
-  <button class="btn" id="srvBtn" type="button" disabled>Make my video free</button>
+  <div class="srv-script" id="srvScriptReview" aria-live="polite">
+    <div class="srv-sc-head">
+      <div class="srv-sc-title-row">
+        <h3>Review your script</h3>
+        <span class="srv-sc-badge" id="srvScriptReady">Script ready</span>
+      </div>
+      <div class="srv-sc-stats">
+        <span id="srvScriptMeta">0 scenes · 0 words · ~0s</span>
+        <span class="srv-sc-target" id="srvScriptTarget">Target 60s</span>
+      </div>
+    </div>
+    <p class="srv-sc-hint">Edit any scene line below before generating your video. Word count and estimated time update live.</p>
+    <div class="srv-sc-list" id="srvScriptList"></div>
+    <p class="srv-sc-warn" id="srvScriptWarn"></p>
+    <div class="srv-sc-actions">
+      <button class="btn" id="srvGenFromScript" type="button">Generate Video</button>
+      <button class="btn ghost" id="srvScriptRetry" type="button">Rewrite script</button>
+      <button class="btn ghost" id="srvScriptBack" type="button">Back</button>
+    </div>
+  </div>
   <div class="db-gen-prog" id="srvProg" aria-live="polite">
     <div class="db-gp-head">
       <span class="db-gp-label" id="srvProgLabel">Queued for processing</span>

@@ -11,6 +11,15 @@
   var genProgTime = $("srvProgTime");
   var genPct = $("srvPct");
   var genSteps = $("srvSteps");
+  var formWrap = $("srvFormWrap");
+  var scriptReviewEl = $("srvScriptReview");
+  var scriptMetaEl = $("srvScriptMeta");
+  var scriptTargetEl = $("srvScriptTarget");
+  var scriptListEl = $("srvScriptList");
+  var scriptWarnEl = $("srvScriptWarn");
+  var genFromScriptBtn = $("srvGenFromScript");
+  var scriptRetryBtn = $("srvScriptRetry");
+  var scriptBackBtn = $("srvScriptBack");
   var inlineResult = $("srvResult");
   var inlineVid = $("srvVideo");
   var inlineDl = $("srvDl");
@@ -110,6 +119,7 @@
   var layersList = $("stLayersList");
 
   var BG_STYLES = {
+    auto: { css: "radial-gradient(900px 600px at 85% -10%,#1d2745 0%,#0b0e17 55%)", txt: "#eef1f8", label: "Auto" },
     raat: { css: "radial-gradient(900px 600px at 85% -10%,#1d2745 0%,#0b0e17 55%)", txt: "#eef1f8", label: "Night" },
     baingani: { css: "linear-gradient(140deg,#34105e 0%,#140726 60%,#20083d 100%)", txt: "#f5efff", label: "Purple" },
     neela: { css: "linear-gradient(160deg,#07306b 0%,#04101f 68%)", txt: "#eaf4ff", label: "Blue" },
@@ -207,7 +217,7 @@
       captions: $("srvCap") ? $("srvCap").checked : true,
       length: $("srvLength") ? normalizeLength($("srvLength").value) : 60,
       captionText: "Your narrated caption preview",
-      bg: "raat",
+      bg: "auto",
       bgMesh: "",
       bgImageUrl: "",
       bgMode: "wallpaper",
@@ -2151,16 +2161,22 @@
     if (!el) return;
     el.addEventListener("change", function () {
       if (lastUrl) return;
-      if (id === "srvLang") state.lang = el.value;
+      if (id === "srvLang") {
+        state.lang = el.value;
+        if (scriptPacketState && scriptPacketState.lang !== state.lang) clearScriptPacket();
+      }
       if (id === "srvAspect") state.aspect = el.value;
       if (id === "srvMusic") state.music = el.value;
       if (id === "srvCap") state.captions = el.checked;
-      if (id === "srvLength") state.length = normalizeLength(el.value);
+      if (id === "srvLength") {
+        state.length = normalizeLength(el.value);
+        if (scriptPacketState && scriptPacketState.length !== state.length) clearScriptPacket();
+      }
       syncAll();
     });
   });
 
-  // ---- Gradio Queue API (fn_index 2, 11 fields) ----
+  // ---- Gradio Queue API (fn_index 3: script, fn_index 4: render w/ 12 fields) ----
   function checkUrl(raw) {
     var u;
     try { u = new URL(raw.trim()); } catch { return "That link looks wrong, paste the full link with https://"; }
@@ -2183,13 +2199,14 @@
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  async function joinQueue(data, session) { var lastErr = null;
+  async function joinQueue(data, session, fnIndex) { var lastErr = null;
+    var activeFn = typeof fnIndex === "number" ? fnIndex : 2;
     for (var i = 0; i < 8; i++) {
       try {
         var res = await fetch(SERVER + "/gradio_api/queue/join", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: data, fn_index: 2, session_hash: session })
+          body: JSON.stringify({ data: data, fn_index: activeFn, session_hash: session })
         });
         if (res.ok) {
           var j = await res.json().catch(function () { return {}; }); if (!j || typeof j !== "object") j = {};
@@ -2266,6 +2283,330 @@
     throw new Error("Connection to the server broke. Try again.");
   }
 
+  // ---- Script Review State & Helpers ----
+  var scriptPacketState = null;
+
+  function countWords(text) {
+    var trimmed = String(text || "").trim();
+    if (!trimmed) return 0;
+    return trimmed.split(/\s+/).filter(Boolean).length;
+  }
+
+  function estimateSeconds(words, lang) {
+    if (!words) return 0;
+    var wps = lang === "hi" ? 2.15 : 2.4;
+    var sec = words / wps;
+    return sec < 10 ? Math.max(0.5, Math.round(sec * 10) / 10) : Math.round(sec);
+  }
+
+  function formatEstSec(sec) {
+    if (!sec) return "0s";
+    return (Number.isInteger(sec) ? String(sec) : sec.toFixed(1).replace(/\.0$/, "")) + "s";
+  }
+
+  function deepClone(obj) {
+    try { return JSON.parse(JSON.stringify(obj)); } catch { return obj; }
+  }
+
+  function detectTextKey(item) {
+    var keys = ["text", "line", "narration", "voiceover", "script", "caption", "content", "say", "vo"];
+    for (var i = 0; i < keys.length; i++) {
+      if (typeof item[keys[i]] === "string") return keys[i];
+    }
+    return "text";
+  }
+
+  function detectTitle(item) {
+    var keys = ["title", "name", "section", "heading", "label", "role", "topic", "target"];
+    for (var i = 0; i < keys.length; i++) {
+      if (typeof item[keys[i]] === "string" && item[keys[i]].trim()) return item[keys[i]].trim();
+    }
+    return "";
+  }
+
+  function parseScriptPacket(outData, meta) {
+    if (!Array.isArray(outData) || !outData.length) {
+      throw new Error("Server did not return a script. Please try again.");
+    }
+    var raw = outData[0];
+    if (raw === null || raw === undefined || raw === "") {
+      for (var k = 0; k < outData.length; k++) {
+        if (outData[k] !== null && outData[k] !== undefined && outData[k] !== "") {
+          raw = outData[k];
+          break;
+        }
+      }
+    }
+    if (raw === null || raw === undefined || raw === "") {
+      throw new Error("Script response was empty. Please try again.");
+    }
+
+    var wasString = false;
+    var parsed = raw;
+    if (typeof raw === "string") {
+      var trimmed = raw.trim();
+      try {
+        parsed = JSON.parse(trimmed);
+        wasString = true;
+      } catch {
+        // Plain text fallback wrapped cleanly as scenes split by blank lines
+        var chunks = trimmed.split(/\n{2,}/).map(function (c) { return c.trim(); }).filter(Boolean);
+        if (!chunks.length) throw new Error("Script response was empty. Please try again.");
+        return {
+          wasString: true,
+          plainTextFallback: true,
+          packet: trimmed,
+          scenesKey: null,
+          scenes: chunks.map(function (t, idx) {
+            return { index: idx, title: "", textKey: null, text: t, isString: true };
+          }),
+          url: meta.url,
+          lang: meta.lang,
+          length: meta.length
+        };
+      }
+    }
+
+    var scenesKey = null;
+    var rawScenes = null;
+    if (Array.isArray(parsed)) {
+      rawScenes = parsed;
+    } else if (parsed && typeof parsed === "object") {
+      var preferred = ["scenes", "script", "segments", "lines", "items", "slides"];
+      for (var p = 0; p < preferred.length; p++) {
+        if (Array.isArray(parsed[preferred[p]])) {
+          scenesKey = preferred[p];
+          rawScenes = parsed[preferred[p]];
+          break;
+        }
+      }
+      if (!rawScenes) {
+        var objKeys = Object.keys(parsed);
+        for (var j = 0; j < objKeys.length; j++) {
+          var v = parsed[objKeys[j]];
+          if (Array.isArray(v) && v.length && (typeof v[0] === "object" || typeof v[0] === "string")) {
+            scenesKey = objKeys[j];
+            rawScenes = v;
+            break;
+          }
+        }
+      }
+      if (!rawScenes) {
+        var singleKey = detectTextKey(parsed);
+        if (typeof parsed[singleKey] === "string") {
+          return {
+            wasString: wasString,
+            singleObjectKey: singleKey,
+            packet: deepClone(parsed),
+            scenesKey: null,
+            scenes: [{ index: 0, title: detectTitle(parsed), textKey: singleKey, text: parsed[singleKey], isString: false }],
+            url: meta.url,
+            lang: meta.lang,
+            length: meta.length
+          };
+        }
+      }
+    }
+
+    if (!Array.isArray(rawScenes) || !rawScenes.length) {
+      throw new Error("Could not read scenes from script response. Please try again.");
+    }
+
+    var scenes = rawScenes.map(function (item, idx) {
+      if (typeof item === "string") {
+        return { index: idx, title: "", textKey: null, text: item, isString: true };
+      }
+      var safeObj = item && typeof item === "object" ? item : {};
+      var textKey = detectTextKey(safeObj);
+      return {
+        index: idx,
+        title: detectTitle(safeObj),
+        textKey: textKey,
+        text: String(safeObj[textKey] || ""),
+        isString: false
+      };
+    });
+
+    return {
+      wasString: wasString,
+      plainTextFallback: false,
+      singleObjectKey: null,
+      packet: deepClone(parsed),
+      scenesKey: scenesKey,
+      scenes: scenes,
+      url: meta.url,
+      lang: meta.lang,
+      length: meta.length
+    };
+  }
+
+  function buildEditedScriptPacket() {
+    if (!scriptPacketState) return null;
+    if (scriptPacketState.plainTextFallback) {
+      var joined = scriptPacketState.scenes.map(function (s) { return s.text.trim(); }).filter(Boolean).join("\n\n");
+      return joined;
+    }
+    var cloned = deepClone(scriptPacketState.packet);
+    if (scriptPacketState.singleObjectKey) {
+      cloned[scriptPacketState.singleObjectKey] = scriptPacketState.scenes[0] ? scriptPacketState.scenes[0].text.trim() : "";
+      return scriptPacketState.wasString ? JSON.stringify(cloned) : cloned;
+    }
+    var targetArr = scriptPacketState.scenesKey ? cloned[scriptPacketState.scenesKey] : cloned;
+    if (Array.isArray(targetArr)) {
+      scriptPacketState.scenes.forEach(function (sc, idx) {
+        if (idx >= targetArr.length) return;
+        var clean = String(sc.text || "").trim();
+        if (sc.isString || typeof targetArr[idx] === "string") {
+          targetArr[idx] = clean;
+        } else if (targetArr[idx] && typeof targetArr[idx] === "object") {
+          targetArr[idx][sc.textKey || "text"] = clean;
+        }
+      });
+    }
+    return scriptPacketState.wasString ? JSON.stringify(cloned) : cloned;
+  }
+
+  function clearScriptPacket() {
+    scriptPacketState = null;
+    if (scriptReviewEl) scriptReviewEl.classList.remove("is-show");
+    if (formWrap) formWrap.classList.remove("is-hidden");
+    if (scriptListEl) scriptListEl.innerHTML = "";
+    if (scriptWarnEl) {
+      scriptWarnEl.textContent = "";
+      scriptWarnEl.classList.remove("is-show");
+    }
+  }
+
+  function autoResizeTextarea(ta) {
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(70, Math.min(240, ta.scrollHeight + 2)) + "px";
+  }
+
+  function updateScriptSummary() {
+    if (!scriptPacketState) return;
+    var totalWords = 0;
+    var totalSec = 0;
+    scriptPacketState.scenes.forEach(function (sc) {
+      var w = countWords(sc.text);
+      totalWords += w;
+      totalSec += estimateSeconds(w, scriptPacketState.lang);
+    });
+    var roundedTotal = totalSec < 10 ? Math.round(totalSec * 10) / 10 : Math.round(totalSec);
+    if (scriptMetaEl) {
+      scriptMetaEl.textContent =
+        scriptPacketState.scenes.length + " scenes · " +
+        totalWords + " words · ~" + formatEstSec(roundedTotal);
+    }
+    if (scriptTargetEl) {
+      scriptTargetEl.textContent =
+        "Target " + scriptPacketState.length + "s · " + (scriptPacketState.lang === "hi" ? "Hindi" : "English");
+    }
+    if (scriptWarnEl) {
+      var diff = roundedTotal - scriptPacketState.length;
+      if (totalWords === 0) {
+        scriptWarnEl.textContent = "Add at least one scene line before generating the video.";
+        scriptWarnEl.classList.add("is-show");
+      } else if (diff > 10) {
+        scriptWarnEl.textContent = "This script is about ~" + formatEstSec(roundedTotal) + ", which is longer than your " + scriptPacketState.length + "s target. Consider shortening a few lines.";
+        scriptWarnEl.classList.add("is-show");
+      } else if (scriptPacketState.length >= 30 && roundedTotal < scriptPacketState.length * 0.45) {
+        scriptWarnEl.textContent = "This script is quite short (~" + formatEstSec(roundedTotal) + ") for a " + scriptPacketState.length + "s video.";
+        scriptWarnEl.classList.add("is-show");
+      } else {
+        scriptWarnEl.textContent = "";
+        scriptWarnEl.classList.remove("is-show");
+      }
+    }
+    if (genFromScriptBtn && !busy) {
+      genFromScriptBtn.disabled = totalWords === 0;
+    }
+  }
+
+  function renderScriptReview() {
+    if (!scriptPacketState || !scriptListEl) return;
+    scriptListEl.innerHTML = "";
+    scriptPacketState.scenes.forEach(function (sc, idx) {
+      var card = document.createElement("div");
+      card.className = "srv-sc-card" + (!sc.text.trim() ? " is-empty" : "");
+
+      var head = document.createElement("div");
+      head.className = "srv-sc-card-head";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "srv-sc-card-title";
+      var num = document.createElement("span");
+      num.className = "srv-sc-num";
+      num.textContent = "Scene " + (idx + 1);
+      titleWrap.appendChild(num);
+      if (sc.title) {
+        var nameEl = document.createElement("span");
+        nameEl.className = "srv-sc-name";
+        nameEl.textContent = sc.title;
+        titleWrap.appendChild(nameEl);
+      }
+
+      var metaEl = document.createElement("span");
+      metaEl.className = "srv-sc-meta";
+      var w = countWords(sc.text);
+      metaEl.textContent = w + " words · ~" + formatEstSec(estimateSeconds(w, scriptPacketState.lang));
+
+      head.appendChild(titleWrap);
+      head.appendChild(metaEl);
+
+      var ta = document.createElement("textarea");
+      ta.className = "srv-sc-input";
+      ta.value = sc.text;
+      ta.setAttribute("aria-label", "Scene " + (idx + 1) + " narration line");
+      ta.placeholder = "Write narration line for Scene " + (idx + 1);
+
+      ta.addEventListener("input", function () {
+        sc.text = ta.value;
+        var nw = countWords(sc.text);
+        metaEl.textContent = nw + " words · ~" + formatEstSec(estimateSeconds(nw, scriptPacketState.lang));
+        card.classList.toggle("is-empty", !sc.text.trim());
+        autoResizeTextarea(ta);
+        updateScriptSummary();
+      });
+
+      card.appendChild(head);
+      card.appendChild(ta);
+      scriptListEl.appendChild(card);
+      autoResizeTextarea(ta);
+    });
+    updateScriptSummary();
+    if (formWrap) formWrap.classList.add("is-hidden");
+    if (scriptReviewEl) {
+      scriptReviewEl.classList.add("is-show");
+      scriptReviewEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function setReviewControlsDisabled(disabled) {
+    if (genFromScriptBtn) genFromScriptBtn.disabled = disabled;
+    if (scriptRetryBtn) scriptRetryBtn.disabled = disabled;
+    if (scriptBackBtn) scriptBackBtn.disabled = disabled;
+    if (scriptListEl) {
+      var tas = scriptListEl.querySelectorAll("textarea");
+      for (var i = 0; i < tas.length; i++) tas[i].disabled = disabled;
+    }
+  }
+
+  function startBusyTimer() {
+    t0 = Date.now();
+    updateBusyTime();
+    clearInterval(timer);
+    timer = setInterval(function () {
+      updateBusyTime();
+      if (genStatus && genStatus.textContent.indexOf("time") >= 0) {
+        genStatus.textContent = genStatus.textContent.replace(/time [0-9:]+/, "time " + elapsed());
+      }
+      if (noteEl && noteEl.textContent.indexOf("time") >= 0) {
+        noteEl.textContent = noteEl.textContent.replace(/time [0-9:]+/, "time " + elapsed());
+      }
+    }, 1000);
+  }
+
   function buildPayloadData(isRebuild) {
     if (!isRebuild && urlInput) {
       state.lang = $("srvLang") ? $("srvLang").value : state.lang;
@@ -2289,6 +2630,62 @@
     ];
   }
 
+  async function runScriptStep() {
+    if (busy) return;
+    var rawUrl = urlInput ? urlInput.value : "";
+    var bad = checkUrl(rawUrl || "");
+    if (bad) {
+      sayGen(bad, true);
+      if (urlInput) urlInput.focus();
+      return;
+    }
+
+    var cleanUrl = rawUrl.trim();
+    var lang = $("srvLang") ? ($("srvLang").value === "en" ? "en" : "hi") : (state.lang === "en" ? "en" : "hi");
+    var length = $("srvLength") ? normalizeLength($("srvLength").value) : normalizeLength(state.length);
+    state.lang = lang;
+    state.length = length;
+
+    busy = true;
+    if (genBtn) genBtn.disabled = true;
+    setReviewControlsDisabled(true);
+    if (inlineResult) inlineResult.classList.remove("is-show");
+    serverStepSeen = false;
+    currentStepIdx = 0;
+    currentPct = 0;
+    if (genProg) genProg.classList.add("is-show");
+    setBusyProgress(0, PROGRESS_STEPS[0], 0);
+    startBusyTimer();
+
+    var startMsg = "Queued for processing · time 0:00";
+    sayGen(startMsg);
+
+    try {
+      var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      // fn_index 3: 3 fields [link, lang ('hi' | 'en'), length (15 | 30 | 60)]
+      await joinQueue([cleanUrl, lang, length], session, 3);
+      if (!serverStepSeen) setBusyProgress(Math.max(currentPct, 4), PROGRESS_STEPS[0], 0);
+
+      var out = await watchQueue(session);
+      scriptPacketState = parseScriptPacket(out, { url: cleanUrl, lang: lang, length: length });
+
+      setBusyProgress(100, "Script ready", 2);
+      if (genProg) genProg.classList.remove("is-show");
+      sayGen("Script ready — review or edit each scene below, then click Generate Video");
+      renderScriptReview();
+    } catch (e) {
+      var msg = (e && e.message) || "Could not generate script. Try again.";
+      setBusyProgress(currentPct, msg, currentStepIdx, { isError: true });
+      sayGen(msg, true);
+    } finally {
+      clearInterval(timer);
+      busy = false;
+      setReviewControlsDisabled(false);
+      syncGenBtn();
+      if (scriptPacketState) updateScriptSummary();
+    }
+  }
+
   async function runRender(isRebuild) {
     if (busy) return;
     var rawUrl = isRebuild ? lastUrl : (urlInput ? urlInput.value : "");
@@ -2300,33 +2697,36 @@
       return;
     }
 
+    var editedPacket = buildEditedScriptPacket();
+    if (!isRebuild && !editedPacket) {
+      sayGen("Generate and review your script first.", true);
+      return;
+    }
+    if (!isRebuild && scriptPacketState) {
+      var anyWords = scriptPacketState.scenes.some(function (sc) { return countWords(sc.text) > 0; });
+      if (!anyWords) {
+        sayGen("Add at least one narration line before generating the video.", true);
+        return;
+      }
+    }
+
     busy = true;
     stopPreview();
     if (genBtn) genBtn.disabled = true;
+    setReviewControlsDisabled(true);
     if (rebuildBtn) {
       rebuildBtn.disabled = true;
       rebuildBtn.classList.remove("is-dirty");
     }
     serverStepSeen = false;
-    currentStepIdx = 0;
+    currentStepIdx = editedPacket ? 3 : 0;
     currentPct = 0;
     if (genProg) genProg.classList.add("is-show");
     busyOverlay.classList.add("is-show");
-    setBusyProgress(0, PROGRESS_STEPS[0], 0);
+    setBusyProgress(0, editedPacket ? PROGRESS_STEPS[3] : PROGRESS_STEPS[0], currentStepIdx);
+    startBusyTimer();
 
-    t0 = Date.now();
-    updateBusyTime();
-    timer = setInterval(function () {
-      updateBusyTime();
-      if (genStatus && genStatus.textContent.indexOf("time") >= 0) {
-        genStatus.textContent = genStatus.textContent.replace(/time [0-9:]+/, "time " + elapsed());
-      }
-      if (noteEl && noteEl.textContent.indexOf("time") >= 0) {
-        noteEl.textContent = noteEl.textContent.replace(/time [0-9:]+/, "time " + elapsed());
-      }
-    }, 1000);
-
-    var startMsg = "Queued for processing · time 0:00";
+    var startMsg = (editedPacket ? PROGRESS_STEPS[3] : PROGRESS_STEPS[0]) + " · time 0:00";
     sayGen(startMsg);
     sayStudio(startMsg);
 
@@ -2335,21 +2735,26 @@
       if (!isRebuild) {
         tryLoadSavedState(rawUrl.trim());
       }
-      var data = buildPayloadData(isRebuild);
+      var data11 = buildPayloadData(isRebuild);
       var snapshot = cloneState(state);
 
-      await joinQueue(data, session);
-      if (!serverStepSeen) setBusyProgress(Math.max(currentPct, 4), PROGRESS_STEPS[0], 0);
+      // fn_index 4: 12 fields (old 11 + edited script packet)
+      // Fallback to fn_index 2 (11 fields) only on direct /editor rebuild without a script packet
+      var useFn = editedPacket !== null && editedPacket !== undefined ? 4 : 2;
+      var payload = useFn === 4 ? data11.concat([editedPacket]) : data11;
+
+      await joinQueue(payload, session, useFn);
+      if (!serverStepSeen && useFn === 2) setBusyProgress(Math.max(currentPct, 4), PROGRESS_STEPS[0], 0);
 
       var out;
       try {
         out = await watchQueue(session);
       } catch (e2) {
-        if (!e2.legacyRetry) throw e2;
+        if (!e2.legacyRetry || useFn === 4) throw e2;
         var legacyMsg = "Rebuilding with basic settings · time " + elapsed();
         sayGen(legacyMsg); sayStudio(legacyMsg);
         session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        await joinQueue(data.slice(0, 5), session);
+        await joinQueue(data11.slice(0, 5), session, 2);
         out = await watchQueue(session);
       }
 
@@ -2389,15 +2794,30 @@
       clearInterval(timer);
       busy = false;
       busyOverlay.classList.remove("is-show");
+      setReviewControlsDisabled(false);
       syncGenBtn();
+      if (scriptPacketState) updateScriptSummary();
       syncAll();
     }
   }
 
-  if (genBtn) genBtn.addEventListener("click", function () { runRender(false); });
+  if (genBtn) genBtn.addEventListener("click", runScriptStep);
+  if (scriptRetryBtn) scriptRetryBtn.addEventListener("click", runScriptStep);
+  if (genFromScriptBtn) genFromScriptBtn.addEventListener("click", function () { runRender(false); });
+  if (scriptBackBtn) {
+    scriptBackBtn.addEventListener("click", function () {
+      if (busy) return;
+      if (scriptReviewEl) scriptReviewEl.classList.remove("is-show");
+      if (formWrap) formWrap.classList.remove("is-hidden");
+      sayGen("");
+    });
+  }
   if (rebuildBtn) rebuildBtn.addEventListener("click", function () { runRender(true); });
   if (urlInput) {
     urlInput.addEventListener("input", function () {
+      if (scriptPacketState && urlInput.value.trim() !== scriptPacketState.url) {
+        clearScriptPacket();
+      }
       syncGenBtn();
       syncStudioUI();
     });

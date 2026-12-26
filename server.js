@@ -49,7 +49,7 @@ function loadBrand() {
 const ALLOWED_LANGS = new Set(["hi", "en"]);
 const ALLOWED_ASPECTS = new Set(["16:9", "9:16", "1:1"]);
 const ALLOWED_MUSIC = new Set(["none", "subtle", "calm", "upbeat", "cinematic", "happy"]);
-const ALLOWED_BG = new Set(["raat", "baingani", "neela", "hara", "sunset", "safed"]);
+const ALLOWED_BG = new Set(["auto", "raat", "baingani", "neela", "hara", "sunset", "safed"]);
 const ALLOWED_FONTS = new Set(["modern", "serif", "mono", "bolditalic"]);
 const ALLOWED_TEXT_COLORS = new Set([
   "default",
@@ -545,9 +545,60 @@ app.post("/gradio_api/queue/join", async (req, res) => {
     return res.json({ event_id: eventId });
   }
 
-  // fn_index 1 (10 fields) or fn_index 2 (11 fields with length 15/30/60)
-  if ((fn_index !== 1 && fn_index !== 2) || !Array.isArray(data) || data.length < 5) {
+  // fn_index 3: generate script (3 fields: [url, lang, length])
+  if (fn_index === 3) {
+    if (!Array.isArray(data) || data.length < 3) {
+      return res.status(400).json({ error: "Invalid script request payload" });
+    }
+    let scriptUrl;
+    try {
+      scriptUrl = await validatePublicUrl(data[0]);
+    } catch (err) {
+      return res.status(400).json({ error: err instanceof Error ? err.message : "Invalid website link" });
+    }
+    const scriptLenNum = Number(data[2]);
+    const scriptForward = [
+      scriptUrl,
+      ALLOWED_LANGS.has(data[1]) ? data[1] : "hi",
+      ALLOWED_LENGTHS.has(scriptLenNum) ? scriptLenNum : 60,
+    ];
+    try {
+      const upstreamRes = await fetch(`${UPSTREAM_SERVER}/gradio_api/queue/join`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: scriptForward,
+          fn_index: 3,
+          session_hash,
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+      const text = await upstreamRes.text();
+      if (!upstreamRes.ok) {
+        return res.status(502).json({
+          error: `Upstream video server returned ${upstreamRes.status}`,
+        });
+      }
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        return res.status(502).json({ error: "Upstream video server returned invalid JSON" });
+      }
+      return res.json(json);
+    } catch {
+      return res.status(503).json({
+        error: "Video rendering server is currently unreachable or waking up. Please try again in a moment.",
+      });
+    }
+  }
+
+  // fn_index 1 (10 fields), fn_index 2 (11 fields), or fn_index 4 (12 fields w/ edited script packet)
+  if ((fn_index !== 1 && fn_index !== 2 && fn_index !== 4) || !Array.isArray(data) || data.length < 5) {
     return res.status(400).json({ error: "Invalid request payload" });
+  }
+  if (fn_index === 4 && data.length < 12) {
+    return res.status(400).json({ error: "Script packet is required for video generation" });
   }
 
   let validatedUrl;
@@ -566,20 +617,40 @@ app.post("/gradio_api/queue/join", async (req, res) => {
     ALLOWED_ASPECTS.has(data[2]) ? data[2] : "16:9",
     ALLOWED_MUSIC.has(data[3]) ? data[3] : "subtle",
     Boolean(data[4]),
-    ALLOWED_BG.has(data[5]) ? data[5] : "raat",
+    ALLOWED_BG.has(data[5]) ? data[5] : "auto",
     ALLOWED_FONTS.has(data[6]) ? data[6] : "modern",
     ALLOWED_TEXT_COLORS.has(data[7]) ? data[7] : "default",
     ALLOWED_TEXT_SIZES.has(data[8]) ? data[8] : "normal",
     ALLOWED_MOCKUPS.has(data[9]) ? data[9] : "browser",
   ];
 
-  // Match legacy 5-item fallback if sent, or include 11th length number for fn_index 2
+  // Validate script packet size for fn_index 4 (allow object, array, or string up to 250KB)
+  let scriptPacket;
+  if (fn_index === 4) {
+    scriptPacket = data[11];
+    const packetType = typeof scriptPacket;
+    if (scriptPacket === null || (packetType !== "string" && packetType !== "object")) {
+      return res.status(400).json({ error: "Invalid script packet format" });
+    }
+    try {
+      const serialized = packetType === "string" ? scriptPacket : JSON.stringify(scriptPacket);
+      if (!serialized || serialized.length > 250000) {
+        return res.status(400).json({ error: "Script packet size is invalid" });
+      }
+    } catch {
+      return res.status(400).json({ error: "Invalid script packet" });
+    }
+  }
+
+  // Match legacy 5-item fallback, 11-item fn_index 2, or 12-item fn_index 4 with script packet
   const forwardData =
-    data.length === 5
-      ? sanitizedData.slice(0, 5)
-      : fn_index === 2 || data.length >= 11
-        ? [...sanitizedData, safeLen]
-        : sanitizedData;
+    fn_index === 4
+      ? [...sanitizedData, safeLen, scriptPacket]
+      : data.length === 5
+        ? sanitizedData.slice(0, 5)
+        : fn_index === 2 || data.length >= 11
+          ? [...sanitizedData, safeLen]
+          : sanitizedData;
 
   try {
     const upstreamRes = await fetch(`${UPSTREAM_SERVER}/gradio_api/queue/join`, {
