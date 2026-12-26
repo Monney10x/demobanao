@@ -217,5 +217,4 @@ if __name__ == "__main__":
                        allow_methods=["*"], allow_headers=["*"])
     web = gr.mount_gradio_app(web, demo, path="/",
                               allowed_paths=[OUT_DIR])
-    uvicorn.run(web, host="0.0.0.0",
-                port=int(os.environ.get("PORT", "7860")))
+    uvicorn.run(web, host="0.0.0.0", port=7860)
