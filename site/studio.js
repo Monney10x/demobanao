@@ -366,35 +366,33 @@
     noteEl.className = "db-st-note" + (isErr ? " is-err" : "");
   }
 
-  var PROGRESS_STEPS = [
-    "Queued for processing",
-    "AI is analyzing your site and writing the script",
-    "Script ready",
-    "Recording scenes",
-    "Editing scenes",
-    "Generating narration audio",
-    "Combining into final video"
-  ];
-  var currentStepIdx = 0;
   var currentPct = 0;
-  var serverStepSeen = false;
+  var progressLog = [];
 
-  function matchProgressStep(desc) {
-    var s = String(desc || "").toLowerCase();
-    if (!s) return -1;
-    if (/script\s+(is\s+)?(ready|done|complete|generated|finished)|ready\s+script/.test(s)) return 2;
-    if (/combin|merg|final|ffmpeg|encod|mux|stitch|render|export|assembl/.test(s)) return 6;
-    if (/audio|voice|narrat|tts|speech|dub|sound/.test(s)) return 5;
-    if (/edit.*scene|scene.*edit|\bediting\b|\btrim|\bpolish|\bannotat|\beffect|\btransition/.test(s)) return 4;
-    if (/record|captur|playwright|screenshot|scroll|frame|scene/.test(s)) return 3;
-    if (/analyz|writing|write|crawl|scrape|fetch|reading|gemini|llm|\bai\b|script/.test(s)) return 1;
-    if (/queue|wait|pending|start|waking|sending|rank|prepar/.test(s)) return 0;
-    return -1;
+  function formatMMSS(totalSec) {
+    var sec = Math.max(0, Math.floor(Number(totalSec) || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? "0" + m : String(m)) + ":" + (s < 10 ? "0" + s : String(s));
   }
 
-  function parsePercentFromEntry(p, desc) {
+  function elapsed() {
+    var s = Math.floor((Date.now() - t0) / 1000);
+    return formatMMSS(s);
+  }
+
+  function updateBusyTime() {
+    var t = elapsed();
+    if (genProgTime) genProgTime.textContent = t;
+    if (busyTime) busyTime.textContent = t;
+  }
+
+  function parsePercentFromEntry(p, label) {
     if (p && typeof p.percent === "number" && Number.isFinite(p.percent)) {
       return Math.max(0, Math.min(100, p.percent));
+    }
+    if (p && typeof p.pct === "number" && Number.isFinite(p.pct)) {
+      return Math.max(0, Math.min(100, p.pct));
     }
     if (p && typeof p.progress === "number" && Number.isFinite(p.progress)) {
       if (p.progress > 1) return Math.max(0, Math.min(100, p.progress));
@@ -408,7 +406,7 @@
     if (p && typeof p.index === "number" && typeof p.length === "number" && p.length > 0) {
       return Math.max(0, Math.min(100, (p.index / p.length) * 100));
     }
-    var m = String(desc || "").match(/(\d{1,3}(?:\.\d+)?)\s*%/);
+    var m = String(label || "").match(/(\d{1,3}(?:\.\d+)?)\s*%/);
     if (m) {
       var n = Number(m[1]);
       if (Number.isFinite(n)) return Math.max(0, Math.min(100, n));
@@ -416,69 +414,144 @@
     return null;
   }
 
+  function parseTimeFromEntry(p) {
+    if (!p || typeof p !== "object") return "";
+    var raw = p.time !== undefined ? p.time
+      : p.elapsed !== undefined ? p.elapsed
+      : p.duration !== undefined ? p.duration
+      : p.timestamp !== undefined ? p.timestamp
+      : undefined;
+    if (typeof raw === "number" && Number.isFinite(raw)) {
+      return formatMMSS(raw);
+    }
+    if (typeof raw === "string") {
+      var trimmed = raw.trim();
+      if (trimmed) return trimmed;
+    }
+    return "";
+  }
+
   function parseServerProgress(ev) {
     var list = ev && Array.isArray(ev.progress_data) ? ev.progress_data : [];
     if (!list.length) return null;
     var label = "";
-    var matchedStep = -1;
     var pct = null;
+    var time = "";
     for (var i = list.length - 1; i >= 0; i--) {
       var item = list[i];
       if (!item || typeof item !== "object") continue;
-      var rawLabel = String(item.desc || item.Label || item.label || "").trim();
+      var rawLabel = String(item.label || item.Label || item.desc || item.description || item.status || item.message || "").trim();
       if (!label && rawLabel) label = rawLabel;
-      if (matchedStep < 0 && rawLabel) matchedStep = matchProgressStep(rawLabel);
       if (pct === null) pct = parsePercentFromEntry(item, rawLabel);
-      if (label && matchedStep >= 0 && pct !== null) break;
+      if (!time) time = parseTimeFromEntry(item);
+      if (label && pct !== null && time) break;
     }
-    return { label: label, stepIdx: matchedStep, pct: pct };
+    return { label: label, pct: pct, time: time };
   }
 
-  function updateStepList(olEl, activeIdx, opts) {
-    if (!olEl) return;
-    var items = olEl.querySelectorAll("li");
-    for (var i = 0; i < items.length; i++) {
-      var li = items[i];
-      li.classList.remove("is-done", "is-active", "is-error");
-      if (opts && opts.allDone) {
-        li.classList.add("is-done");
-      } else if (i < activeIdx) {
-        li.classList.add("is-done");
-      } else if (i === activeIdx) {
-        li.classList.add(opts && opts.isError ? "is-error" : "is-active");
-      }
-    }
-  }
-
-  function setBusyProgress(pct, msg, stepIdx, opts) {
+  function setBusyBar(pct, msg) {
     if (typeof pct === "number" && Number.isFinite(pct)) {
       currentPct = Math.max(0, Math.min(100, pct));
     }
-    if (typeof stepIdx === "number" && stepIdx >= 0 && stepIdx < PROGRESS_STEPS.length) {
-      currentStepIdx = stepIdx;
-    }
-    var scale = currentPct <= 0 ? 0 : Math.max(0.02, currentPct / 100);
+    var scale = currentPct <= 0 ? 0 : Math.min(1, currentPct / 100);
     var pctText = Math.round(currentPct) + "%";
-    var label = msg || PROGRESS_STEPS[currentStepIdx] || "Making your video";
     if (genBar) genBar.style.transform = "scaleX(" + scale + ")";
     if (busyBar) busyBar.style.transform = "scaleX(" + scale + ")";
     if (genPct) genPct.textContent = pctText;
     if (busyPct) busyPct.textContent = pctText;
-    if (genProgLabel) genProgLabel.textContent = label;
-    if (busyMsg) busyMsg.textContent = label;
-    updateStepList(genSteps, currentStepIdx, opts);
-    updateStepList(busySteps, currentStepIdx, opts);
+    if (msg) {
+      if (genProgLabel) genProgLabel.textContent = msg;
+      if (busyMsg) busyMsg.textContent = msg;
+    }
   }
 
-  function elapsed() {
-    var s = Math.floor((Date.now() - t0) / 1000);
-    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  function appendStepRow(olEl, entry) {
+    if (!olEl) return;
+    var prev = olEl.querySelectorAll("li.is-active, li.is-error");
+    for (var i = 0; i < prev.length; i++) {
+      prev[i].classList.remove("is-active", "is-error");
+      prev[i].classList.add("is-done");
+    }
+    var li = document.createElement("li");
+    li.className = "is-active";
+
+    var dot = document.createElement("span");
+    dot.className = "db-gp-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    var txt = document.createElement("span");
+    txt.className = "db-gp-txt";
+    txt.textContent = entry.label;
+
+    var timeEl = document.createElement("span");
+    timeEl.className = "db-gp-step-time";
+    timeEl.textContent = entry.time;
+
+    li.appendChild(dot);
+    li.appendChild(txt);
+    li.appendChild(timeEl);
+    olEl.appendChild(li);
+    olEl.scrollTop = olEl.scrollHeight;
   }
 
-  function updateBusyTime() {
-    var t = elapsed();
-    if (genProgTime) genProgTime.textContent = t;
-    if (busyTime) busyTime.textContent = t;
+  function resetProgressLog(initialMsg) {
+    progressLog = [];
+    currentPct = 0;
+    if (genSteps) genSteps.innerHTML = "";
+    if (busySteps) busySteps.innerHTML = "";
+    setBusyBar(0, initialMsg || "Waiting for server…");
+    if (genProgTime) genProgTime.textContent = "00:00";
+    if (busyTime) busyTime.textContent = "00:00";
+  }
+
+  function pushProgressEntry(parsed) {
+    if (!parsed) return;
+    if (parsed.pct !== null) setBusyBar(parsed.pct, parsed.label || undefined);
+    else if (parsed.label) setBusyBar(currentPct, parsed.label);
+
+    if (!parsed.label) return;
+    var rawTime = parsed.time || "";
+    var pctKey = parsed.pct !== null ? String(Math.round(parsed.pct * 10) / 10) : "";
+    var sig = parsed.label + "\u0000" + pctKey + "\u0000" + rawTime;
+    var last = progressLog.length ? progressLog[progressLog.length - 1] : null;
+    // Skip only exact identical back-to-back heartbeat frames; repeated labels after another update or with a new percent/time always append a new row
+    if (last && last.sig === sig) return;
+
+    var displayTime = rawTime || elapsed();
+    var entry = { label: parsed.label, pct: parsed.pct, time: displayTime, sig: sig };
+    progressLog.push(entry);
+    appendStepRow(genSteps, entry);
+    appendStepRow(busySteps, entry);
+  }
+
+  function markAllProgressDone(olEl) {
+    if (!olEl) return;
+    var items = olEl.querySelectorAll("li");
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove("is-active", "is-error");
+      items[i].classList.add("is-done");
+    }
+  }
+
+  function markLastProgressError(olEl) {
+    if (!olEl) return;
+    var items = olEl.querySelectorAll("li");
+    if (!items.length) return;
+    var last = items[items.length - 1];
+    last.classList.remove("is-active", "is-done");
+    last.classList.add("is-error");
+  }
+
+  function finishProgressSuccess(msg) {
+    setBusyBar(100, msg || "Done");
+    markAllProgressDone(genSteps);
+    markAllProgressDone(busySteps);
+  }
+
+  function finishProgressError(msg) {
+    setBusyBar(currentPct, msg || "Error");
+    markLastProgressError(genSteps);
+    markLastProgressError(busySteps);
   }
 
   function syncGenBtn() {
@@ -2226,7 +2299,7 @@
         sayGen(retryMsg);
         sayStudio(retryMsg);
       }
-      setBusyProgress(Math.min(10, 2 + i), "Waking up video server (retry " + (i + 1) + ")", 0);
+      setBusyBar(currentPct, "Waking up video server (retry " + (i + 1) + ")");
       await sleep(15000);
     }
     throw new Error("Server did not wake up. Wait a minute and try again." + (lastErr && lastErr.message ? " (" + lastErr.message + ")" : ""));
@@ -2251,26 +2324,20 @@
         try { ev = JSON.parse(line.slice(5).trim()); } catch { continue; }
         if (ev.msg === "estimation") {
           var pos = typeof ev.rank === "number" ? ev.rank : null;
-          var qLabel = pos && pos > 0 ? "Queued for processing (" + pos + " ahead)" : "Queued for processing";
+          var qLabel = pos && pos > 0 ? "In queue (" + pos + " ahead)" : "In queue";
           var qMsg = qLabel + " · time " + elapsed();
           sayGen(qMsg); sayStudio(qMsg);
-          if (!serverStepSeen) setBusyProgress(currentPct > 0 ? currentPct : 4, qLabel, 0);
+          if (!progressLog.length) setBusyBar(currentPct, qLabel);
         } else if (ev.msg === "process_starts") {
-          var sMsg = "AI is analyzing your site and writing the script · time " + elapsed();
+          var sMsg = "Starting… · time " + elapsed();
           sayGen(sMsg); sayStudio(sMsg);
-          if (!serverStepSeen) setBusyProgress(Math.max(currentPct, 6), PROGRESS_STEPS[1], 1);
+          if (!progressLog.length) setBusyBar(currentPct, "Starting…");
         } else if (ev.msg === "progress" && ev.progress_data && ev.progress_data.length) {
           var parsed = parseServerProgress(ev);
           if (parsed) {
-            var nextStep = currentStepIdx;
-            if (parsed.stepIdx >= 0) {
-              serverStepSeen = true;
-              nextStep = parsed.stepIdx;
-            }
-            var nextPct = parsed.pct !== null ? parsed.pct : currentPct;
-            var pLabel = parsed.label || PROGRESS_STEPS[nextStep] || "Making your video";
-            setBusyProgress(nextPct, pLabel, nextStep);
-            var pMsg = pLabel + " (" + Math.round(nextPct) + "%) · time " + elapsed();
+            pushProgressEntry(parsed);
+            var pLabel = parsed.label || (progressLog.length ? progressLog[progressLog.length - 1].label : "Processing…");
+            var pMsg = pLabel + " (" + Math.round(currentPct) + "%) · time " + elapsed();
             sayGen(pMsg); sayStudio(pMsg);
           }
         } else if (ev.msg === "process_completed") {
@@ -2652,32 +2719,28 @@
     if (genBtn) genBtn.disabled = true;
     setReviewControlsDisabled(true);
     if (inlineResult) inlineResult.classList.remove("is-show");
-    serverStepSeen = false;
-    currentStepIdx = 0;
-    currentPct = 0;
     if (genProg) genProg.classList.add("is-show");
-    setBusyProgress(0, PROGRESS_STEPS[0], 0);
+    resetProgressLog("Waiting for server…");
     startBusyTimer();
 
-    var startMsg = "Queued for processing · time 0:00";
+    var startMsg = "Waiting for server… · time 00:00";
     sayGen(startMsg);
 
     try {
       var session = "db" + Math.random().toString(36).slice(2) + Date.now().toString(36);
       // fn_index 3: 3 fields [link, lang ('hi' | 'en'), length (15 | 30 | 60)]
       await joinQueue([cleanUrl, lang, length], session, 3);
-      if (!serverStepSeen) setBusyProgress(Math.max(currentPct, 4), PROGRESS_STEPS[0], 0);
 
       var out = await watchQueue(session);
       scriptPacketState = parseScriptPacket(out, { url: cleanUrl, lang: lang, length: length });
 
-      setBusyProgress(100, "Script ready", 2);
+      finishProgressSuccess("Script ready");
       if (genProg) genProg.classList.remove("is-show");
       sayGen("Script ready — review or edit each scene below, then click Generate Video");
       renderScriptReview();
     } catch (e) {
       var msg = (e && e.message) || "Could not generate script. Try again.";
-      setBusyProgress(currentPct, msg, currentStepIdx, { isError: true });
+      finishProgressError(msg);
       sayGen(msg, true);
     } finally {
       clearInterval(timer);
@@ -2720,15 +2783,12 @@
       rebuildBtn.disabled = true;
       rebuildBtn.classList.remove("is-dirty");
     }
-    serverStepSeen = false;
-    currentStepIdx = editedPacket ? 3 : 0;
-    currentPct = 0;
     if (genProg) genProg.classList.add("is-show");
     busyOverlay.classList.add("is-show");
-    setBusyProgress(0, editedPacket ? PROGRESS_STEPS[3] : PROGRESS_STEPS[0], currentStepIdx);
+    resetProgressLog("Waiting for server…");
     startBusyTimer();
 
-    var startMsg = (editedPacket ? PROGRESS_STEPS[3] : PROGRESS_STEPS[0]) + " · time 0:00";
+    var startMsg = "Waiting for server… · time 00:00";
     sayGen(startMsg);
     sayStudio(startMsg);
 
@@ -2746,7 +2806,6 @@
       var payload = useFn === 4 ? data11.concat([editedPacket]) : data11;
 
       await joinQueue(payload, session, useFn);
-      if (!serverStepSeen && useFn === 2) setBusyProgress(Math.max(currentPct, 4), PROGRESS_STEPS[0], 0);
 
       var out;
       try {
@@ -2779,7 +2838,7 @@
         dlBtn.href = dlUrl;
         dlBtn.download = "demobanao-video.mp4";
       }
-      setBusyProgress(100, "Video ready", PROGRESS_STEPS.length - 1, { allDone: true });
+      finishProgressSuccess("Video ready");
       sayGen("Your video is ready, play it below or open Edit this video");
 
       if (!isRebuild && inlineResult) {
@@ -2789,7 +2848,7 @@
       syncTime();
     } catch (e) {
       var msg = (e && e.message) || "Something went wrong. Try again.";
-      setBusyProgress(currentPct, msg, currentStepIdx, { isError: true });
+      finishProgressError(msg);
       sayGen(msg, true);
       sayStudio(msg, true);
     } finally {

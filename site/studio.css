@@ -2526,7 +2526,7 @@ body.db-editor-open {
   border-radius: 999px;
   background: var(--raised, #262421);
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .db-gp-track i {
@@ -2546,7 +2546,14 @@ body.db-editor-open {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.db-gp-steps:empty {
+  display: none;
 }
 
 .db-gp-steps li {
@@ -2559,7 +2566,8 @@ body.db-editor-open {
   font-size: 13.5px;
   line-height: 1.35;
   color: var(--mut, #8a847a);
-  transition: color 220ms ease, background 220ms ease, border-color 220ms ease;
+  min-width: 0;
+  transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
 }
 
 .db-gp-dot {
@@ -2572,15 +2580,29 @@ body.db-editor-open {
   border: 1.5px solid rgba(239, 233, 222, 0.22);
   background: transparent;
   box-sizing: border-box;
-  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  transition: background 200ms ease, border-color 200ms ease;
 }
 
 .db-gp-txt {
+  flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-/* Completed step: crisp tick */
+.db-gp-step-time {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 8px;
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--mut, #8a847a);
+  white-space: nowrap;
+}
+
+/* Completed step: crisp green tick */
 .db-gp-steps li.is-done {
   color: var(--sec, #aaa398);
 }
@@ -2602,7 +2624,7 @@ body.db-editor-open {
   transform: rotate(42deg);
 }
 
-/* Active running step: orange highlight + gentle pulse */
+/* Active running step: orange spinner + highlight */
 .db-gp-steps li.is-active {
   color: var(--acc, #ff6a1a);
   font-weight: 500;
@@ -2610,19 +2632,15 @@ body.db-editor-open {
   border-color: rgba(255, 106, 26, 0.28);
 }
 
-.db-gp-steps li.is-active .db-gp-dot {
-  border-color: var(--acc, #ff6a1a);
-  background: var(--acc, #ff6a1a);
-  box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.22);
-  animation: dbStepPulse 1.4s ease-in-out infinite;
+.db-gp-steps li.is-active .db-gp-step-time {
+  color: var(--acc, #ff6a1a);
 }
 
-.db-gp-steps li.is-active .db-gp-dot::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: #1c1005;
+.db-gp-steps li.is-active .db-gp-dot {
+  border: 2px solid rgba(255, 106, 26, 0.24);
+  border-top-color: var(--acc, #ff6a1a);
+  background: transparent;
+  animation: dbStepSpin 0.8s linear infinite;
 }
 
 /* Failed step */
@@ -2638,9 +2656,12 @@ body.db-editor-open {
   background: rgba(229, 72, 77, 0.18);
 }
 
-@keyframes dbStepPulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.2); }
-  50% { box-shadow: 0 0 0 6px rgba(255, 106, 26, 0.08); }
+.db-gp-steps li.is-error .db-gp-step-time {
+  color: var(--err, #e5484d);
+}
+
+@keyframes dbStepSpin {
+  to { transform: rotate(360deg); }
 }
 
 /* Compact variant inside Studio canvas overlay */
@@ -2651,7 +2672,7 @@ body.db-editor-open {
 
 .db-gen-prog.is-compact {
   margin-top: 0;
-  width: min(420px, 94%);
+  width: min(440px, 94%);
   padding: 14px 16px;
   background: rgba(22, 21, 19, 0.96);
   border-color: rgba(239, 233, 222, 0.14);
@@ -2660,6 +2681,7 @@ body.db-editor-open {
 
 .db-gen-prog.is-compact .db-gp-steps {
   gap: 3px;
+  max-height: 220px;
 }
 
 .db-gen-prog.is-compact .db-gp-steps li {
@@ -2681,8 +2703,8 @@ body.db-editor-open {
   height: 7.5px;
 }
 
-.db-gen-prog.is-compact .db-gp-steps li.is-active .db-gp-dot::after {
-  inset: 3.5px;
+.db-gen-prog.is-compact .db-gp-step-time {
+  font-size: 11px;
 }
 
 @media (max-width: 640px) {
@@ -2702,10 +2724,19 @@ body.db-editor-open {
     font-size: 13px;
   }
 
+  .db-gp-steps {
+    max-height: 260px;
+  }
+
   .db-gp-steps li {
     padding: 6px 8px;
-    font-size: 13px;
-    gap: 9px;
+    font-size: 12.5px;
+    gap: 8px;
+  }
+
+  .db-gp-step-time {
+    font-size: 11px;
+    padding-left: 6px;
   }
 
   .db-stage-busy {
@@ -2731,12 +2762,13 @@ body.db-editor-open {
 
   .db-gen-prog.is-compact .db-gp-steps {
     gap: 2px;
+    max-height: 150px;
   }
 
   .db-gen-prog.is-compact .db-gp-steps li {
-    padding: 3px 6px;
+    padding: 4px 6px;
     font-size: 11.5px;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 }
 
